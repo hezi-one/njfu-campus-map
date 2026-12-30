@@ -1,0 +1,61 @@
+/* V8 | photographic comparison */
+#pair8{padding:20px 21px 18px;border-radius:24px;background:#202a28;color:#faf9ee;border:1px solid #ffffff24;box-shadow:0 20px 86px #0b1b1b62;width:min(1500px,95vw);max-height:94dvh;overflow:auto;scrollbar-width:thin;color-scheme:dark}
+#pair8::backdrop{background:#0d1c1a9e;backdrop-filter:blur(9px)}
+#pair8 button,#pair8 select{background:#ffffff12;color:#faf9ef;border:1px solid #ffffff16;border-radius:12px;box-shadow:none}
+#pair8 button:hover,#pair8 select:hover{background:#ffffff21}
+#pair8 button:disabled{opacity:.26;cursor:default}
+#pair8 select{border-radius:22px;font-size:13px;max-width:40vw;padding:8px 14px}
+#pair8 option{background:#202a28}
+.pairHead,.pairFoot,.pairStage figcaption{display:flex;align-items:center;gap:12px}
+.pairHead>div{flex:1;white-space:nowrap}
+#airTitle{font:700 22px/1.22 "STSong","Songti SC","SimSun",serif;letter-spacing:.09em}
+#airCount{font:600 12px/1.1 system-ui;color:#bdd2c8;margin-left:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pairHead #airClose{border-radius:50%;font:23px/1 Arial;padding:0;width:35px;height:35px}
+.pairStage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0}
+.pairStage figure{margin:0;min-width:0}
+.pairCell{position:relative;aspect-ratio:16/9;background:#121b1b;overflow:hidden;border-radius:13px;max-height:57dvh}
+#airFrame,#pairModel{position:static!important;display:block!important;max-height:inherit;max-width:100%;width:100%!important;height:100%!important;object-fit:contain;cursor:zoom-in;pointer-events:auto!important}
+#pairModel{cursor:grab;touch-action:none}
+#pairModel:active{cursor:grabbing}
+.pairCell span,#pair8 .pairCell button{position:absolute;bottom:10px;left:10px;padding:6px 10px;letter-spacing:.02em;line-height:1.4;background:#132321cb;border-radius:9px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.pairCell span{pointer-events:none}
+#pair8 .pairCell button{right:10px;left:auto}
+.pairStage figcaption{justify-content:space-between;padding:10px 3px;color:#eef3ed;line-height:1.65;gap:6px}
+.pairStage b{font-size:13px;font-weight:560}
+.pairStage small,.pairStage a{white-space:nowrap;color:#b8c7bc;font-size:12px}
+.pairStage a{text-decoration:none;padding:1px 7px;background:#ffffff0e;border-radius:8px}
+.pairFoot{border-top:1px solid #f7f7eb20;padding-top:13px}
+#pairFilm{position:relative;flex:1;min-width:0;display:flex;overflow:auto;scrollbar-width:none;overscroll-behavior-x:contain;gap:8px}
+#pairFilm button{padding:2px;line-height:1;width:77px;height:47px;flex-shrink:0;overflow:hidden;opacity:.57;border-radius:10px}
+#pairFilm button img{display:block;width:100%;height:100%;border-radius:7px;object-fit:cover}
+#pairFilm button:hover{opacity:.83}
+#pairFilm button[aria-pressed=true]{opacity:1;background:#c6e0c8}
+#airPrev,#airNext{font:25px/1 Arial;width:36px;height:39px;padding:0}
+#pair8 #fromAir{background:#e5f4de;color:#273e32;padding:11px 17px;border-radius:22px;font-size:13px;font-weight:600}
+#info .compareHere{background:#cfedd7;color:#21433a;width:100%;padding:8px 12px;margin-top:10px;font-weight:640;border-radius:11px;font-size:12px}
+#info .compareHere:hover{background:#f6f3de}
+#frameLink[hidden]{display:none}
+@media(max-width:760px){
+ #pair8{padding:12px;border-radius:18px;width:96vw;max-height:95dvh;max-width:96vw}
+ #airTitle{font-size:17px}
+ #airCount{margin-left:6px;font-size:10px;display:block;margin:3px 0 0}
+ .pairHead,.pairFoot{gap:6px}
+ .pairHead #airClose{width:31px;height:31px}
+ #pair8 select{max-width:44vw;padding:8px}
+ .pairStage{grid-template-columns:minmax(0,1fr);margin:11px 0 7px;gap:7px}
+ .pairCell{max-height:30dvh;margin:auto}
+ .pairStage b,.pairStage small,.pairStage a{font-size:11px}
+ .pairStage figcaption{padding:4px}
+ .pairCell span,#pair8 .pairCell button{bottom:6px;left:7px;font-size:10px;padding:4px 7px}
+ .pairFoot{padding-top:9px}
+ #pairFilm button{width:62px;height:39px}
+ #pair8 #fromAir{padding:10px 11px;font-size:12px}
+ #airPrev,#airNext{width:29px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .pairStage{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0}
+ .pairCell{max-height:46dvh;margin:auto}
+ #pair8{padding:9px 15px;border-radius:15px}
+ .pairStage figcaption,.pairFoot{padding:4px}
+ #pair8 button{max-height:35px}
+}

@@ -1,0 +1,154 @@
+// V8. Material treatments share the same geometry and sun as the campus.
+// The variance in paving and foliage uses map coordinates and stays put while orbiting.
+let xitan=null
+const lightPhase={value:1}
+function surfaceGrain(){
+ const c=document.createElement('canvas'),N=256
+ c.width=c.height=N
+ const pen=c.getContext('2d'),pixels=pen.createImageData(N,N)
+ let seed=71
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<N*N;i++){
+  const u=i%N,v=Math.floor(i/N),t=2*Math.PI/N
+  const n=128+41*Math.sin((u*3+v)*t)*Math.sin((v*2-u)*t)+23*Math.sin((u+v*4)*t)+18*Math.sin((u*11-v*9)*t)
+  pixels.data.set([rnd()*255,n,128+125*Math.sin((v*22+u)*t+1.25*Math.sin(u*t*4)),255],4*i)
+ }
+ pen.putImageData(pixels,0,0)
+ const tex=new A.CanvasTexture(c)
+ tex.wrapS=tex.wrapT=A.RepeatWrapping
+ tex.anisotropy=4
+ return tex
+}
+function campusMaterials(){
+ const noise={value:surfaceGrain()},seen=new Set()
+ const programs={
+  glass:`
+   float tier=clamp(vOutdoor.y/30.,0.,1.);
+   float pane=.5+.5*sin(floor(vOutdoor.x*.71)*37.2+floor(vOutdoor.z*.71)*72.3+floor(vOutdoor.y*.265)*9.21);
+   float sideLight=.72+.24*abs(normalize(vViewPosition).z);
+   diffuseColor.rgb*=vec3(.91,1.04,1.13)*(.86+.19*pane+.17*tier);
+   diffuseColor.rgb+=uDay*vec3(.018,.029,.039)*(tier+.33)*sideLight;
+  `,
+  ground:`
+   vec3 grain=texture2D(uSurface,vOutdoor.xz*.052).rgb;
+   vec3 mottling=texture2D(uSurface,vOutdoor.xz*.012).rgb;
+   float greens=smoothstep(.011,.09,diffuseColor.g-max(diffuseColor.b,diffuseColor.r));
+   float variation=(grain.r-.5)*.13+(grain.g-.5)*.26+(mottling.g-.5)*.46;
+   diffuseColor.rgb*=mix(vec3(.958,.99,1.022),vec3(.78,.926,.87),greens)*(1.+variation*(.29+.92*greens));
+   float water=smoothstep(.11,.23,diffuseColor.b-diffuseColor.r);
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.47,.89,1.07)*(1.+.066*(grain.b-.5)),water);
+  `,
+  masonry:`
+   float pavement=smoothstep(0.42,4.4,vOutdoor.y);
+   float roofUp=smoothstep(.55,.98,abs(vSnowUp));
+   float nearby=1.-smoothstep(25.,130.,length(vViewPosition));
+   float dirt=texture2D(uSurface,(vOutdoor.xz+vOutdoor.y*vec2(.753,1.))*.073).r;
+   diffuseColor.rgb*=mix(.76,1.,pavement)*(.989+.058*(dirt-.5));
+   diffuseColor.rgb*=mix(vec3(.99,1.,1.023),vec3(.94,.965,1.0),roofUp);
+  `,
+  foliage:`
+   vec3 leaves=texture2D(uSurface,(vOutdoor.xz+vOutdoor.y*.63)*.084).rgb;
+   diffuseColor.rgb*=vec3(.888,1.,.967)*(.92+.27*(leaves.r-.5)+.36*(leaves.g-.5));
+  `
+ }
+ scene.traverse(o=>{
+  const m=o.material
+  if(!m?.isMeshStandardMaterial||seen.has(m)||o.userData.walker||o===xitan||o===walkers)return
+  const category=(siteGlass.includes(m)||o===windowsMesh)?'glass':
+   ([plane,oldStadium,sportScene.pitch,sportScene.gate,...courts8.map(c=>c[1])].includes(o))?'ground':
+   (o===canopy||o.name.includes('银杏')||o.name.includes('梧桐')||o.name.includes('水杉'))?'foliage':
+   (!m.map&&m.onBeforeCompile!==A.Material.prototype.onBeforeCompile)?'masonry':null
+  if(!category)return
+  seen.add(m)
+  const prev=m.onBeforeCompile,cache=m.customProgramCacheKey()
+  m.onBeforeCompile=(shader,webgl)=>{
+   prev.call(m,shader,webgl)
+   shader.uniforms.uSurface=noise;shader.uniforms.uDay=lightPhase
+   shader.vertexShader='varying vec3 vOutdoor;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+    #include <project_vertex>
+    vec4 v8local=vec4(transformed,1.);
+    #ifdef USE_INSTANCING
+      v8local=instanceMatrix*v8local;
+    #endif
+    vOutdoor=(modelMatrix*v8local).xyz;
+   `)
+   shader.fragmentShader='varying vec3 vOutdoor; uniform sampler2D uSurface; uniform float uDay;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+programs[category])
+  }
+  m.customProgramCacheKey=()=>cache+'-v8-'+category
+  m.needsUpdate=true
+ })
+ if(xitan)setupPond(noise)
+}
+let waterView
+function setupPond(noise){
+ const surfaceY=.45
+ const mirror=new A.PerspectiveCamera(),reflection=new A.Matrix4(),projector=new A.Matrix4()
+ const depthPlane=new A.Plane(new A.Vector3(0,1,0),-surfaceY-.014)
+ const clip=new A.Vector4(),corner=new A.Vector4()
+ const mask=new A.Frustum(),vector=new A.Vector3(),target=new A.Vector3()
+ const tex={value:null},show={value:0},ripples={value:0}
+ let buffer=null,stamp=''
+ xitan.castShadow=false;xitan.material.color.set(0x4b9388)
+ xitan.material.roughness=.54
+ xitan.material.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,{uMirror:tex,uWarp:noise,uReflect:show,uReflector:{value:reflection},uPhase:ripples})
+  shader.vertexShader='varying vec4 vRefl; varying vec2 vSurface; uniform mat4 uReflector;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   vec4 wp=modelMatrix*vec4(transformed,1.);
+   vSurface=wp.xz;
+   vRefl=uReflector*wp;
+  `)
+  shader.fragmentShader='varying vec4 vRefl; varying vec2 vSurface; uniform sampler2D uMirror,uWarp; uniform float uReflect,uPhase;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 ripple=texture2D(uWarp,vSurface*vec2(.043,.103)+vec2(.0,uPhase)).rgb;
+   vec2 uvR=vRefl.xy/max(vRefl.w,.01)*.5+.5;
+   uvR+=vec2(.002,.006)*(ripple.rb-.5)+.005*(ripple.gg-.5);
+   vec3 reflected=texture2D(uMirror,clamp(uvR,0.,1.)).rgb;
+   float fresnel=1.-abs(dot(normalize(vViewPosition),normal));
+   vec3 base=outgoingLight*vec3(.83,.87,.84);
+   outgoingLight=mix(base,mix(base*vec3(1.4,.88,.43),reflected,.32+.39*fresnel),uReflect);
+   outgoingLight*=1.+.11*(ripple.b-.5);
+   #include <opaque_fragment>
+  `)
+ }
+ waterView=camNow=>{
+  show.value=0
+  if(camNow!==eyeCam||camNow.position.distanceToSquared(vector.set(-380,0,-105))>160*160)return
+  mask.setFromProjectionMatrix(projector.multiplyMatrices(camNow.projectionMatrix,camNow.matrixWorldInverse))
+  if(!mask.intersectsObject(xitan))return
+  const key=camNow.matrixWorld.elements.join()+'>'+camNow.fov+' '+camNow.aspect+' '+$('hour').value+' '+$('season').selectedIndex+' '+!!outside?.visible
+  show.value=1
+  if(key===stamp)return
+  stamp=key
+  if(!buffer){
+   buffer=new A.WebGLRenderTarget(innerWidth>760?896:480,innerWidth>760?608:640,{minFilter:A.LinearFilter,magFilter:A.LinearFilter})
+   tex.value=buffer.texture
+  }
+  mirror.position.copy(camNow.position);mirror.position.y=surfaceY*2-mirror.position.y
+  camNow.getWorldDirection(vector);vector.y*=-1
+  mirror.up.set(0,-1,0);mirror.lookAt(target.copy(mirror.position).add(vector))
+  mirror.updateMatrixWorld();mirror.projectionMatrix.copy(camNow.projectionMatrix)
+  // Replace the near clipping plane with the water plane to remove the submerged ground.
+  const pl=depthPlane.clone().applyMatrix4(mirror.matrixWorldInverse)
+  clip.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant)
+  const m=mirror.projectionMatrix.elements
+  corner.set(Math.sign(clip.x)/m[0],Math.sign(clip.y)/m[5],-1,(1+m[10])/m[14])
+  clip.multiplyScalar(2/clip.dot(corner))
+  m[2]=clip.x;m[6]=clip.y;m[10]=clip.z+1;m[14]=clip.w
+  mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert()
+  reflection.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
+  const original=scene.background,oldTarget=renderer.getRenderTarget()
+  xitan.visible=false
+  try{
+   scene.background=new A.Color(lightPhase.value<.36?0x1d3444:0xbfd8e9)
+   renderer.setRenderTarget(buffer);renderer.render(scene,mirror)
+  }finally{
+   renderer.setRenderTarget(oldTarget);scene.background=original;xitan.visible=true
+  }
+ }
+}
+function renderLandscape(view){
+ outside?.tone?.(view===eyeCam?9:zoom)
+ if(waterView)waterView(view)
+ renderer.render(scene,view)
+}
+

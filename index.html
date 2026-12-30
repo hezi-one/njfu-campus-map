@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南林漫游 V8 · 南京林业大学新庄校区 · 公开地图版</title>
+<style>
+html,body{width:100%;height:100%;overflow:clip;overscroll-behavior:none}body>canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important;z-index:0}#labels{overflow:hidden}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f7f7e7,#c9e1d9);font:14px system-ui,"Microsoft Yahei";color:#193e34}body.dark{background:radial-gradient(#294250,#101f32)}canvas{display:block;cursor:grab;touch-action:none}button,input,select,a{font:inherit;color:inherit}button,select,input{border:0;border-radius:10px;padding:9px 11px;background:#e8efe8;cursor:pointer}button:hover,.on,button.primary{background:#145a47;color:white}button:active{transform:scale(.96)}header,aside,nav,footer,#info,#editor,#exit,#hint,#credit{position:fixed;z-index:3}header,aside,footer,#info,#editor,dialog,#exit,nav{background:#fffff8f2;border-radius:20px;padding:15px;box-shadow:0 8px 35px #214a3818;border:1px solid #fff9;backdrop-filter:blur(12px)}
+header{left:22px;top:22px;width:274px}small{font:600 10px system-ui;letter-spacing:2px;color:#427561}h1{font:700 28px SimSun,serif;margin:6px 0 12px}h1 span{font:13px system-ui;letter-spacing:1px}#q{cursor:text;width:100%;outline-color:#477c67}#results{display:grid;max-height:34vh;overflow:auto}#results button{text-align:left}.row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.zones{margin-top:9px}.zones button{flex:1;padding:7px 2px;font-size:13px}.row+.row{margin-top:8px}
+aside{right:22px;top:22px;width:266px}#clock{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}#hour{display:block;width:100%;padding:0;accent-color:#256950;margin:12px 0}aside select,aside button{padding:8px;font-size:13px}aside .row{justify-content:space-between}
+nav{right:22px;top:200px;padding:6px;display:grid;gap:6px}footer{bottom:32px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;gap:5px;padding:7px}footer button{background:transparent}#hint,#credit{font-size:11px;bottom:8px;left:20px}#credit{left:auto;right:18px}.dark #hint,.dark #credit{color:white}#labels{position:fixed;inset:0;pointer-events:none;z-index:1}#labels button{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);background:#fffff8f5;box-shadow:0 3px 10px #192f3026;font-size:12px;font-weight:600;padding:6px 10px;white-space:nowrap;border-radius:8px}#labels button:hover,#labels .selected{color:white;background:#17624d}#labels button:after{content:'';position:absolute;left:50%;top:100%;height:11px;border-left:2px solid #386352}
+#info{bottom:98px;left:22px;width:260px;line-height:1.75}#info>button:first-child{float:right;padding:4px 9px}.photoCard{width:100%;margin-top:9px;padding:0;overflow:hidden;line-height:2.3}.photoCard img{display:block;width:100%;height:128px;object-fit:cover}
+dialog{color:inherit;max-height:92dvh;width:min(1050px,96vw);padding:16px}dialog::backdrop{background:#102b26b8}#gallery{background:#142d2a;color:white;border:0}#gallery button,#gallery select{background:#326154}#shot{display:block;width:100%;height:65dvh;object-fit:contain;margin:8px 0}#caption{flex:1;overflow-wrap:anywhere}#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:12px;max-height:70dvh;overflow:auto}#tiles button{padding:0 0 10px;overflow:hidden;font-size:12px}#tiles img{width:100%;height:130px;object-fit:cover;display:block;margin-bottom:7px}#editor{right:20px;top:20px;width:286px;max-height:80dvh;overflow:auto;z-index:5}#editor input,#editor select{width:100%;margin:8px 0}#editor p{font-size:12px}#exit{top:15px;right:15px;opacity:.6}.clean :is(header,aside,footer,nav,#hint,#info,#editor,#labels){display:none}.editing :is(aside,nav,#info){display:none}[hidden]{display:none!important}
+@media(max-width:760px){header{left:10px;top:10px;width:calc(100% - 20px);padding:10px}header small,#hint{display:none}h1{margin:0 0 8px;font-size:21px}#q{position:absolute;right:10px;top:8px;width:33%;font-size:12px;padding:6px}#results{position:absolute;top:41px;right:8px;background:white;z-index:4}.zones{margin-top:4px}.zones button{font-size:12px;padding:6px 0}aside{left:10px;top:126px;width:222px;padding:8px}aside button,aside select{font-size:11px;padding:6px}#clock{font-size:17px}#hour{margin:5px 0}nav{top:126px;right:10px;padding:4px}nav button{font-size:12px;padding:6px}footer{bottom:26px;padding:5px;gap:0}footer button{padding:9px 6px;font-size:12px}#credit{font-size:9px}#info{bottom:83px;left:10px;width:192px;font-size:12px;padding:10px}.photoCard img{height:74px}#editor{top:auto;bottom:82px;max-height:38dvh;width:calc(100% - 20px);right:10px}#tiles{grid-template-columns:1fr 1fr}#tiles img{height:90px}#labels button{font-size:11px;padding:4px 6px}#shot{height:55dvh}}
+@media(max-height:550px){header,aside{zoom:.74}nav{top:137px;zoom:.75}#info{max-height:45vh;overflow:auto;bottom:65px}footer{bottom:18px}#hint,#credit{display:none}}
+
+#routes{width:min(480px,94vw)}#routes h2{margin:0;font:700 21px SimSun,serif}#routeList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}#routeList button{text-align:left;padding:13px}#routeList span{display:block;margin-top:5px;font-size:11px;opacity:.83}
+#info{max-height:calc(100dvh - 340px);overflow:auto}
+#info .look{font-size:12px;padding:6px 9px;margin-top:4px}
+@media(max-width:760px){#info{max-height:37vh}#info .look{font-size:11px;padding:5px}.photoCard img{height:62px}nav{max-height:calc(100dvh - 211px);overflow:auto}}
+@media(max-height:730px) and (min-width:761px){nav{top:177px;max-height:calc(100dvh - 218px);overflow:auto}nav button{padding:6px 10px}#info{max-height:43vh}}
+.loc{color:#5a726b;font:12px system-ui;font-variant-numeric:tabular-nums}
+#info .look[aria-pressed=true]{background:#226854;color:#fff}
+body.ground{background:linear-gradient(#9bc4df,#e4eff1 53%,#d8e0cb)}
+body.ground.dark{background:linear-gradient(#0c1729,#2f455f 64%,#192833)}
+#backMap,.ground :is(#labels,#north,#pan,#orbit,#tilt,#tag,#context){display:none}
+.ground #backMap{display:inline-block}
+.ground #hint,.ground #credit{padding:3px 6px;border-radius:4px;background:#f8fbefd4;color:#18382e}
+.ground canvas{cursor:move}
+#info .row{gap:4px}
+@media(max-width:760px){
+ header{height:auto}h1{line-height:1.14}header .row+.row{margin-top:5px}
+ aside,nav{top:132px}
+ #labels button{max-width:124px;overflow-wrap:anywhere;white-space:normal;text-align:center}
+ #info{width:min(240px,calc(100vw - 100px))}
+ .loc{display:none}
+ .ground header .zones,.ground aside,.ground nav button:not(#clean){display:none}
+ .ground nav{top:70px}
+ .ground #info .photoCard img{display:none}
+ .ground #info{bottom:80px}
+}
+#moreTools{display:none}
+#labels button{max-width:175px;text-overflow:ellipsis;white-space:nowrap;overflow:visible}
+#labels button:focus-visible,button:focus-visible{outline:2px solid #ba792d;outline-offset:3px}
+@media(max-width:760px){
+ header{z-index:5}
+ #q{font-size:14px;line-height:1.2}
+ #results{box-shadow:0 5px 22px #214a3817;border-radius:9px;max-width:90%}
+ #results button{border-radius:3px;line-height:1.45;padding:10px 12px}
+ body:not(.expanded) aside{display:none}
+ nav{left:10px;right:10px;top:131px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;padding:5px;gap:4px;height:auto;max-height:none;border-radius:14px}
+ nav button{font-size:12px;padding:8px 2px;line-height:1.4;border-radius:8px}
+ body:not(.expanded) nav button:not(#landmark,#gates,#moreTools,#clean){display:none}
+ #moreTools{display:block}
+ #clean{grid-column:4;grid-row:1}
+ .expanded nav #context,.expanded nav #editStart{grid-column:span 2}
+ .expanded aside{top:265px;width:min(290px,calc(100vw - 20px));z-index:4}
+ .expanded aside select,.expanded aside button{font-size:12px;padding:7px}
+ body:has(#info:not([hidden])) header .zones{display:none}
+ body:has(#info:not([hidden])) nav{top:70px}
+ body:has(#info:not([hidden])) aside{top:204px;z-index:5}
+ #info{width:min(316px,calc(100vw - 20px));bottom:79px;line-height:1.48;border-radius:15px}
+ #info>button:first-child{font-size:14px;padding:5px 10px}
+ #info .row{gap:5px}
+ #info .look{font-size:12px;padding:8px 9px}
+ .photoCard{margin-top:8px;display:flex;align-items:center;gap:9px;line-height:1.5}
+ .photoCard img{width:81px;height:40px;margin:0;object-fit:cover}
+ .ground #info .photoCard{padding:7px;justify-content:center}
+ .ground #info{width:auto;max-width:calc(100% - 20px)}
+ .ground nav{left:auto;width:78px;display:flex}
+ .ground nav #moreTools{display:none}
+ .ground nav #clean{width:100%}
+ #labels button{max-width:none}
+ footer{min-width:min(310px,calc(100vw - 20px));justify-content:space-between;gap:1px}
+ footer button{flex:1}
+ .ground footer{min-width:min(240px,calc(100vw - 20px))}
+}
+@media(max-width:760px) and (max-height:700px){
+ #info .photoCard img{display:none}#info .photoCard{padding:6px;justify-content:center}
+ nav button{padding:6px 1px}
+ .expanded aside{top:249px}
+ body:has(#info:not([hidden])) aside{top:188px}
+}
+@media(max-height:520px){
+ header{zoom:.86;width:315px;left:11px;top:10px}
+ header .zones{display:none}
+ aside,body:has(#info:not([hidden])) aside{zoom:.82;left:auto;right:12px;top:173px}
+ nav,body:has(#info:not([hidden])) nav,.expanded nav{zoom:.86;left:auto;right:12px;top:10px;width:min(345px,48vw)}
+ #info,.ground #info{bottom:65px;max-height:45vh;width:245px}
+ .ground nav{top:10px}
+ #info .look{padding:4px 6px}
+ .photoCard{padding:4px;justify-content:center}
+ .photoCard img{display:none}
+}
+#routeNav{display:flex;gap:6px;margin-top:14px}#routeNav button{flex:1;padding:8px 5px;font-size:13px}#routeNav button[aria-pressed=true]{background:#17624d;color:white}#routeList{margin-top:12px;max-height:calc(87dvh - 130px);overflow:auto}#routeList button{line-height:1.45}#routeList button:focus-visible{outline-offset:-3px}
+#weather{position:fixed;inset:0;z-index:0;pointer-events:none}#weather canvas{width:100%;height:100%;pointer-events:none}
+body[data-season=winter]:not(.dark){background:radial-gradient(ellipse at 48% 33%,#f3f8fc,#a7c6df)}
+body[data-season=winter].ground:not(.dark){background:linear-gradient(#a7c1dc,#e7eff8 54%,#dce4ed)}
+body[data-season=autumn]:not(.ground,.dark){background:radial-gradient(ellipse at 50% 37%,#fff4d2,#dadfc9)}
+body[data-season=summer]:not(.ground,.dark){background:radial-gradient(ellipse at 50% 39%,#eff8e3,#b2dcd9)}
+#seasonLinks{display:flex;gap:5px;justify-content:flex-start;margin-top:8px}
+#seasonLinks button{flex:1;padding:5px 4px;font-size:12px;background:#e7efe4;color:#2a6048;border-radius:7px}
+body[data-season=spring] #seasonLinks button{background:#f6e7e8;color:#91465c}
+body[data-season=autumn] #seasonLinks button{background:#f7e9cb;color:#884910}
+body[data-season=winter] #seasonLinks button{background:#e4edf7;color:#2f5a7a}
+#seasonLinks button:hover{filter:brightness(.932)}
+#season{max-width:108px;font-size:12px;padding:8px 4px}aside{width:277px}
+@media(min-width:761px) and (min-height:731px){nav{top:232px;max-height:calc(100dvh - 286px);overflow:auto}}
+@media(min-width:761px) and (max-height:730px){nav{top:214px;max-height:calc(100dvh - 265px)}}
+#scope,#scopeKey{position:fixed;left:50%;transform:translateX(-50%);z-index:3;border:1px solid #ffffffcc;background:#fffff8f2;box-shadow:0 4px 22px #17412d19;white-space:nowrap}
+#scope{top:22px;display:flex;gap:3px;border-radius:18px;padding:5px}
+#scope button{padding:9px 15px;border-radius:13px;background:transparent;font-size:13px;font-weight:600}
+#scope button[aria-pressed=true]{background:#17624d;color:white}
+#scope button:hover:not([aria-pressed=true]){background:#e3eee6;color:#194635}
+#scopeKey{display:none;top:84px;font-size:11px;color:#416550;padding:5px 11px;border-radius:14px}
+.city #scopeKey{display:block}
+:is(.clean,.ground,.editing) :is(#scope,#scopeKey){display:none}
+@media(max-width:850px){#scope{top:auto;bottom:83px;padding:3px}#scope button{padding:6px 12px;font-size:12px}#scopeKey{top:auto;bottom:124px;font-size:10px}body:has(#info:not([hidden])) :is(#scope,#scopeKey),.expanded :is(#scope,#scopeKey){display:none}}
+@media(max-height:530px){#scope{bottom:68px;top:auto}.city #scopeKey{display:none}}
+#labels button.cityLabel{background:#334d51ed;color:white}
+#labels button.cityLabel:hover,#labels button.cityLabel.selected{background:#147158}
+</style><style id="public-release-css">#album,#plan,#ground,#airOpen,#original,#frameLink,.photoCard,#routeList img{display:none!important}#credit{max-width:96vw;line-height:1.35}</style>
+<link rel="stylesheet" href="style7.css">
+<link rel="stylesheet" href="style8.css">
+<dialog id="routes"><div class="row"><h2 id="routeHead"></h2><button style="margin-left:auto" onclick="this.closest('dialog').close()">关闭</button></div><div id="routeNav"><button onclick="routeList(false)">建筑景观</button><button onclick="routeList(false,true)">宿舍住宅</button><button onclick="routeList(true)">校门</button></div><div id="routeList"></div></dialog>
+<div id="labels"></div>
+<div id="scope" role="group" aria-label="观察范围"><button id="campusOnly" aria-pressed="true">仅看校园</button><button id="context" aria-pressed="false">校园及周边</button></div>
+<div id="scopeKey">虚线为校园及生活区示意范围 · 周边楼高为估算</div>
+<header><h1>南林漫游 <span>新庄校区</span></h1>
+<button class="desk" id="browse" aria-expanded="false" title="展开分区与相册">⌄</button>
+<input id="q" aria-label="搜索地点" placeholder="搜索地点" autocomplete="off"><div id="results"></div>
+<div class="row zones"><button data-zone="0">教学区</button><button data-zone="1">运动区</button><button data-zone="2">生活区</button></div>
+<div class="row zones"><button class="primary" id="album">实景相册 ↗</button><button id="plan">导览图</button></div></header>
+<div class="desk" id="captureTools">
+<button id="keys">键位</button><button id="saveView">保存壁纸</button></div>
+<div hidden id="keyList">拖动平移 · 右键旋转 · 滚轮缩放<br><kbd>WASD</kbd> 平移　<kbd>Q E</kbd> 旋转　<kbd>N</kbd> 回正<br><kbd>L</kbd> 标注　<kbd>H</kbd> 沉浸　<kbd>F</kbd> 全屏<br><kbd>0</kbd> 复位　<kbd>P</kbd> 壁纸　<kbd>/</kbd> 搜索</div>
+<button class="desk" id="climate" aria-expanded="false" title="调整时间与季节"><span id="seasonName"></span><span id="timeName"></span>⌃</button>
+<div id="scaleBar" class="desk"></div>
+<aside><div class="row"><output id="clock"></output><button id="live">同步南京</button><select id="season" aria-label="四季景色"><option>春 · 樱花</option><option>夏 · 绿荫</option><option>秋 · 银杏梧桐</option><option>冬 · 雪景</option></select></div><input type="range" id="hour" aria-label="南京时间" min="0" max="1439" value="930"><div class="row"><select id="schedule"><option value="">作息预览</option><option value="450">07:30 晨练</option><option value="490">08:10 上课</option><option value="710">11:50 午餐</option><option value="810">13:30 午休</option><option value="1010">16:50 运动</option><option value="1090">18:10 晚餐</option><option value="1210">20:10 自习</option><option value="1410">23:30 熄灯</option></select><button id="night">夜景</button><button id="help">说明</button></div><div id="seasonLinks" class="row" aria-label="当季景点"></div></aside>
+<nav><button class="desk" id="zoomIn" title="放大">＋</button><button class="desk" id="zoomOut" title="缩小">−</button><button class="desk" id="fit" title="复位">复位</button><button id="landmark" class="primary">重点建筑</button><button id="airOpen" title="航拍对照">航拍</button><button id="gates">校门</button><button class="phoneOnly" id="phoneNorth">朝北</button><button id="moreTools" aria-expanded="false">更多工具</button><button id="nine">教学九楼</button><button id="dorms">玄武公寓</button><button id="pool">游泳馆</button><button class="desk" id="full">全屏</button><button id="editStart">建筑标注</button><button id="clean">沉浸模式</button></nav>
+<footer><button class="desk" id="ccw" title="向左旋转 Q">↶</button><button id="north" class="desk" title="回正北 N"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5" fill="#fff2"/><path fill="#ff9573" d="M16 3 10 17 16 15 22 17Z"/><path fill="#f6f3e3" d="M16 29 10 17 16 15 22 17Z"/></svg></button><button class="desk" id="cw" title="向右旋转 E">↷</button><button id="backMap" class="primary">返回地图</button><button id="pan" class="on">平移</button><button id="orbit">全景漫游</button><button id="minus">−</button><button id="plus">＋</button><button id="tilt">俯视</button><button id="tag">标注</button><button id="home">复位</button></footer>
+<div id="hint">拖动平移 · 右键旋转 · 滚轮缩放</div><div id="credit">V8 公开版 · 非官方示意 · 实拍暂不开放 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Esri</div><div hidden id="info"></div><button hidden id="exit">退出沉浸</button>
+<section id="editor" hidden><div class="row"><b>建筑标注</b><button id="done">返回漫游</button></div><select id="building"></select><input id="rename" maxlength="36" placeholder="输入建筑名称"><div class="row"><button id="save" class="primary">保存名称</button><button id="near">近看</button><button id="nextB">下一栋</button></div><p id="status">点选楼体或编号，清空后保存可移除名称。</p><button id="ground">地面照片</button><hr><div class="row"><button id="export">导出 JSON</button><button id="import">导入</button><button id="csv">表格</button></div><input type="file" hidden id="file" accept=".json"></section>
+<dialog id="grid"><div class="row"><b>实景相册</b><select id="filter"></select><button onclick="this.closest('dialog').close()">关闭</button></div><div id="tiles"></div></dialog>
+<dialog id="gallery"><div class="row"><select id="group"></select><a id="original" target="_blank">原图 ↗</a><button onclick="this.closest('dialog').close()">关闭</button></div><img id="shot"><div class="row"><button id="prev">‹</button><span id="caption"></span><button id="next">›</button></div></dialog>
+<dialog id="pair8" aria-labelledby="airTitle">
+ <div class="pairHead">
+  <div><strong id="airTitle">航拍对照</strong><small id="airCount"></small></div>
+  <select id="airFilter" aria-label="选择地点"></select>
+  <button id="airClose" aria-label="关闭航拍对照" title="关闭">×</button>
+ </div>
+ <div class="pairStage">
+  <figure><div class="pairCell"><img id="airFrame" alt="航拍视频原帧"><span id="frameStamp"></span></div><figcaption><b id="frameTitle"></b><a target="_blank" rel="noopener" id="frameLink">原片 ↗</a></figcaption></figure>
+  <figure><div class="pairCell"><canvas id="pairModel" role="img" aria-label="对应的三维模型，拖动旋转，滚轮缩放"></canvas><span>三维模型</span><button id="pairFit">复位</button></div><figcaption><b id="pairTitle"></b><small>拖动旋转 · 角度近似</small></figcaption></figure>
+ </div>
+ <div class="pairFoot">
+  <button id="airPrev" title="上一帧" aria-label="上一帧">‹</button>
+  <div id="pairFilm"></div>
+  <button id="airNext" title="下一帧" aria-label="下一帧">›</button>
+  <button id="fromAir">地图定位</button>
+ </div>
+</dialog>
+<script src="three.min.js"></script><script src="data.js"></script><script src="album.js"></script><script src="districts.js"></script><script src="buildings.js"></script><script src="landmarks.js"></script><script src="streets.js"></script><script src="views.js"></script><script src="survey.js"></script><script src="campus.js"></script><script src="residences.js"></script><script src="west.js"></script><script src="seasons.js"></script><script src="sports.js"></script><script src="nanshan.js"></script><script src="light8.js"></script><script src="courts8.js"></script><script src="athletics8.js"></script><script src="aerial8.js"></script><script src="airviews8.js"></script><script src="frameIndex.js"></script><script src="compare8.js"></script><script src="tower8.js"></script><script src="map.js"></script><script src="surround.js"></script><script src="city.js"></script><script src="atlas.js"></script><script src="ui7.js"></script></html>
