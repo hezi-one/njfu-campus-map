@@ -282,15 +282,6 @@ function library(poi,isA){
   for(let i=-w/2;i<=w/2;i+=2)fine(x+i,y+.32,z,.14,.16,d+.1,tile)
   for(let j=-d/2;j<=d/2;j+=3)fine(x,y+.32,z+j,w,.16,.14,tile)
  }
- function roof(x,z,w,d,y){
-  for(let s of [-1,1]){
-   fine(x,y+.66,z+s*d/2,w,1.35,.32,metal)
-   fine(x+s*w/2,y+.66,z,.32,1.35,d,metal)
-   fine(x,y+1.35,z+s*d/2,w,.105,.4,tile)
-   fine(x+s*w/2,y+1.35,z,.4,.105,d,tile)
-  }
-  for(let i=-w/2+2;i<w/2;i+=4)for(let s of [-1,1])fine(x+i,y+.72,z+s*(d/2+.19),.107,1.5,.13,0x303e46)
- }
  if(isA){
   // Entrance photo: five staggered bands above a recessed glazed podium.
   // DT27 and the d8dbe5cb overhead: narrow central skylight between plant decks.
@@ -323,21 +314,7 @@ function library(poi,isA){
    fine(-7.5+s*12,7.24+4.84*j,20,.38,.58,16,tile)
   }
   lantern(-7.5,20,23.95,15.94,19.4)
-  roof(-7.5,20,58.1,57.1,32.2)
-  roof(-7.5,20,24.22,16.33,32.2)
-  roof(-7.5,20,51.7,50.5,32.28)
-  for(let s of [-1,1]){
-   const x=-7.5+16.81*s
-   box(x,33.94,20,8.72,3.65,36.67,0x363d43)
-   fine(x,35.87,20,8.89,.24,36.89,0x797c7c)
-   for(let i=0;i<29;i++)fine(x+s*4.41,34,3.05+i*1.21,.15,3.4,.12,0x596067)
-   for(let i=0;i<6;i++){
-    const u=-17.45+i*3.99,v=20+s*12.79
-    box(u,33.19,v,3.46,2.02,6.71,0xd3d1c8)
-    for(let j=0;j<2;j++)fine(u,34.25,v+j*3.06-1.53,2.54,.14,2.49,metal)
-   }
-   for(let i=0;i<3;i++)fine(-7.5,32.65,20+s*(21.36+i*.86),42,.38,.44,0xc9c7c1)
-  }
+  libraryRoof8(k,true)
   box(-30,24.26,-10.53,5.51,15.32,.47,0x303743)
   sign('图书馆',-30,24.26,-10.82,4.61,13.32,Math.PI,'#f7f4ee',true)
   // The glazed vestibule faces the western forecourt. Retain the dark
@@ -412,13 +389,8 @@ function library(poi,isA){
   }
   ring(24.5,-27.5,53,37,20,16,21.76,.17,0xdad6c9)
   ring(36.5,10,29,38,12,15,21.76,.17,0xdad6c9)
-  for(let j=0;j<9;j++){
-   fine(46.3,22.42,-21+j*4,1.48,1.17,3.38,0xbcb8ac)
-   fine(46.3,23.04,-21+j*4,1.13,.12,2.99,metal)
-  }
-  box(42.2,22.18,23.52,10,.76,7.69,0x8a9f52)
+  libraryRoof8(k,false)
   lantern(24.5,-27.5,20,16,8.95);lantern(36.5,10,12,15,8.95)
-  roof(24.5,-27.5,52.5,36,21.78);roof(36.5,10,28.5,37.5,21.78)
   box(26,22.91,-15.3,23,2.51,5.6,0x90989d)
   for(let j=0;j<7;j++)fine(17+j*3,24.19,-15.3,2.4,.21,4.6,metal)
   const lower=side(-1.11,-26,-halfPI)

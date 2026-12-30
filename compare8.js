@@ -1,22 +1,38 @@
 // A separate camera inspects the actual scene, so a comparison never changes
 // the user's orbit, environment, selected place or zoom until "地图定位".
 let openFlight8
+const modelOnly8=true
 function flightButton8(o){
  const name=o.base||o.n
  const relevant=frameIndex8.filter(r=>name in r.views)
  if(!relevant.length)return
  const b=document.createElement('button')
  b.className='compareHere'
- b.textContent='航拍对照  ·  '+relevant.length+' 帧'
+ b.textContent=modelOnly8?'空中看这里  ·  '+relevant.length+' 个视角':'航拍对照  ·  '+relevant.length+' 帧'
  b.onclick=()=>{
   const i=Array.from(document.querySelectorAll('#info .look')).findIndex(btn=>btn.getAttribute('aria-pressed')==='true')
   openFlight8(name,Math.max(0,relevant.findIndex(r=>r.views[name]===i)))
  }
  $('info').append(b)
 }
+window.alignAir8=(yaw,pitch,width)=>{
+ angle=yaw;elev=pitch
+ zoom=Math.min(31,Math.min(innerWidth*.96,innerHeight*1.62)/width/Math.min(innerWidth/1400,innerHeight/1210))
+}
 function initFlight8(){
  const dialog=$('pair8'),frame=$('airFrame'),canvas=$('pairModel'),g=canvas.getContext('2d')
  const filter=$('airFilter'),film=$('pairFilm')
+ if(modelOnly8){
+  document.body.classList.add('modelOnly8')
+  $('airTitle').textContent='空中漫游'
+  $('airOpen').textContent='航拍'
+  $('airOpen').title='空中漫游'
+  $('airClose').setAttribute('aria-label','关闭空中漫游')
+  $('airPrev').title='上个视角'
+  $('airNext').title='下个视角'
+  for(let n of ['airPrev','airNext'])$(n).setAttribute('aria-label',$(n).title)
+  frame.closest('figure').hidden=true
+ }
  const byName=new Map()
  let list=[],at=0,key='',station=0,view=null,target,modelCam,angle=0,tilt=0,factor=1
  let pending=0,buf=null,pixels=null,flip=null,start=null
@@ -84,14 +100,9 @@ function initFlight8(){
   const r=list[at]
   key=filter.value||Object.keys(r.views)[0]
   station=r.views[key]
-  view=looks[key][station]
+  view=flightView8(r,key)||looks[key][station]
   $('airCount').textContent=String(at+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')
-  frame.alt=r.name;frame.src='data:image/jpeg;base64,'+photos[r.id][1]
-  $('frameStamp').textContent='航拍 '+String(r.video).padStart(2,'0')+'  ·  '+r.clock
-  $('frameTitle').textContent=r.name
-  $('frameLink').hidden=true;$('frameLink').removeAttribute('href')
-  $('frameLink').title=r.file.split('/').pop()+' · '+r.clock
-  $('pairTitle').textContent=labelText(key)+' · '+(specialTitles[key]?.[station]||'全貌')
+  $('pairTitle').textContent=labelText(key)+' · '+(modelOnly8?r.name:specialTitles[key]?.[station]||'全貌')
   $('airPrev').disabled=$('airNext').disabled=list.length===1
   for(const [j,b] of Array.from(film.children).entries())b.setAttribute('aria-pressed',at===j)
   const btn=film.children[at]
@@ -101,9 +112,19 @@ function initFlight8(){
  function select(i=0){
   list=byName.get(filter.value)||frameIndex8
   film.replaceChildren(...list.map((r,j)=>{
-   const b=document.createElement('button'),img=new Image()
-   img.loading='lazy';img.alt='';img.src='data:image/jpeg;base64,'+photos[r.id][1]
-   b.title=r.name+' · '+r.clock;b.setAttribute('aria-label',b.title);b.append(img)
+   const b=document.createElement('button')
+   if(modelOnly8){
+    const p=labelText(filter.value||Object.keys(r.views)[0])
+    b.title=p+' · '+r.name
+    const index=document.createElement('small')
+    index.textContent=String(j+1).padStart(2,'0')
+    b.append(index,document.createTextNode(filter.value?r.name:p))
+   }else{
+    const img=new Image()
+    img.loading='lazy';img.alt='';img.src='data:image/jpeg;base64,'+photos[r.id][1]
+    b.title=r.name+' · '+r.clock;b.append(img)
+   }
+   b.setAttribute('aria-label',b.title)
    b.onclick=()=>show(j)
    return b
   }))
@@ -120,7 +141,7 @@ function initFlight8(){
  $('airPrev').onclick=()=>show(at-1)
  $('airNext').onclick=()=>show(at+1)
  $('pairFit').onclick=reset
- frame.onclick=()=>openAlbum('航拍视频取帧',albums['航拍视频取帧'].indexOf(list[at].id))
+
  $('fromAir').onclick=()=>{
   const place=places.find(o=>(o.base||o.n)===key&&groupedPlace(o)===o)
   if(!place)return
@@ -128,6 +149,17 @@ function initFlight8(){
   clean(false);if(editing)edit(false)
   focusPlace(place)
   document.querySelectorAll('#info .look')[station]?.click()
+  if(view.from){
+   const length=Math.hypot(...view.from.map((q,i)=>q-target[i]))
+   const [x,y,z]=target
+   startStreet({from:[x+length*Math.sin(angle)*Math.cos(tilt),y+length*Math.sin(tilt),z+length*Math.cos(angle)*Math.cos(tilt)],to:target,fov:view.fov})
+   groundView.scale=factor
+  }else{
+   setLandmarkView(place,station)
+   ;[X,Z,aimY]=[view[0],view[1],view[2]]
+   window.alignAir8(angle,tilt,view[5]/factor)
+  }
+  update()
  }
  dialog.onkeydown=e=>{
   if(e.target===filter)return

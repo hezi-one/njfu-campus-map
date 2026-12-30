@@ -113,5 +113,6 @@ function nanshanElevations(poi,p){
  box(-20,.188,0,40,.042,20,0xb4b1ab)
  for(let i=1;i<27;i++)fine(-1.45*i,.214,0,.027,.016,19.89,0x838683)
  for(let j=-6;j<=6;j++)fine(-20,.216,j*1.45,39.81,.016,.025,0x939390)
+ nanshanRoof8(k)
  k.finish()
 }

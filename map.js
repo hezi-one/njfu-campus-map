@@ -64,21 +64,9 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
 function detail(x,y,z,w,h,d,color,rot=0){
  const o=mesh(new A.BoxGeometry(w,h,d),mat(color),y);o.position.set(x,y,z);o.rotation.y=rot;return o
 }
-function openAlbum(name,i=0){
- $('group').replaceChildren(...Object.keys(albums).map(k=>new Option(k,k,false,k===name)));$('group').onchange=()=>openAlbum($('group').value);let ids=albums[name],id=ids[(i%ids.length+ids.length)%ids.length],dlg=$('gallery')
- $('shot').src='data:image/jpeg;base64,'+photos[id][1]
- $('original').textContent=photos[id][3].includes('.mp4#t=')?'原片 ↗':'原图 ↗'
- $('caption').textContent=name+'  ·  '+((i%ids.length+ids.length)%ids.length+1)+' / '+ids.length+'　'+photos[id][2]+' · '+photos[id][0];$('original').hidden=true;$('original').removeAttribute('href')
- $('prev').onclick=()=>openAlbum(name,i-1);$('next').onclick=()=>openAlbum(name,i+1)
- if(!dlg.open)dlg.showModal()
-}
-$('gallery').onkeydown=e=>{if(e.key=='ArrowLeft')$('prev').click();if(e.key=='ArrowRight')$('next').click()}
-
-function photoCard(o){
- let n=groupFor(o)
- if(!albums[n])return
- let b=document.createElement('button');b.className='photoCard';b.innerHTML='<img src="data:image/jpeg;base64,'+photos[albums[n][0]][1]+'">实拍相册　'+albums[n].length+' 张　↗';b.onclick=()=>openAlbum(n);$('info').append(b)
-}
+// Private photos stay in the offline build.
+function openAlbum(){}
+function photoCard(){}
 
 const updateCherries=cherryAvenue()
 const updateGroves=seasonalGroves()

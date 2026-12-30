@@ -37,7 +37,7 @@ function architecture(){
    if(x<-100||x>-43&&x<-31||x>21&&x<35||x>92)T.push([x,z+18,4])
    if(x<-100)T.push([x,z+30,5])
  }
- for(let z=-56;z<70;z+=9){T.push([235,z,5]);if(z<4)T.push([268,z,4])}
+ for(let z=-56;z<70;z+=9)T.push([235,z,5]) // Keep the parking apron clear, V5 08:00.
  for(let x=286;x<355;x+=10)T.push([x,-70,4])
  const facade=batch(new A.BoxGeometry(),mat(0xffffff),trim)
  facade.castShadow=false

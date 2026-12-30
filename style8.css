@@ -59,3 +59,37 @@
  .pairStage figcaption,.pairFoot{padding:4px}
  #pair8 button{max-height:35px}
 }
+
+#airFrame{transform-origin:0 0}
+.modelOnly8 #pair8{width:min(1080px,95vw,116dvh)}
+.modelOnly8 .pairStage{display:block}
+.modelOnly8 .pairStage figure[hidden]{display:none!important}
+.modelOnly8 .pairStage figure:not([hidden]){margin:auto;width:min(100%,102dvh)}
+.modelOnly8 .pairStage .pairCell{margin:auto}
+.modelOnly8 #pairFilm button{width:auto;padding:0 14px;display:inline-flex;gap:8px;align-items:center;justify-content:center;opacity:.82;border:1px solid #ffffff26}
+.modelOnly8 #pairFilm button small{font-size:11px;font-variant-numeric:tabular-nums;color:#a4b5ae}
+.modelOnly8 #pairFilm button[aria-pressed=true]{background:#d0ebd8;color:#223d30;opacity:1}
+.modelOnly8 #pairFilm button[aria-pressed=true] small{color:#52755f}
+.modelOnly8 #info .photoCard,.modelOnly8 header .zones:has(#album){display:none!important}
+.modelOnly8 #routeList .routePhoto{padding:12px 5px}
+.modelOnly8 #routeList button{display:flex;align-items:center;justify-content:center;min-height:48px}
+@media(max-width:760px){
+ .modelOnly8 #pair8{width:97vw}
+ .modelOnly8 #pairFilm button{padding:0 9px;font-size:12px}
+ .modelOnly8 .pairStage figcaption small{display:none}
+}
+
+@media(max-width:760px){
+ body:not(.ground):not(.expanded) nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body:not(.ground):not(.expanded) nav #airOpen{display:block!important}
+ body:not(.ground):not(.expanded) nav #clean{grid-column:5}
+ body.modelOnly8:not(.ground):not(:has(#info:not([hidden]))) nav{top:99px}
+ body.modelOnly8.expanded:not(.ground):not(:has(#info:not([hidden]))) aside{top:244px}
+ #airOpen{font-weight:650}
+}
+@media(max-width:760px) and (max-height:520px){
+ body.modelOnly8:not(.ground):not(:has(#info:not([hidden]))) nav{top:10px}
+ body.modelOnly8.expanded:not(.ground):not(:has(#info:not([hidden]))) aside{top:153px}
+}
+#pair8 .pairCell #pairFit{left:auto;right:9px;width:auto;min-width:47px}
+@media(max-width:760px){#pair8 .pairCell #pairFit{right:7px}}

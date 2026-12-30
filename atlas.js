@@ -246,7 +246,7 @@ function walk(){
  update()
 }
 walk();setInterval(()=>{if(zoom>1.65&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.querySelector('dialog[open]'))walk()},160)
-$('help').onclick=()=>info('<b>南林漫游 · 使用说明</b><br>平移模式可右键或按 Shift 拖动旋转。全景漫游可单指旋转，双指平移缩放。点击地标查看照片。按 L 显示标注，按 H 进入沉浸模式。<br>用范围按钮切换校园与周边，深色标注可定位校外建筑。周边楼高与外观均为估算。<br>光照、作息与行人为模拟，同步南京仅同步时间。建筑和道路基于 OSM，植被参考 Esri 影像，部分楼名和外观为估算。<br>建筑标注保存在本浏览器。相册原图需保留本地素材目录。')
+$('help').onclick=()=>info('<b>南林漫游 · 使用说明</b><br>平移模式可右键或按 Shift 拖动旋转。全景漫游可单指旋转，双指平移缩放。点击地标切换视角，使用航拍按钮从空中浏览。按 L 显示标注，按 H 进入沉浸模式。<br>用范围按钮切换校园与周边，深色标注可定位校外建筑。周边楼高与外观均为估算。<br>光照、作息与行人为模拟，同步南京仅同步时间。建筑和道路基于 OSM，植被参考 Esri 影像，部分楼名和外观为估算。<br>建筑标注保存在本浏览器。相册原图需保留本地素材目录。')
 for(const [id,name] of [['pool','游泳馆'],['dorms','玄武公寓20栋'],['nine','教学九楼（南山楼）']])$(id).onclick=()=>focusPlace(buildings.find(o=>o.base===name))
 
 // Building comparison links use a fixed base name so local annotations can

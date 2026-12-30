@@ -8,8 +8,8 @@ function addStation8(key,caption,view,defaults){
 {
  const nine='教学九楼（南山楼）',AName='南林教八楼（图书馆A馆）',BName='南林教八楼（图书馆B馆）'
  const nineView=(p,q,fov)=>streetView(305,42.6,.104,p,q,fov)
- addStation8(nine,'航拍停车场',nineView([-116,58,-74],[7.7,17.8,-60],36))
- addStation8(nine,'北翼屋面',nineView([-64,52,-56],[14.1,26.49,-76],35))
+ addStation8(nine,'航拍停车场',nineView([-122,68,-96],[7.7,17.6,-57],32))
+ addStation8(nine,'北翼屋面',nineView([-87,80,-86],[11.1,26.49,-69],33))
  addStation8('新操场','横向航拍',streetView(0,0,0,[-177,98,-187],[-5,1,-188],40))
  addStation8('新操场','十道起点',[-49.3,-250.87,1,.29,1.127,49])
  addStation8('门球场','操场东侧',streetView(0,0,0,[-49,44,-106],[52,2,-140],28))
@@ -32,4 +32,66 @@ function addStation8(key,caption,view,defaults){
  addStation8('玄武公寓20栋','三栋全貌',[-2,-679,28,-.03,.46,214])
  addStation8('篮球场','从北大山看',streetView(...courtSite8,[109,93,-126],[104,4,24],48))
  addStation8('运动场西侧场馆','球场西侧屋面',streetView(...courtSite8,[195,47,-13],[156.2,4,57.78],47))
+}
+
+// Register the camera to the subject visible at each timecode. A frame
+// can show several buildings. Keep their individual map bookmarks intact.
+function flightView8(row,key){
+ const street=(from,to,fov)=>streetView(0,0,0,from,to,fov)
+ const court=(from,to,fov)=>streetView(...courtSite8,from,to,fov)
+ const yf=(from,to,fov)=>streetView(-207,-114,-.994,from,to,fov)
+ const five=(from,to,fov)=>streetView(-347,-99,.247,from,to,fov)
+ const library=(from,to,fov)=>streetView(-120,45,.22,from,to,fov)
+ const shot=row.video+'-'+row.t
+ const first=key===Object.keys(row.views)[0]
+ if(!first&&!['3-96','6-30','5-371','6-39','4-36','2-37','2-59','4-70','1-149'].includes(shot))return null
+ switch(shot){
+  case '3-17':return yf([54,53,89],[2,14,-9],42)
+  case '3-92.5':return yf([-.29,46,-88],[0,19,-12],39)
+  case '3-97':return yf([-1.3,112,-162],[0,14,-41],42)
+  case '3-96':return yf([0,64,-37],[-2,6,78],42)
+  case '3-94':return streetView(-250,15,.24,[125,77,-136],[0,12,-8],27)
+  case '4-61':return court([-6,26,52],[17.45,1.1,32.88],37)
+  case '4-70':return court([19,46,31],[28.88,2.27,21.11],40)
+  case '2-59':return court([-4,161,336],[-45,5,129],46)
+  case '2-64':return streetView(-267,-262,-.57,[-7,88,78],[0,0,64],26)
+  case '5-31':return court([-88,70,128],[43.3,10.5,111],41)
+  case '3-169':return court([49,111,-137],[126,7,31],38)
+  case '4-31':return court([197,65,73],[148,2,30],55)
+  case '1-33':return court([133,70,119],[166,3,-7],44)
+  case '3-175':return court([13,157,-173],[168,6,40],41)
+  case '4-30':return court([227,69,71],[166,0,26],53)
+  case '3-62':return street([-193,130,-168],[7,2,-182],45)
+  case '1-57':return street([211,144,-241],[77,1,-238],28)
+  case '3-81':return street([-92,29,-118],[-80,1.07,-81],49)
+  case '4-36':return library([92,98,-132],[5,14,0],40)
+  case '5-149':return library([65,72,127],[-7.5,30.3,20],26)
+  case '3-155':return library([-73,49,41],[-36,16.7,23],43)
+  case '2-37':return library([-109,87,-51],[4,10,0],45)
+  case '2-28.5':return streetView(-470,-70,.25,[-26,134,-2],[0,10,-12],40)
+  case '2-45':return streetView(-445,-164,.253,[-6,54,97],[2,11,5],35)
+  case '3-111':return five([84,67,113],[4,21,6],33.2)
+  case '4-7':return five([83,70,106],[7,21,5],33.1)
+  case '6-39':return streetView(-371,-294,.946,[100,126,125],[8,12,-1],39)
+  case '6-30':return street([-202,98,81],[-263,9,-107],44)
+  case '1-80':return street([-78,125,-469],[-11,36,-669],38)
+  case '2-24':return [-546,89,2,-1.33,1.47,105]
+  case '1-149':return court([108,145,-190],[107,4,26],42)
+  case '5-47':return court([-85,76,190],[32,6,28],39)
+  case '5-371':return street([-501,130,-59],[-282,28,-111],41)
+ }
+ return null
+}
+
+// Normalized to a 1920x1080 reference for 16:9 recordings. The wide
+// originals remain accessible by opening the frame in the local album.
+function frameCrop8(r,key){
+ switch(r.video+'-'+r.t){
+  case '5-480':return [1012,569,908]
+  case '5-486':return [1045,569,875]
+  case '5-149':return [320,430,1152]
+  case '3-94':return key==='教学主楼'?[0,0,905]:null
+  case '5-287':return [314,310,1426]
+ }
+ return null
 }

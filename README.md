@@ -1,6 +1,13 @@
 # 南林漫游 V8 · 南京林业大学新庄校区
-非官方三维校园示意；楼体、尺寸、绿化、场地与周边均为参考资料近似建模，不用于测绘和导航。本版采用2026-12-30晚间 V8 光影精修最新源码。
+非官方三维校园示意；楼体、尺寸、绿化、场地与周边均为参考资料近似建模，不用于测绘和导航。
 桌面和手机共用 index.html，支持三维浏览、漫游、搜索、光影、四季、日夜和本机标注。待核实公开授权的实拍、网络照片、航拍视频、原始影像及内部配置均未发布。
+## 空中漫游
+[在线浏览](https://hezi-one.github.io/njfu-campus-map/) · [从逸夫楼开始](https://hezi-one.github.io/njfu-campus-map/#航拍@0) · [教五楼临湖面](https://hezi-one.github.io/njfu-campus-map/#教五楼@9)
+
+打开「航拍」可按地点切换三维镜头。拖动旋转或用滚轮拉近，选择「地图定位」进入对应位置。公开页面只渲染三维模型，原片和照片未上传。
+
+本轮参考六段航拍完善教五楼双翼、逸夫楼门廊、教学九楼和图书馆屋面以及运动场地。拍摄时间、透视和树木遮挡会影响判断，未能确认的部分沿用既有模型。镜头和建筑尺度均为近似值。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。
