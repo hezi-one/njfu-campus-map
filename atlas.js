@@ -138,7 +138,7 @@ const globe=places.find(o=>o.n=='地球仪一坪');globe.v.set(-546,12,89)
   canvas.width=128;canvas.height=36
   const g=canvas.getContext('2d',{willReadFrequently:true})
   g.font='bold 31px Microsoft YaHei, sans-serif';g.textBaseline='middle';g.fillStyle='black'
-  g.fillText(s<0?'团结朴实':'勤奋进取',2,18,124)
+  g.fillText(s<0?'诚朴雄伟':'树木树人',2,18,124)
   const bytes=g.getImageData(0,0,128,36).data
   for(let row=0;row<36;row++){
    let start=-1
