@@ -2,15 +2,15 @@
 // ramp without hiding other buildings or moving the campus model.
 let groundView=null
 const eyeCam=new THREE.PerspectiveCamera(50,1,.28,2600)
-function streetView(cx,cz,angle,from,to,fov){
+function streetView(cx,cz,angle,from,to,fov,minHFov=0){
  const point=([x,y,z])=>{const [X,Z]=localPoint(cx,cz,angle,x,z);return [X,y,Z]}
- return {from:point(from),to:point(to),fov}
+ return {from:point(from),to:point(to),fov,minHFov}
 }
 function startStreet(view){
  showTools(false)
  const [x,y,z]=view.from,[tx,ty,tz]=view.to
  const yaw=Math.atan2(tx-x,tz-z),pitch=Math.atan2(ty-y,Math.hypot(tx-x,tz-z))
- groundView={yaw,pitch,fov:view.fov,scale:1,from:view.from,to:view.to}
+ groundView={yaw,pitch,fov:view.fov,minHFov:view.minHFov||0,scale:1,from:view.from,to:view.to}
  eyeCam.position.set(x,y,z)
  document.body.classList.add('ground')
  $('hint').textContent='拖动环视 · 滚轮缩放 · Esc 返回地图'
@@ -56,11 +56,28 @@ function drawStreet(){
   const [x,z]=localPoint(-797,158,-1.29,0,dist)
   eyeCam.position.set(x,portrait?3.76:2.92,z)
  }
- const vfov=2*Math.atan(Math.tan(fov*Math.PI/360)*framing/scale)*180/Math.PI
- eyeCam.fov=Math.max(13,Math.min(98,vfov))
+ // Keep the full sign legible on a tall screen, without moving the
+ // camera through nearby buildings or changing the desktop viewpoint.
+ const infoVisible=!$('info').hidden&&!document.body.classList.contains('clean')
+ const halfSpan=Math.tan(groundView.minHFov*Math.PI/360)
+ let shift=0,minimum=portrait?halfSpan/eyeCam.aspect:0
+ const normal=Math.tan(fov*Math.PI/360)*framing
+ if(halfSpan&&infoVisible&&!portrait){
+  // In landscape the bottom-left card can cover the vertical inscription.
+  // Use the free width to its right only when the sign would be obscured.
+  const panel=$('info').getBoundingClientRect()
+  if(panel.left<innerWidth*.1&&panel.right<innerWidth*.6){
+   const inset=panel.right+14
+   minimum=halfSpan*innerHeight/(innerWidth-inset)
+   const leftEdge=innerWidth/2-.85*halfSpan*innerHeight/(2*Math.max(normal,minimum))
+   shift=Math.max(0,inset-leftEdge)
+  }
+ }
+ const vfov=2*Math.atan(Math.max(normal,minimum)/scale)*180/Math.PI
+ eyeCam.fov=Math.max(13,Math.min(minimum?104:98,vfov))
  eyeCam.lookAt(eyeCam.position.x+Math.sin(yaw),eyeCam.position.y+Math.tan(pitch),eyeCam.position.z+Math.cos(yaw))
- if(portrait&&!$('info').hidden&&!document.body.classList.contains('clean')){
-  eyeCam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.092,innerWidth,innerHeight)
+ if(shift||portrait&&infoVisible){
+  eyeCam.setViewOffset(innerWidth,innerHeight,-shift,portrait?innerHeight*.092:0,innerWidth,innerHeight)
  }else if(eyeCam.view?.enabled)eyeCam.clearViewOffset()
  eyeCam.updateProjectionMatrix();eyeCam.updateMatrixWorld()
  renderLandscape(eyeCam)
@@ -94,7 +111,7 @@ const looks={
  '甲楼':[[-205,-230,7,-2.12,.29,102],streetView(-205,-230,.986-Math.PI,[0,2,70],[0,7,0],47),streetView(-205,-230,.986-Math.PI,[55.19,32.27,73.93],[1,9.65,2],33)],
  '东门':[[354,-95,4.3,1.82,.257,37],streetView(354.4,-95,1.68,[-3,1.83,18],[0,4.55,0],49),[323,-76,8,2.2,.73,91],streetView(354.4,-95,1.68,[-1,1.86,-7],[-20,8,-33],57),streetView(354.4,-95,1.68,[0,2.25,-20],[0,5.9,0],49)],
  '西门':[[-797,158,5.7,-1.29,.208,79],streetView(-797,158,-1.29,[0,2.92,38.3],[0,6.05,0],47),streetView(-797,158,-1.29,[11.54,2.98,15.32],[14.27,2.55,8.21],43),[-797,158,6,-.78,.88,167]],
- '一食堂':[streetView(-533.8,-237,.243+Math.PI/2,[-1.013,3.67,26.331],[-1.13,8.912,3],53),[-547,-235,8,.5,.83,102]],
+ '一食堂':[streetView(-533.8,-237,.243+Math.PI/2,[-1.013,3.67,26.331],[-1.13,8.912,3],53,55),[-547,-235,8,.5,.83,102]],
  '逸夫楼':[streetView(-207,-114,-.994,[0,2.29,43.4],[0,10.42,3],53.55),streetView(-207,-114,-.994,[14.7,3.03,23],[6,10.87,4.6],66),[-175,-134,12,.8,.69,208],[-160,-143,11,1.69,.33,204],streetView(0,0,0,[-138,8,-65],[-147,10,-94],58),[-175,-134,8,0,1.53,229],
  streetView(-207,-114,-.994,[0,73,128],[0,14,-13],40),
  streetView(-207,-114,-.994,[-.2,36,-75],[0,12,-18],43),
