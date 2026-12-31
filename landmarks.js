@@ -83,7 +83,7 @@ function kit(poi,cx,cz,theta){
   return {box:project(box),fine:project(fine),glass:project(glass),
    sign:(text,u,y,v,w,h,color,vert=false,night=false)=>sign(text,x+c*u+s*v,y,z-s*u+c*v,w,h,rot,color,vert,night)}
  }
- function finish(){
+ function finish(surfaceTag=''){
   for(const [list,caster,glazed] of [[solids,true,false],[frames,false,false],[panes,false,true]]){
    if(!list.length)continue
    let m=mat(0xffffff)
@@ -96,6 +96,7 @@ function kit(poi,cx,cz,theta){
     geometry.setAttribute('color',new A.Float32BufferAttribute(colors,3));m.vertexColors=true
    }
    let o=batch(geometry,m,list);o.castShadow=caster
+   if(surfaceTag&&!glazed)o.userData.finish8=surfaceTag
    if(poi){o.poi=poi;specialPick.push(o)}
   }
  }
@@ -114,51 +115,7 @@ function siteLighting(d,h){
   g.globalCompositeOperation='source-in';g.fillStyle=d<.5?'#ffc260':ink;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalCompositeOperation='source-over';tex.needsUpdate=true
  }
 }
-// 学生一食堂-入口仰视图
-function studentDining(poi){
- const k=kit(poi,-533.8,-237,.243+Math.PI/2),{box,fine,glass,side,sign,beam}=k
- const wall=0xe5d6cc,belt=0xbb9386,alu=0xd5d6d1
- for(let i=-9;i<=9;i++){
-  const f=side(-9,1,i*Math.PI/18)
-  f.box(0,8.69,3.04,.81,17.38,2.3,wall)
-  for(let y of [3.28,8.79,14.31])f.fine(0,y,4.21,.77,.79,.1,belt)
- }
- box(-9,8.65,.91,5.5,17.3,4.3,wall)
- sign('学生一食堂',-9,10.57,5.32,1.8,10.35,0,'#bb852d',true)
- glass(2.4,5.45,1.12,14.8,9.9,.49,0x324951)
- for(let i=-5;i<=5;i++)fine(2.4+i*1.41,5.68,1.45,.1,9.37,.18,alu)
- for(let y of [3.7,5.12,8.4])fine(2.4,y,1.44,14.8,.14,.19,alu)
- for(let x of [-4.4,9.2])beam([x,.5,4.49],[x,10.54,4.49],.76,alu)
- box(2.4,5.11,3,14.66,.51,4.51,belt)
- box(2.4,13.8,2.9,14.8,6.68,4.55,wall)
- for(let j=0;j<=38;j++)fine(-4.75+j*.38,5.94,5.12,.061,1.37,.07,alu)
- fine(2.45,6.63,5.12,14.6,.09,.12,alu)
- for(let x of [-2.3,2.4,7.1]){
-  const ring=(a,r)=>[x+r*Math.cos(a),12.8+r*Math.sin(a),5.27]
-  const pts=[[x,12.8,5.26]],idx=[]
-  for(let i=0;i<=32;i++){
-   pts.push(ring(i*Math.PI/16,1.15))
-   if(i){beam(pts[i],pts[i+1],.18,belt);idx.push(0,i,i+1)}
-  }
-  k.surface(pts,0x425b66,idx)
-  fine(x,12.8,5.32,.083,2.2,.12,alu)
- }
- for(let i=0;i<=9;i++){
-  const f=side(9.79,1,i*Math.PI/18)
-  f.box(0,6.64,3.18,.81,12.88,2.15,wall)
-  for(let y of [3.28,8.79])f.fine(0,y,4.29,.79,.78,.09,belt)
- }
- for(let x of [16.26,19.6,23,26.36]){
-  glass(x,1.88,15.06,3.09,2.58,.26,0x38454c)
-  fine(x,1.86,15.25,.089,2.62,.1,alu)
- }
- box(21.14,3.68,15.68,14.5,1.1,1.56,0x644938)
- sign('Cotti Coffee',17.88,3.68,16.49,6.5,.82,0,'#eeeae0')
- fine(21.14,3.11,16.4,14.56,.14,1.45,0xdbc5a4)
- box(2.4,.52,2.97,14.9,1.04,4.05,0x9b6554)
- for(let i=0;i<6;i++)box(2.4,.12+i*.081,7.6-i*.49,14.9,.23+i*.16,.54,0xa45b4a)
- k.finish()
-}
+// Student dining hall 1 and its plaza return are modeled in dining8.js.
 function heritage(poi){
  const k=kit(poi,-470,-70,.25),{box,fine,glass,beam,sign,hip,side,surface}=k
  const ivory=0xe4e0d6,cream=0xf6f3eb,stone=0xada697,wood=0x524644,slate=0x51505a

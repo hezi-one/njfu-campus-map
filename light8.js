@@ -51,10 +51,27 @@ function campusMaterials(){
    diffuseColor.rgb*=vec3(.888,1.,.967)*(.92+.27*(leaves.r-.5)+.36*(leaves.g-.5));
   `
  }
+ // Small square tile courses on both the curved drum and the planar
+ // returns of Hall 1. Filter the mortar as it falls below a screen pixel.
+ programs.ceramic=programs.masonry+`
+   vec2 delta=vOutdoor.xz+vec2(533.8,237.);
+   vec2 wall=vec2(dot(delta,vec2(-.240616,-.970620)),dot(delta,vec2(.970620,-.240616)));
+   float col=wall.x;
+   vec2 drum=wall-vec2(-9.,1.);
+   vec2 corner=wall-vec2(13.59,4.62);
+   if(abs(length(drum)-4.185)<.195)col=4.185*atan(drum.x,drum.y);
+   else if(abs(length(corner)-3.83)<.28)col=3.83*atan(corner.x,corner.y);
+   else if(abs(wall.x-13.44)<.62)col=wall.y;
+   vec2 q=vec2(col,vOutdoor.y)*9.35;
+   vec2 lod=max(fwidth(q),vec2(.009));
+   vec2 mortar=1.-smoothstep(vec2(.025),vec2(.068)+lod*.51,abs(fract(q+.5)-.5));
+   vec2 coverage=mortar*(1.-smoothstep(vec2(.165),vec2(.53),lod));
+   diffuseColor.rgb*=1.-.33*max(coverage.x,coverage.y)*(1.-roofUp);
+ `
  scene.traverse(o=>{
   const m=o.material
   if(!m?.isMeshStandardMaterial||seen.has(m)||o.userData.walker||o===xitan||o===walkers)return
-  const category=(siteGlass.includes(m)||o===windowsMesh)?'glass':
+  const category=o.userData.finish8==='ceramic'?'ceramic':(siteGlass.includes(m)||o===windowsMesh)?'glass':
    ([plane,oldStadium,sportScene.pitch,sportScene.gate,...courts8.map(c=>c[1])].includes(o))?'ground':
    (o===canopy||o.name.includes('银杏')||o.name.includes('梧桐')||o.name.includes('水杉'))?'foliage':
    (!m.map&&m.onBeforeCompile!==A.Material.prototype.onBeforeCompile)?'masonry':null
@@ -83,7 +100,7 @@ function campusMaterials(){
      totalEmissiveRadiance*=lamp*mix(.065,1.,smoothstep(.20,.41,bay))*(.74+.66*pane);
     `)
    }else{
-    if(category==='masonry'){
+    if(category==='masonry'||category==='ceramic'){
      // A cool diffuse bounce restores the pale render of white walls in
      // shade, without lifting the dark glazing, contact shade or roof caps.
      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`

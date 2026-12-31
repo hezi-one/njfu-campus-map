@@ -20,6 +20,10 @@
 
 从[中庭俯看](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@6)可查看两翼窗带。切到[低连廊](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@7)看首层通道，或从[东面](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@8)查看楼翼与连廊的高度差。中庭依据不同时期的航拍和近照重建，通道位置及尺度为估计值。临时棚架未纳入模型。
 
+## 食堂广场
+
+[一食堂入口](https://hezi-one.github.io/njfu-campus-map/#一食堂@0)的弧墙、金色竖排题字和三层招牌依据入口近照调整。切换到[广场侧廊](https://hezi-one.github.io/njfu-campus-map/#一食堂@2)可以看转角店面及对面的二食堂。商铺名称对应拍摄时的状态。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。

@@ -61,7 +61,8 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  const gaps=nine&&i===11?nanshanEastGaps8(p):[]
  for(let j=0;j<count;j++)for(let y=2.6;y<h-1;y+=tower?3.2:nine?4:3.6){
   const u=(j+.5)/count
-  if(nine&&(i<=8||gaps.some(([a,b])=>u*L>a-1.25&&u*L<b+1.25))){rand();continue}
+  const hallFront=n==='一食堂'&&i>=8&&i<=10
+  if(hallFront||nine&&(i<=8||gaps.some(([a,b])=>u*L>a-1.25&&u*L<b+1.25))){rand();continue}
   wins.push([x+u*dx,y,z+u*dz,2.5,2,.36,-Math.atan2(dz,dx),rand()<.25?0x829fa8:0x496575])
  }
  }
