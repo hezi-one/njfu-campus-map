@@ -24,8 +24,12 @@
 
 [一食堂入口](https://hezi-one.github.io/njfu-campus-map/#一食堂@0)的弧墙、金色竖排题字和三层招牌依据入口近照调整。切换到[广场侧廊](https://hezi-one.github.io/njfu-campus-map/#一食堂@2)可以看转角店面及对面的二食堂。商铺名称对应拍摄时的状态。
 
+## 二村餐厅入口
+
+从[新操场旁的环岛](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@4)看两层餐厅和后方住宅，再切到[入口台阶](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@0)或[临街东端](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@3)。旧航拍用于确定建筑位置与层数，店面按改造后的街景呈现。遮挡处沿用简化窗格。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。
 - Esri World Imagery 仅作参考，原始卫星影像未上传。
-原始本地工程与个人相册未变更。若拟用于正式地图服务，请向当地主管部门核实地图审核和相关资格要求。
+本仓库只提供公开地图代码，不含本地实拍相册或原始视频。若拟用于正式地图服务，请向当地主管部门核实地图审核和相关资格要求。

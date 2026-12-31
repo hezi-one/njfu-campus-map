@@ -9,7 +9,7 @@ function squarePoint(u,v){
 const revisedHeights = {
  '生物科技大楼':39,'实验楼':23,'园林实验室':10,'老图书馆':23, '教学主楼':28.84, '教五楼':49, '研究生大楼A':79.5, '南林大厦':65,
  '文科楼':16.4, '南林教八楼（图书馆A馆）':35, '南林教八楼（图书馆B馆）':23,
- '游泳馆':14, '新体育馆':25
+ '游泳馆':14, '新体育馆':25, '二村餐厅':9.96
 }
 const siteGlass=[],siteSigns=[],specialPick=[],extras=[]
 function localPoint(cx,cz,t,x,z){

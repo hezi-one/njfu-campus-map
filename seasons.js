@@ -68,7 +68,17 @@ function seasonalGroves(){
   for(let side of [-1,1])for(let i=spacing*.41;i<L-1.44;i+=spacing){
    const X=x+(dx*i-dz*off*side)/L,Z=z+(dz*i+dx*off*side)/L
    if(Math.hypot(X+546,Z-89)<24||skip(i,side)||positions.some(([u,v])=>Math.hypot(u-X,v-Z)<5))continue
-   tree(X,Z,min+rnd()*.219,ginkgo)
+   const size=min+rnd()*.219
+   // The stair flights and landing of 二村餐厅 interrupt the roadside row.
+   // Keep the same number of trees, set back on the two grass verges.
+   const [sx,sz]=localUV(...villageShopOrigin8,X,Z)
+   if(ginkgo&&sx>-21&&sx<15&&sz>11&&sz<18){
+    const bank=sx>7?[18.32,11.251,.56]:sx>0?[4.748,11.625,.63]:sx>-9?[-5.24,12.24,.627]:sx>-16?[-9.278,11.131,.73]:[-20.51,10.14,.72]
+    tree(...localPoint(...villageShopOrigin8,bank[0],bank[1]),size*bank[2],true)
+   }else if(ginkgo&&sx>-17&&sx<14&&sz>23&&sz<30){
+    // Low edge of the playing field in flight 3 at 01:21.
+    tree(X,Z,size*.53,true)
+   }else tree(X,Z,size,ginkgo)
   }
  }
  // Chaoyang Rd, Cuizhu Rd and the approach past the three Beidashan blocks.

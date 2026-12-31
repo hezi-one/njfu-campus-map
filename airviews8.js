@@ -13,7 +13,7 @@ function addStation8(key,caption,view,defaults){
  addStation8('新操场','横向航拍',streetView(0,0,0,[-177,98,-187],[-5,1,-188],40))
  addStation8('新操场','十道起点',[-49.3,-250.87,1,.29,1.127,49])
  addStation8('门球场','操场东侧',streetView(0,0,0,[-49,44,-106],[52,2,-140],28))
- addStation8('逸夫楼','东侧环岛',streetView(0,0,0,[-51,27,-88],[-80,1,-81],42))
+ addStation8('逸夫楼','东侧环岛',streetView(0,0,0,[-13.17,30.76,-121.22],[-78.27,3.03,-77.17],33.64))
  const lib=(p,q,fov)=>streetView(-120,45,.22,p,q,fov)
  const libNE=lib([90,94,-113],[4,14,2],41)
  addStation8(AName,'两馆航拍',libNE)
@@ -63,7 +63,7 @@ function flightView8(row,key){
   case '4-30':return street([-24.8,57,-203],[-59,.3,-269],47)
   case '3-62':return street([-193,130,-168],[7,2,-182],45)
   case '1-57':return street([109,176,-185],[78,1,-188],29)
-  case '3-81':return street([-51,27,-88],[-80,1.07,-81],44)
+  case '3-81':return looks[key][row.views[key]]
   case '4-36':return library([92,98,-132],[5,14,0],40)
   case '5-149':return library([65,72,127],[-7.5,30.3,20],26)
   case '3-155':return library([-73,49,41],[-36,16.7,23],43)

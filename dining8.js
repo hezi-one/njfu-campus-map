@@ -329,3 +329,161 @@ function studentDining(poi){
 }
 addStation8('一食堂','广场侧廊',streetView(-533.8,-237,.243+Math.PI/2,[-5.27,2.52,30.19],[14.071,6.03,13.824],48))
 addStation8('一食堂','入口近看',streetView(-533.8,-237,.243+Math.PI/2,[-.77,1.723,16.34],[-4.76,7.109,3.12],67))
+
+// 二村餐厅. The two-storey building beside the traffic circle can be identified
+// by its older sign at 01:21 of flight 3. The newer street images show the
+// renovated shops at the west and east ends of the same north-facing wall.
+const villageShopOrigin8=[-45.85,-63,Math.PI+Math.atan2(8.4,35.9)]
+function villageShop8(poi,poly,legacyHeight){
+ const k=kit(poi,...villageShopOrigin8),{box,fine,glass,sign,side,beam,pt}=k
+ const pale=0xe3e1da,trim=0xe5e4de,skirt=0xaaa89f,orange=0xea8839,charcoal=0x464245
+ const steel=0xa8b0b1,shade=0x444446,moss=0x7b935b,shopGlass=0x384c49
+ poi.type='二村餐厅 · 环岛旁'
+ // Retain the original building polygon and unobserved window grid below
+ // the new roof. Keep the random stream identical for the rest of campus.
+ rand()
+ for(let i=1;i<poly.length;i++){
+  const [x,z]=poly[i-1],dx=poly[i][0]-x,dz=poly[i][1]-z,count=Math.floor(Math.hypot(dx,dz)/4)
+  for(let j=0;j<count;j++)for(let y=2.6;y<legacyHeight-1;y+=3.6){
+   const color=rand()<.25?0x829fa8:0x496575
+   if(i>2||y>8)continue
+   const u=(j+.5)/count
+   wins.push([x+u*dx,y,z+u*dz,2.5,2,.36,-Math.atan2(dz,dx),color])
+  }
+ }
+ const body=block(poly,8.89,0,0xf2e6cf,poi.base)
+ body.poi=poi;objects.push(body)
+ box(0,9.001,0,36.895,.239,10.68,0x5c5959)
+ // The low parapet and rooftop stair enclosure are visible in both periods.
+ for(const t of [-1,1]){
+  box(0,9.399,t*5.216,36.899,.788,.344,0x49464a)
+  box(18.287*t,9.399,0,.329,.788,10.67,0x49464a)
+ }
+ box(14.633,10.102,1.433,4.823,2.027,3.861,0xdad7cc)
+ box(14.633,11.162,1.433,5.428,.135,4.687,0x65504a)
+ for(let i=-10;i<=10;i++)fine(14.633+i*.25,11.264,1.433,.077,.063,4.639,0x775245)
+ for(const [cx,cz,angle,w] of [[0,5.37,0,36.894],[-18.436,0,-halfPI,10.78]]){
+  const face=side(cx,cz,angle)
+  face.box(0,4.757,0,w,8.714,.167,pale)
+  face.fine(0,9.33,.036,w+.058,.902,.176,charcoal)
+  face.fine(0,9.852,.062,w+.117,.212,.219,orange)
+  face.fine(0,.814,.06,w,1.192,.132,skirt)
+  face.fine(0,8.693,.091,w,.035,.052,0x8b8981)
+ }
+ // The east return has a single small, high opening, with the drain on its corner.
+ const east=side(-18.436,0,-halfPI)
+ east.glass(1.874,6.94,.122,1.13,1.404,.089,0x516160)
+ for(const x of [1.286,1.87,2.456])east.fine(x,6.94,.187,.058,1.477,.084,steel)
+ for(const x of [-17.964,8.96]){
+  beam([x,1.52,5.593],[x,8.973,5.593],.123,trim)
+  for(const y of [2.75,5.337,8.762])fine(x,y,5.535,.198,.086,.295,0x7d7c79)
+ }
+ // Standard windows between the photographed ends. No new tenant names
+ // or entrances have been inferred behind construction screens and trees.
+ for(const x of [-16.37,-12.816,-8.83,-4.842,-.856,3.067,6.749]){
+  const large=x<-15
+  const width=large?2.792:1.937,height=large?1.87:1.53
+  fine(x,7.19,5.477,width+.171,height+.17,.099,skirt)
+  glass(x,7.19,5.535,width,height,.071,0x637879)
+  for(const t of [-.5,0,.5])fine(x+t*width,7.19,5.604,.056,height,.079,trim)
+  for(const t of [-.5,.5])fine(x,7.19+t*height,5.603,width+.1,.066,.094,trim)
+ }
+ // Retain simple dark bays in the unseen middle section.
+ for(const x of [-10.92,-6.84,-2.76,1.32,5.4]){
+  glass(x,3.39,5.501,2.52,2.537,.092,0x42504c)
+  fine(x,3.398,5.588,.077,2.582,.112,steel)
+ }
+ function stair(x,width,n,landing){
+  const z=5.531+landing
+  box(x,.862,5.524+landing/2,width,1.412,landing+.277,0xb9b6ac)
+  fine(x,1.582,5.54+landing/2,width+.069,.078,landing+.164,0xdfdcd3)
+  for(let i=0;i<n;i++){
+   const h=1.551-i*1.366/n
+   box(x,h/2,z+.379*i,width,h,.397,0xb6b5ac)
+   fine(x,h-.002,z+.378*i+.015,width+.035,.057,.414,trim)
+   fine(x,h-.074,z+.378*i+.198,width+.042,.031,.02,0x8e8c7f)
+  }
+ }
+ stair(11.498,11.395,10,2.178)
+ stair(-13.858,9.115,8,1.487)
+ // Short paved aprons between the steps and the edge of the avenue.
+ for(const [left,right,z] of [[5.765,17.24,11.179],[-18.46,-9.269,9.839]]){
+  const end=u=>17.795+.14*u
+  k.surface([[left,.186,z],[right,.186,z],[right,.186,end(right)],[left,.186,end(left)]],0xcccbc2,[0,1,2,0,2,3],false)
+  for(let v=z+.97;v<end(left);v+=1.051)fine((left+right)/2,.193,v,right-left,.011,.029,0x999993)
+ }
+ // North-east shop, seen through the plane trees at street level.
+ box(-15.174,3.214,5.624,6.381,3.325,.29,0x745c42)
+ glass(-15.174,3.231,5.795,6.17,3.187,.158,0x564d37)
+ for(const x of [-18.19,-15.372,-13.924,-12.14])fine(x,3.219,5.89,.096,3.234,.147,0xd9d4c2)
+ fine(-15.22,5.338,5.859,6.426,1.252,.36,0x8e938c)
+ fine(-15.22,5.338,6.077,6.36,1.143,.087,0x42c344)
+ sign('1點點',-15.659,5.319,6.148,2.059,.698,0,'#fffef4')
+ // West shop. Top glass bay, charcoal strip and orange trim are aligned
+ // with the far right corner in both the daytime and dusk views.
+ box(13.664,7.413,5.504,8.647,2.781,.132,0x777b73)
+ glass(13.664,7.413,5.604,8.423,2.599,.112,0x728887)
+ for(let j=-2;j<=2;j++)fine(13.664+2.108*j,7.413,5.669,j%2?.027:.045,2.6,.063,0x9aa4a0)
+ for(const x of [11.65,14.85]){
+  for(const t of [-1,1]){
+   const u=x+t*.119
+   beam([u+.45,6.782,5.706],[u-.026,7.249,5.706],.06,t<0?0xf7d278:0xfdf7de)
+   beam([u-.026,7.249,5.706],[u+.45,7.738,5.706],.06,t<0?0xf7d278:0xfdf7de)
+  }
+ }
+ sign('橙堡',12.972,9.325,5.58,2.172,.941,0,'#fafaf9')
+ fine(16.096,9.312,5.528,3.635,.484,.077,0xfaf8f4)
+ sign('活力校园MALL',16.098,9.313,5.603,3.382,.386,0,'#973b38')
+ // Wide glass door and mullions, green shop fascia and its bottom trim.
+ box(13.37,3.409,5.687,9.792,3.69,.385,0x434440)
+ glass(13.383,3.309,5.953,9.207,3.398,.234,shopGlass)
+ for(const x of [8.518,18.244])box(x,3.263,5.971,.346,3.37,.747,moss)
+ box(11.353,3.271,6.147,1.687,3.336,.227,0xdbd8ce)
+ for(const x of [8.762,10.508,12.227,13.324,14.421,16.232,18.083]){
+  fine(x,3.29,6.136,.067,3.304,.115,0xa7ada6)
+ }
+ for(const x of [13.218,13.439])fine(x,3.036,6.273,.068,1.172,.106,0xc3a065)
+ fine(13.33,4.535,6.128,2.25,.078,.115,0xbcbab0)
+ fine(13.482,1.661,6.133,9.292,.105,.147,0x838980)
+ box(13.383,5.398,5.946,10.103,1.157,1.051,moss)
+ fine(13.383,5.918,6.496,10.252,.115,.35,0x42532b)
+ fine(13.383,4.999,6.495,10.09,.106,.079,0xede9d6)
+ sign('赛百味',10.688,5.391,6.581,1.343,.434,0,'#fffbee')
+ sign('SUB',12.375,5.431,6.655,1.704,.908,0,'#ffc43b')
+ sign('WAY',14.088,5.431,6.655,1.779,.908,0,'#179354')
+ sign('Made Fresh',16.673,5.361,6.592,2.115,.333,0,'#f7f7f3')
+ // The two-colour arrow mark and the low counter stools are visible
+ // through the street window. The dark shop interior remains unmodelled.
+ const arrow=(sg,col)=>{
+  const x=11.345,y=3.79,pts=[
+   [-.033,-.057],[-.279,.073],[-.349,.197],[-.321,.369],[-.19,.458],[.288,.458]
+  ].map(([u,v])=>[x+sg*u,y+sg*v,6.364])
+  for(let j=1;j<pts.length;j++)beam(pts[j-1],pts[j],.171,col)
+  k.surface([[x+sg*.224,y+sg*.685,6.369],[x+sg*.505,y+sg*.451,6.369],[x+sg*.224,y+sg*.241,6.369]],col,[0,1,2],false)
+ }
+ arrow(1,0x0f964e);arrow(-1,0xf6b727)
+ for(const [i,x] of [9.157,9.964,14.831,15.611,16.457,17.271].entries()){
+  const col=i%2?0x7f9148:0xd2c972
+  fine(x,2.179,6.113,.512,.054,.069,col)
+  fine(x,2.517,6.121,.5,.247,.054,col)
+  for(const t of [-1,1]){
+   fine(x+t*.19,1.911,6.114,.025,.472,.038,steel)
+   fine(x+t*.232,2.357,6.12,.023,.36,.041,steel)
+  }
+ }
+ // Orange wall and the open rail on the west side of the entry landing.
+ box(17.845,1.483,7.18,1.45,2.585,3.51,orange)
+ for(let i=0;i<5;i++)fine(18.217,3.146,5.351+i*.842,.067,.905,.061,trim)
+ for(let j=0;j<2;j++)fine(18.222,3.19+j*.331,7.047,.056,.054,3.439,trim)
+ k.finish()
+}
+{
+ const name='二村餐厅'
+ const see=(p,q,fov,min=0)=>streetView(...villageShopOrigin8,p,q,fov,min)
+ addStation8(name,'入口台阶',see([13.245,1.85,20.521],[12.7,5.21,5.61],46,51))
+ addStation8(name,'店面近景',see([10.273,2.746,15.488],[13.244,5.409,5.745],51,58))
+ addStation8(name,'转角仰视',see([7.984,2.137,14.735],[14.317,5.265,5.641],54,55))
+ addStation8(name,'临街东端',see([-19.655,2.32,16.284],[-14.585,5.082,5.758],53,47))
+ addStation8(name,'环岛俯瞰',looks['逸夫楼'][9])
+ aliases[name]='南林二村餐厅 二村食堂 南林二村食堂 橙堡 赛百味 一点点 Subway'
+}
