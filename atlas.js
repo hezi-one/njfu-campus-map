@@ -164,7 +164,7 @@ for(let [p,n,k] of G)if(n=='西潭'){
  let pond=block(p,.25,.2,0x50a6a3);xitan=pond;pond.poi=places.find(o=>o.n=='西潭');objects.push(pond)
 }
 for(let s of [-1,1])for(let i=0;i<12;i++){
- let x=-455+(.25)*(i*15-48)+s*14,z=i*15-48
+ const [x,z]=cherryLightPosition8(s,i)
  detail(x,2.8,z,.24,5.6,.24,0x405449);diskAt(x,z,.63,.8,5.7,0xffe9a9)
 }
 const people=[]
@@ -207,8 +207,8 @@ function light(minute){
  $('live').classList.toggle('on',live);$('night').textContent=d<.4?'日景':'夜景'
  document.body.classList.toggle('dark',d<.4)
  sun.position.set(-216-850*Math.sin(a),300+640*Math.max(0,Math.cos(a)),-114+420*Math.cos(a))
- lightPhase.value=d;sun.intensity=.24+2.42*d;sky.intensity=.67+.58*d
- sky.color.set(0x749ada).lerp(new A.Color(snowStrength.value?0xe0f0ff:0xe6f1ff),d)
+ lightPhase.value=d;sun.intensity=.31+2.35*d;sky.intensity=.94+.31*d
+ sky.color.set(0x80a7e4).lerp(new A.Color(snowStrength.value?0xe0f0ff:0xe6f1ff),d)
  sun.color.set(0xffaa6a).lerp(new A.Color(0xfff8ed),Math.max(0,Math.cos(a)))
  if(snowStrength.value){sun.color.lerp(new A.Color(0xeef6ff),.65);sun.intensity*=.863;sky.intensity*=1.093}
  siteLighting(d,h);windowsMesh.material.emissive.set(0xffb969).multiplyScalar((1-d)*(h>=23.5||h<6?.1:.76))
@@ -246,7 +246,7 @@ function walk(){
  update()
 }
 walk();setInterval(()=>{if(zoom>1.65&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.querySelector('dialog[open]'))walk()},160)
-$('help').onclick=()=>info('<b>南林漫游 · 使用说明</b><br>平移模式可右键或按 Shift 拖动旋转。全景漫游可单指旋转，双指平移缩放。点击地标切换视角，使用航拍按钮从空中浏览。按 L 显示标注，按 H 进入沉浸模式。<br>用范围按钮切换校园与周边，深色标注可定位校外建筑。周边楼高与外观均为估算。<br>光照、作息与行人为模拟，同步南京仅同步时间。建筑和道路基于 OSM，植被参考 Esri 影像，部分楼名和外观为估算。<br>建筑标注保存在本浏览器。相册原图需保留本地素材目录。')
+$('help').onclick=()=>info('<b>南林漫游 · 使用说明</b><br>平移模式可右键或按 Shift 拖动旋转。全景漫游可单指旋转，双指平移缩放。点击地标切换视角，使用航拍按钮从空中浏览。按 L 显示标注，按 H 进入沉浸模式。<br>用范围按钮切换校园与周边，深色标注可定位校外建筑。周边楼高与外观均为估算。<br>光照、作息与行人为模拟，同步南京仅同步时间。建筑和道路基于 OSM，植被参考 Esri 影像，部分楼名和外观为估算。<br>建筑标注保存在本浏览器。公开版仅展示模型，未收录实拍照片和视频。')
 for(const [id,name] of [['pool','游泳馆'],['dorms','玄武公寓20栋'],['nine','教学九楼（南山楼）']])$(id).onclick=()=>focusPlace(buildings.find(o=>o.base===name))
 
 // Building comparison links use a fixed base name so local annotations can

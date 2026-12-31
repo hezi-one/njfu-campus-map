@@ -20,7 +20,7 @@ function surfaceGrain(){
  return tex
 }
 function campusMaterials(){
- const noise={value:surfaceGrain()},seen=new Set()
+ const noise={value:surfaceGrain()},evening={value:eveningWalk8()},seen=new Set()
  const programs={
   glass:`
    float tier=clamp(vOutdoor.y/30.,0.,1.);
@@ -73,6 +73,28 @@ function campusMaterials(){
     vOutdoor=(modelMatrix*v8local).xyz;
    `)
    shader.fragmentShader='varying vec3 vOutdoor; uniform sampler2D uSurface; uniform float uDay;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+programs[category])
+   if(category==='glass'){
+    // Stable changes between bays and floors, without a separate light per pane.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+     #include <emissivemap_fragment>
+     vec3 cell=floor(vOutdoor*vec3(.235,.272,.235)+.31);
+     float bay=fract(sin(dot(cell,vec3(34.62,17.53,76.14)))*1612.37);
+     vec3 lamp=mix(vec3(.94,.72,.86),vec3(.76,1.38,3.31),smoothstep(.45,.66,bay));
+     totalEmissiveRadiance*=lamp*mix(.065,1.,smoothstep(.20,.41,bay))*(.74+.66*pane);
+    `)
+   }else{
+    shader.uniforms.uEvening=evening
+    const foliage=category==='foliage'
+    shader.fragmentShader='uniform sampler2D uEvening;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     if(uDay<.999&&vOutdoor.y<${foliage?'19.':'14.'}){
+      vec2 auv=(vOutdoor.xz+vec2(620.,408.))/vec2(512.,640.);
+      float roadLight=texture2D(uEvening,auv).r*(1.-uDay);
+      float lift=${foliage?'(.60-.51*smoothstep(2.5,18.,vOutdoor.y))':'(1.-smoothstep(.7,13.,vOutdoor.y))'};
+      outgoingLight+=vec3(1.,.36,.09)*roadLight*lift*(vec3(.096)+1.38*diffuseColor.rgb);
+     }
+     #include <opaque_fragment>
+    `)
+   }
   }
   m.customProgramCacheKey=()=>cache+'-v8-'+category
   m.needsUpdate=true
@@ -152,3 +174,61 @@ function renderLandscape(view){
  renderer.render(scene,view)
 }
 
+
+// Dusk lighting, interpreted from the light pools visible in flight 06.
+// This is a surface light map, not a survey of individual lamp positions.
+// The R entries are taken after prepareStreetData() adjusts the paths.
+function eveningWalk8(){
+ const c=document.createElement('canvas')
+ c.width=1024;c.height=1280
+ const ctx=c.getContext('2d')
+ ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height)
+ ctx.scale(2,2);ctx.translate(620,408)
+ ctx.globalCompositeOperation='lighter'
+ function pool(x,z,r,power){
+  const g=ctx.createRadialGradient(x,z,0,x,z,r)
+  for(const [t,f] of [[0,1],[.13,.89],[.32,.55],[.67,.137],[1,0]])g.addColorStop(t,'rgba(255,255,255,'+Math.min(1,power*f)+')')
+  ctx.fillStyle=g;ctx.fillRect(x-r,z-r,2*r,2*r)
+ }
+ function run(path,spacing,r,power,offset=0){
+  let next=0
+  for(let i=1;i<path.length;i++){
+   const [x,z]=path[i-1],dx=path[i][0]-x,dz=path[i][1]-z,len=Math.hypot(dx,dz)
+   if(len<.1)continue
+   while(next<len){
+    pool(x+(dx*next-dz*offset)/len,z+(dz*next+dx*offset)/len,r,power)
+    next+=spacing
+   }
+   next-=len
+  }
+ }
+ // 00:05, 00:30 and 00:36–39. Arena, swimming hall and the west approach.
+ const sportsWalk=R[12][0].slice(1,6)
+ run(sportsWalk,27.2,19,.88,-1.8)
+ run(sportsWalk,13,26,.15)
+ const arterial=R[30][0].slice(0,10)
+ run(arterial,26,20,.84,-4)
+ run(arterial,26,20,.61,4)
+ run(arterial,16,29,.19)
+ // 00:30. Teaching building entrance, plaza edge and crossroads.
+ const approach=R[66][0]
+ run(approach,32,19,.67,2.7)
+ run(R[47][0].slice(0,2),31,22,.57,-2.6)
+ for(const [x,z] of fivePath([[43,44],[57,36],[97,48]]))pool(x,z,21,.52)
+ // 00:44–50. Old library, cherry avenue and the life sciences forecourt.
+ const library=R[46][0].concat(R[3][0].slice(1))
+ run(library,29,16,.33,4)
+ run(library,32,15,.32,-4)
+ for(const i of [21,27])run(R[i][0],29,20,.68)
+ for(let i=0;i<12;i++)for(const side of [-1,1]){
+  const [x,z]=cherryLightPosition8(side,i)
+  pool(x,z,12,.45)
+ }
+ for(const s of [-1,1]){
+  const [x,z]=localPoint(-407,168,.235-Math.PI,s*12,29)
+  pool(x,z,22,.91)
+ }
+ const t=new A.CanvasTexture(c);t.flipY=false
+ return t
+}
+function cherryLightPosition8(s,i){return [-455+.25*(i*15-48)+s*14,i*15-48]}

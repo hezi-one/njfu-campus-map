@@ -938,11 +938,7 @@ function aquaticAndArena(poi,swim){
    rib(39.16,-3.38,.24,0xa0aab1)
   }
   for(let j=0;j<2;j++)surface(eaves[j],[0x7a8389,0x606a73][j],faces)
-  // A23 and 新体育馆-波浪屋顶侧视图: a line of crowns outside the green fence.
-  for(let j=0;j<18;j++){
-   const [tx,tz]=k.pt(-48.8+5.62*j,46.2+.48*Math.sin(3*j))
-   if(!T.some(([x,z])=>Math.hypot(tx-x,tz-z)<3.3))T.push([tx,tz,3.5+.67*Math.sin(j*5)])
-  }
+  // Flowering crowns in this strip are now part of the seasonal grove (V06, 00:37.5).
   for(let j=0;j<36;j++)fine(-51+2.84*j,1.24,51.17,.104,2.17,.13,0x357e62)
   for(let h of [.32,1.29,2.29])fine(-1.3,h,51.17,99.47,.073,.085,0x458468)
   for(let j=0;j<260;j++)fine(-51+.382*j,1.3,51.17,.025,1.93,.027,0x51785a)

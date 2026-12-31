@@ -272,6 +272,19 @@ function cherryAvenue(){
   }
   for(let j=0;j<7;j++)blossomTree(s*(18+jitter()*3),12+9.6*j,1.2+jitter()*.3)
  }
+ // V06 00:37.5–41. A light flowering row between the path and the track
+ // continues past the swimming hall. Keep the main crossing open.
+ const firstArena=clusters.length
+ const row=[]
+ for(let i=0;i<29;i++){
+  const u=-68.4+i*6.623
+  if(Math.abs(u-56)<4.3)continue
+  const v=(u< -51?49.84:u<51?49.22-(u+51)*.008:47.53-(u-51)*.013)
+  const [x,z]=localPoint(-371,-294,.946,u,v+.335*jitter())
+  row.push([x,z])
+  blossomTree(...localUV(-470,-70,.25,x,z),.879+jitter()*.165)
+ }
+ T.splice(0,T.length,...T.filter(([x,z])=>!row.some(([u,v])=>Math.hypot(x-u,z-v)<4.4)))
  const crown=batch(crownGeometry(),new A.MeshStandardMaterial({flatShading:true,vertexColors:true}),clusters)
  const buds=[],petals=[]
  for(const [x,y,z,w,h,d,a] of clusters){
@@ -286,7 +299,8 @@ function cherryAvenue(){
  tips.castShadow=fallen.castShadow=false
  const colors=[[0xfcced1,0xffe7e5,0xf3c8d0,0xfff4ea,0xeaaebf,0xfde3df],[0x6da960,0x76a653,0x50854f,0x669558,0x88b356,0x5e9145],[0xc28438,0xb05832,0xd49c32,0xde874c,0xc7854f,0xd6aa58],[0xa8ac90,0x989e85,0x819174,0x9fa389,0x85917f,0xa7a186]]
  return season=>{
-  clusters.forEach((_,i)=>crown.setColorAt(i,new A.Color(colors[season][(i*13+Math.floor(i/7))%6])))
+  const white=[0xfdeee9,0xf9e7ea,0xe9ced7,0xfff8f4,0xf6e1de,0xf3eae7]
+  clusters.forEach((_,i)=>crown.setColorAt(i,new A.Color((!season&&i>=firstArena?white:colors[season])[(i*13+Math.floor(i/7))%6])))
   crown.instanceColor.needsUpdate=true
   tips.visible=fallen.visible=season===0
   reshapeCrown(crown,clusters,season===3?.31:season===1?1.1:1,season===3?.26:1)

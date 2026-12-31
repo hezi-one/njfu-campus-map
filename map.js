@@ -70,7 +70,7 @@ function photoCard(){}
 
 const updateCherries=cherryAvenue()
 const updateGroves=seasonalGroves()
-architecture();island8();westGate();surveyPlaces();entrances();const courts8=outdoorCourts8(),oldStadium=oldField8(),sportScene=sportsFineV7();finishSites();streetFurniture();objects.push(...specialPick)
+architecture();island8();westGate();surveyPlaces();entrances();const courts8=outdoorCourts8(),oldStadium=oldField8(),sportScene=sportsFineV7();libraryCourt8();finishSites();streetFurniture();objects.push(...specialPick)
 T.splice(0,T.length,...T.filter(([x,z])=>Math.hypot(x+546,z-89)>23&&!campusGates.some(([,u,v,a])=>{
  const [dx,dz]=localUV(u,v,a,x,z)
  return Math.abs(dx)<20&&Math.abs(dz)<14||Math.abs(dx)<9&&Math.abs(dz)<32
@@ -132,7 +132,7 @@ function foliage(){
  T.forEach(([x,z],i)=>canopy.setColorAt(i,new A.Color(pal[(i*13+Math.floor(Math.abs(x)))%pal.length])))
  canopy.instanceColor.needsUpdate=true
  reshapeCrown(canopy,trees,k==3?.855:k==1?1.092:1,k==3?.84:1)
- sportScene.roses.visible=k<2;updateCherries(k);updateGroves(k)
+ sportScene.roses.visible=k<2;updateCherries(k);updateGroves(k);courtSeason8(k)
 }
 foliage()
 for(let [p,n] of G)place(p,n.replace('（南林）',''),18,'校园景观与运动场地')
@@ -151,7 +151,7 @@ for(let [road,x,z] of [['树人路',-720,135],['翠竹路',-130,-372],['朝阳�
  if(o)o.v.set(x,17,z)
 }
 const featured=['教学主楼','樱花大道','老图书馆','新操场','新体育馆','文科楼','南林教八楼（图书馆A馆）','后山','一食堂','老操场','林学院','南林二村','逸夫楼','西潭']
-featured.splice(1,0,featured.splice(6,1)[0]);featured.unshift('教学九楼（南山楼）','玄武公寓20栋','游泳馆');featured.push('地球仪一坪','甲楼','老体育馆','实验楼','大鼎','麦当劳','第二食堂','门球场');featured.unshift('西门','北一门','北二门','北三门','东门');featured.push('研究生大楼A','南林大厦','教五楼','南林一村','南大山公寓','北大山23栋','信息科学与技术学院楼','宿舍11栋','宿舍13栋','青教公寓');places.sort((a,b)=>(featured.indexOf(a.n)+1||100)-(featured.indexOf(b.n)+1||100))
+featured.splice(1,0,featured.splice(6,1)[0]);featured.unshift('教学九楼（南山楼）','玄武公寓20栋','游泳馆');featured.push('梁希雕塑','地球仪一坪','甲楼','老体育馆','实验楼','大鼎','麦当劳','第二食堂','门球场');featured.unshift('西门','北一门','北二门','北三门','东门');featured.push('研究生大楼A','南林大厦','教五楼','南林一村','南大山公寓','北大山23栋','信息科学与技术学院楼','宿舍11栋','宿舍13栋','青教公寓');places.sort((a,b)=>(featured.indexOf(a.n)+1||100)-(featured.indexOf(b.n)+1||100))
 let aimY=0,X=-164,Z=-131,angle=-.27,elev=.77,zoom=1.016,scale,dirty=false,labels=false
 for(let o of places){let e=document.createElement('button');e.textContent=labelText(o.n);e.onclick=()=>focusPlace(o);$('labels').append(e);o.e=e}
 let active=null,editing=false,orbiting=false
