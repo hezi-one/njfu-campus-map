@@ -1173,7 +1173,8 @@ function secondDining(poi,p){
  // Set the upper floor back behind the curved two-storey terrace.
  const top=[...poly.slice(0,4),[19,22.73],[19,10.1],[35.3,10.1],[35.3,4.64],...poly.slice(12)]
  const global=a=>a.map(([x,z])=>k.pt(x,z))
- for(let o of [block(p,8.75,0,tile),block(p,.15,8.75,0x818688),block(global(top),3.31,8.89,tile),block(global(top),.48,12.2,0x8a8c87)]){
+ const rounded=global(diningTerrace8(k,poi,poly))
+ for(let o of [block(rounded,8.75,0,tile),block(rounded,.15,8.75,0x818688),block(global(top),3.31,8.89,tile),block(global(top),.48,12.2,0x8a8c87)]){
   o.poi=poi;objects.push(o)
  }
  // Preserve the short returns of the V6 curtain wall outside the photographed arc.
@@ -1211,43 +1212,6 @@ function secondDining(poi,p){
  for(let x of [-1,5,11,15])beam([x,4.9,27.4],[x,6.94,23.18],.088,steel)
  for(let r=0;r<9;r++)box(7,.22+.085*r,30-r*.61,16,.26+.17*r,.65,0xb4a698)
  for(let s of [-1,1])beam([7+s*7.5,.83,30],[7+s*7.5,2.28,24.42],.115,0x874535)
- // Rounded corner follows the actual break points from the photo-registered footprint.
- for(let i=4;i<12;i++){
-  let [x,z]=poly[i],[u,v]=poly[i+1],w=Math.hypot(u-x,v-z),a=-Math.atan2(v-z,u-x)
-  const f=side((x+u)/2,(z+v)/2,a)
-  for(let y of [2.14,6.39]){
-   f.glass(0,y,.14,w+.08,3.44,.32,dark)
-   const n=Math.round(w/.93)
-   for(let j=0;j<n;j++)f.fine(w*(j/n-.5),y,.353,.075,3.44,.11,light)
-   for(let dy of [-.46,.82])f.fine(0,y+dy,.352,w+.1,.075,.12,light)
-  }
-  if(i<=7)for(let t=-2;t<=2;t++)f.fine(t*w/5,2.12,.44,w*.083,3.72,.29,light)
-  for(let y of [4.22,8.54])f.box(0,y,.24,w+.48,.77,.71,tile)
-  for(let y of [9.17,9.48,9.85])f.fine(0,y,.35,w+.18,.066,.074,steel)
-  for(let j=0;j<=5;j++)f.fine((j/5-.5)*w,9.38,.33,.056,1.02,.055,steel)
-  if(i===8){
-   // Recessed glazed vestibule and the projecting letter band seen from the square.
-   f.box(0,2.1,.51,w,3.7,.21,0x303b3d)
-   for(let j=-2;j<=2;j++){
-    f.glass(j*1.03,1.77,.64,.98,2.99,.12,0x27373e)
-    f.fine(j*1.03-.5,1.77,.743,.061,3.01,.064,steel)
-   }
-   f.fine(0,3.22,.75,w,.107,.074,light)
-   for(let s of [-1,1]){
-    f.fine(s*.46,1.58,.824,.04,.56,.06,light)
-    f.box(s*(w/2-.084),2.01,1.25,.19,3.76,.19,light)
-   }
-   f.box(0,3.88,1.02,w+.22,.14,1.71,steel)
-   f.box(0,4.23,1.79,w+.22,.74,.21,0x999993)
-   f.fine(0,4.63,1.77,w+.28,.086,.34,light)
-   f.sign('学生第二食堂',0,4.27,1.91,w*.94,.76,'#efdbac')
-  }
-  // Brushed steel column with circumferential seams.
-  if(i%2===0){
-   const m=mesh(new A.CylinderGeometry(.41,.41,8.81,16),mat(0xb0b9bd),4.57)
-   const [cx,cz]=k.pt(x,z);m.position.set(cx,4.57,cz);m.poi=poi;objects.push(m)
-  }
- }
  // High window bands in the recessed wall above the terrace (广场全景).
  box(27.12,13.36,8.3,16.25,1.43,3.58,tile)
  box(41.5,8.05,4.44,12.89,11.84,1.02,tile)
@@ -1262,14 +1226,7 @@ function secondDining(poi,p){
  box(46.4,7.28,5.01,4.06,14.46,1.03,tile)
  for(let y=1;y<14.45;y+=.82)fine(46.4,y,5.55,4.05,.031,.04,0x949b9a)
  k.sign('学生第二食堂',46.42,9.61,5.62,1.63,7.71,0,'#92703d',true)
- for(let j=0;j<3;j++){
-  const x=22.84+7.28*j,z=15.57-j*2.27
-  for(let t of [-1,1])for(let s of [-1,1])box(x+s*2.79,10.25,z+t*2.62,.32,2.83,.33,tile)
-  box(x,11.57,z,6.25,.41,6.01,tile)
-  const pts=[[x-3,11.81,z-2.83],[x+3,11.81,z-2.83],[x+3,11.81,z+2.83],[x-3,11.81,z+2.83],[x,13.3,z]]
-  surface(pts,0x829998,[0,1,4,1,2,4,2,3,4,3,0,4])
-  for(let i=0;i<4;i++)beam(pts[i],pts[4],.14,light)
- }
+ terraceRoof8(k)
  // Screened rooftop frame and the smaller curved canopy seen above the terrace.
  for(let x of [28,34])for(let z of [4,8])box(x,13.58,z,.23,2.73,.23,steel)
  for(let i=-4;i<4;i++){

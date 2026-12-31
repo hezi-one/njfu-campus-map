@@ -21,7 +21,9 @@ function newFieldTexture(g){
  function seg(x,z,u,v){g.beginPath();g.moveTo(x,z);g.lineTo(u,v);g.stroke()}
  const red='#b85c50',boundary='#fbf3df'
  stadium(48,'#62936b')
- shape('#6e9c80',[[-58,-74],[-30,-74],[-30,80],[-58,80]])
+ // 04 00:30. Mint runoff turns into the angled approach to the small blue building.
+ shape('#72aa8e',[[-59.8,-76.6],[-56.4,-79.3],[-41,-79.3],[-17.92,-73.47],[-28.41,-60.51],[-38.72,-45.88],[-59.8,-45.88]])
+ shape('#64997c',[[-59.8,-55.08],[-37.12,-55.08],[-30.12,73.4],[-59,73.4]])
  shape(red,[[-48.4,-69],[-35.36,-69],[-35.36,69],[-48.4,69]])
  stadium(46.5,red)
  g.lineWidth=.11;g.strokeStyle='#f9e8d3'
@@ -42,7 +44,13 @@ function newFieldTexture(g){
  }
  for(let z of [-65,41.5]){
   seg(edge,z,edge+10*lane,z)
-  for(let i=0;i<10;i++)g.fillText(10-i,edge+lane*(i+.5),z-.39,1.06)
+  if(z<0){
+   // 04 00:30.2. A separate number band faces the approach, ahead of the line.
+   g.strokeRect(edge,z-2.15,lane*10,2.15)
+   g.save();g.translate(edge+lane*5,z-1.558);g.rotate(Math.PI)
+   for(let i=0;i<10;i++)g.fillText(10-i,lane*(4.5-i),.375,1.02)
+   g.restore()
+  }else for(let i=0;i<10;i++)g.fillText(10-i,edge+lane*(i+.5),z-.39,1.06)
  }
  for(const z of [-40,-20,0,20])for(let i=0;i<10;i++)seg(edge+i*lane,z,edge+.53+i*lane,z)
  g.fillStyle=red;g.fillRect(-55,-40,1.65,81)
@@ -82,16 +90,7 @@ function sportsFineV7(){
  }
  g.fine(0,.53,0,.10,1.06,.10,0xbce2d1);g.finish()
  }
- for(let i=0;i<12;i++){
-  const x=-6.46+i*1.13
-  g.box(x,.54,-16.36,.96,.17,.62,0x427fac)
-  g.box(x,.83,-16.65,.96,.54,.13,0x356ca6)
-  for(let t of [-1,1])g.fine(x+t*.37,.37,-16.35,.075,.27,.42,silver)
- }
- // Blue covered bench along the west rail.
- g.box(-7.14,2.49,-3.7,1.78,.1,8.25,0x519cba)
- g.box(-7.14,.6,-3.7,.58,.14,7.9,0x5589a6)
- for(let j=0;j<5;j++)g.fine(-7.62,1.35,j*2-7.7,.095,2.32,.10,silver)
+ gateballSeats8(g)
  g.finish()
  const k=kit(null,0,0,0),leaves=[],buds=[]
  const line=[[43.3,-244.9],[48,-190],[49.1,-145],[65.85,-144.45],[67.9,-110.6],[51.7,-109.5],[49.1,-145]]
@@ -146,4 +145,53 @@ function sportsFineV7(){
  const roses=batch(new A.IcosahedronGeometry(1,1),mat(0xffffff),buds)
  T.splice(0,T.length,...T.filter(([x,z])=>!(x>47&&x<72&&z>-146&&z<-107||x>43&&x<58&&z>=-225&&z<=-145||x>-59&&x<43&&z>-252&&z<-119)))
  return {pitch,gate,roses}
+}
+
+// DT43-02 resolves the length of the blue canopy between two notice boards,
+// the northern tier, and short sections of seating under the trees on the east.
+// Unresolved wickets are kept exactly as in the earlier model.
+function gateballSeats8(g){
+ const {box,fine,beam,surface,side}=g
+ const steel=0x809597,seat=0x3282bd,edge=0x91aab6,ivory=0xd8dad1
+ function seating(x,z,a,n,colors,spacing=.58){
+  const f=side(x,z,a),L=n*spacing
+  f.fine(0,.501,-.098,L,.079,.104,edge)
+  f.fine(0,.488,.103,L,.074,.106,steel)
+  for(let j=0;j<n;j++){
+   const u=(j-(n-1)*.5)*spacing,c=colors[j%colors.length]
+   f.box(u,.602,-.026,spacing-.042,.121,.452,c)
+   f.box(u,.769,-.233,spacing-.046,.372,.095,c)
+   f.fine(u,.979,-.248,spacing-.117,.078,.104,c)
+   if(j%2===0)for(const t of [-1,1])f.fine(u,.381,t*.131,.061,.282,.072,steel)
+  }
+ }
+ seating(-.57,-16.435,0,15,[0x428ad0,seat,0x2c74b2])
+ seating(7.367,-11.643,-halfPI,12,[0x6292bc,0x90b8df,ivory,0x5693c3])
+ seating(7.387,-5.582,-halfPI,6,[seat,0x5486be,ivory])
+ // The covered bench follows the west rail past the divider between the courts.
+ seating(-7.303,.043,halfPI,28,[0x558ea5,0x5286a6])
+ const canopy=(u,z)=>[-7.101+u,2.629-.331*u*u,z]
+ const panels=[],indices=[]
+ for(let j=0;j<=10;j++){
+  const x=-.817+j*.165,q=2*j
+  panels.push(canopy(x,-8.84),canopy(x,8.88))
+  if(j)indices.push(q-2,q-1,q,q,q-1,q+1)
+ }
+ const shade=surface(panels,0x4e9bb1,indices,false)
+ shade.material.transparent=true;shade.material.opacity=.828;shade.material.depthWrite=false
+ for(let j=0;j<=8;j++){
+  const z=-8.812+j*2.207
+  beam([-7.794,.262,z],canopy(-.693,z),.072,steel)
+  beam([-7.794,1.739,z],canopy(.448,z),.061,edge)
+  for(let k=0;k<8;k++)beam(canopy(-.817+k*.206,z),canopy(-.611+k*.206,z),.047,ivory)
+ }
+ for(const x of [-.807,.824])beam(canopy(x,-8.843),canopy(x,8.89),.073,edge)
+ for(const s of [-1,1]){
+  const z=s*10.22
+  box(-8.101,1.708,z,.098,1.077,2.416,ivory)
+  for(const i of [-1,1]){
+   fine(-8.137,1.708+i*.53,z,.094,.062,2.48,steel)
+   fine(-8.125,1.256,z+i*1.198,.09,2.064,.065,steel)
+  }
+ }
 }

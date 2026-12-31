@@ -83,6 +83,17 @@ function campusMaterials(){
      totalEmissiveRadiance*=lamp*mix(.065,1.,smoothstep(.20,.41,bay))*(.74+.66*pane);
     `)
    }else{
+    if(category==='masonry'){
+     // A cool diffuse bounce restores the pale render of white walls in
+     // shade, without lifting the dark glazing, contact shade or roof caps.
+     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      float pale=smoothstep(.49,.848,min(diffuseColor.r,min(diffuseColor.b,diffuseColor.g)));
+      float vertical=1.-smoothstep(.29,.88,abs(vSnowUp));
+      float shade=1.-smoothstep(.425,.912,dot(outgoingLight,vec3(.2126,.7152,.0722)));
+      outgoingLight+=vec3(.161,.178,.199)*uDay*pale*vertical*shade*(.65+.35*smoothstep(0.,12.,vOutdoor.y));
+      #include <opaque_fragment>
+     `)
+    }
     shader.uniforms.uEvening=evening
     const foliage=category==='foliage'
     shader.fragmentShader='uniform sampler2D uEvening;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`

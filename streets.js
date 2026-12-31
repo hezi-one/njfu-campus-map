@@ -192,7 +192,11 @@ function streetPaint(){
  for(let [x,z,n,j] of [[252,-58,18,-1],[259,-58,17,1],[282,-61,15,1]])parking(x,z,.1,n,j)
  // V5 04:47 shows the short teaching wing on this former placeholder parking strip.
  for(let s of [-1,1])parking(...localPoint(-445,-164,.253,(s>0?20:-16),26),.253,3,s)
- crossing(-490,-282,-.588,10.6,12)
+ // Dining plaza crossing, from the satellite view and corner photographs 212 to 225.
+ for(let i=0;i<16;i++){
+  const [x,z]=localPoint(-491.04,-280.3,-.473,0,(i-7.5)*1.183)
+  mark(x,z,14.34,.38,-.473)
+ }
  parking(...oldPath([[10.02,-30.31]])[0],.25,4,-1)
  parking(...hotelPath([[-46,-2]])[0],.406,13,-1)
  // Remove tree trunks in new lanes and under new modelling surfaces.
