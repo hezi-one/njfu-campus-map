@@ -16,12 +16,25 @@ function startStreet(view){
  $('hint').textContent='拖动环视 · 滚轮缩放 · Esc 返回地图'
  update()
 }
+// Keep the selected view reachable after a deep link or rotation.
+function showActiveView8(){
+ const button=document.querySelector('#info .look[aria-pressed=true]')
+ if(!button||!button.getClientRects().length)return
+ const strip=button.parentElement
+ if(strip.scrollWidth>strip.clientWidth+1){
+  const box=strip.getBoundingClientRect(),item=button.getBoundingClientRect()
+  strip.scrollLeft+=(item.left+item.right-box.left-box.right)/2
+ }
+ button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
+}
+window.addEventListener('resize',()=>requestAnimationFrame(showActiveView8))
 function leaveStreet(){
  if(!groundView)return
  groundView=null
  document.body.classList.remove('ground')
  mode(orbiting)
  document.querySelectorAll('#info .look').forEach((b,i)=>b.setAttribute('aria-pressed',i===0))
+ showActiveView8()
  update()
 }
 function drawStreet(){
@@ -81,7 +94,7 @@ const looks={
  '东门':[[354,-95,4.3,1.82,.257,37],streetView(354.4,-95,1.68,[-3,1.83,18],[0,4.55,0],49),[323,-76,8,2.2,.73,91],streetView(354.4,-95,1.68,[-1,1.86,-7],[-20,8,-33],57),streetView(354.4,-95,1.68,[0,2.25,-20],[0,5.9,0],49)],
  '西门':[[-797,158,5.7,-1.29,.208,79],streetView(-797,158,-1.29,[0,2.92,38.3],[0,6.05,0],47),streetView(-797,158,-1.29,[11.54,2.98,15.32],[14.27,2.55,8.21],43),[-797,158,6,-.78,.88,167]],
  '一食堂':[streetView(-533.8,-237,.243+Math.PI/2,[-.9,3.83,22.7],[-1.6,8.49,3],64),[-547,-235,8,.5,.83,102]],
- '逸夫楼':[streetView(-207,-114,-.994,[0,2.33,41],[0,10.48,3],45),streetView(-207,-114,-.994,[14.7,3.03,23],[6,10.87,4.6],66),[-175,-134,12,.8,.69,208],[-160,-143,11,1.69,.33,204],streetView(0,0,0,[-138,8,-65],[-147,10,-94],58),[-175,-134,8,0,1.53,229],
+ '逸夫楼':[streetView(-207,-114,-.994,[0,2.29,43.4],[0,10.42,3],53.55),streetView(-207,-114,-.994,[14.7,3.03,23],[6,10.87,4.6],66),[-175,-134,12,.8,.69,208],[-160,-143,11,1.69,.33,204],streetView(0,0,0,[-138,8,-65],[-147,10,-94],58),[-175,-134,8,0,1.53,229],
  streetView(-207,-114,-.994,[0,73,128],[0,14,-13],40),
  streetView(-207,-114,-.994,[-.2,36,-75],[0,12,-18],43),
  streetView(-207,-114,-.994,[-.69,2.18,-26.7],[-1.26,7.76,-65],51)],
@@ -178,7 +191,7 @@ function detailControls(o){
   b.onclick=()=>{
    setLandmarkView(o,i)
    for(let node of group.children)node.setAttribute('aria-pressed',node===b)
-   if(innerWidth<761)group.scrollLeft=b.offsetLeft-group.offsetLeft-(group.clientWidth-b.clientWidth)/2
+   showActiveView8()
   }
   group.append(b)
  })

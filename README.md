@@ -10,6 +10,12 @@
 
 地图收录 48 个航拍视角，包括[老图书馆北侧庭院](https://hezi-one.github.io/njfu-campus-map/#梁希雕塑@2)和[两馆前的春花](https://hezi-one.github.io/njfu-campus-map/#新体育馆@6)。可从季节菜单切换到冬天查看庭院雪景，或把时间调到傍晚查看道路照明。天气、灯光和树木随季节变化的表现均为模拟。
 
+## 从地面看校园
+
+- [逸夫楼正门](https://hezi-one.github.io/njfu-campus-map/#逸夫楼@0)朝向教五楼。沿台阶看过去，弧廊两边各有两块红褐色方饰。
+- [教五楼花坛仰望](https://hezi-one.github.io/njfu-campus-map/#教五楼@11)可看到门厅、两翼和屋顶。切换到「铜鼎」可看广场另一侧。
+- [第二食堂转角](https://hezi-one.github.io/njfu-campus-map/#第二食堂@4)可以看花格、圆柱和连廊。另有[门球场蓝棚](https://hezi-one.github.io/njfu-campus-map/#门球场@3)和[生物科技大楼](https://hezi-one.github.io/njfu-campus-map/#生物科技大楼@4)的独立视角。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。

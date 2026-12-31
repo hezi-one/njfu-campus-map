@@ -293,3 +293,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  body:not(.ground):not(.expanded):not(:has(#info:not([hidden]))) #climate{padding:3px 7px;font-size:11px;gap:5px}
  #climate #timeName{padding-left:5px}
 }
+
+/* Wide phones and short windows share the one-row view selector. */
+@media(max-height:555px){
+ body #info,body.ground #info{padding:10px 12px;line-height:1.48;border-radius:18px;font-size:12px;scrollbar-width:thin}
+ body #info .loc,body #info .photoCard img{display:none}
+ body #info b{font-size:16px}
+ body #info .row:has(.look){display:flex;gap:5px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;overscroll-behavior-x:contain;max-width:100%}
+ body #info .look{flex:none;margin:0;white-space:nowrap;min-height:33px;border-radius:12px;padding:6px 9px;font-size:12px}
+ body #info .compareHere,body #info .photoCard{margin-top:6px;min-height:31px;padding:5px 3px;font-size:11px;letter-spacing:0;line-height:1.46;justify-content:center;align-items:center}
+ body #info:has(.compareHere):has(.photoCard) :is(.photoCard,.compareHere){display:inline-flex;width:49%;vertical-align:middle}
+ body #info .compareHere+.photoCard{margin-left:2%}
+}
+@media(min-width:761px) and (max-height:555px){
+ body.ground:has(#info:not([hidden])) nav,body.clean:has(#info) nav,body.editing:has(#info) nav{display:none}
+ body:not(.ground):has(#info:not([hidden])) #scope{display:none}
+}
+@media(max-width:760px) and (max-height:520px){
+ body.ground nav,body.ground:has(#info:not([hidden])) nav{width:auto;top:10px;display:flex;padding:4px;border-radius:19px}
+ body.ground nav button#clean{min-width:75px;padding:8px;border-radius:16px}
+ body:not(.clean) #info,body.ground #info{max-height:calc(100dvh - 132px);width:min(295px,46vw)}
+ body:not(.ground) nav,body:not(.ground):has(#info:not([hidden])) nav{width:min(345px,50vw)}
+ body header,body:has(#info:not([hidden])) header{width:min(300px,53vw)}
+ body header h1 span{display:none}
+ body #info .row:has(.look){scrollbar-width:none}
+}

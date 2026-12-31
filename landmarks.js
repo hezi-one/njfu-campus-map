@@ -625,20 +625,58 @@ function teachingFive(poi){
   }
  }
  // DT24_航拍01: round flower island on the entrance axis, separate from the ding by the road.
- const bed=kit(null,...squarePoint(440,400),squareYaw-.112)
- for(let i=0;i<40;i++){
-  const a=i*Math.PI/20
-  bed.fine(4.98*Math.sin(a),.26,4.98*Math.cos(a),.81,.22,.24,0x9f9a93,a)
- }
- for(let i=0;i<27;i++){
-  const x=(i-13)*.34,r=Math.sqrt(4.73**2-x*x)
-  if(r<1.01)continue
-  for(let s of [-1,1]){
-   bed.box(x,.31,s*(r+1.01)/2,.345,.31,r-1,0x6a913c)
-   bed.fine(x,.52,s*(r-.17),.34,.21,.28,i%2?0xe48f30:0xe5b649)
+ {
+  const bed=kit(null,...squarePoint(440,400),squareYaw-.112)
+  for(let i=0;i<40;i++){
+   const a=i*Math.PI/20
+   bed.fine(4.98*Math.sin(a),.26,4.98*Math.cos(a),.81,.22,.24,0x9f9a93,a)
   }
+  // V4 00:07 and V3 01:51 show the two yellow crescents, exposed
+  // soil and paved crossing. The low close-up resolves the individual blooms.
+  const foliage=[],blooms=[],centres=[]
+  let floralSeed=245
+  const jitter=()=>((floralSeed=floralSeed*16807%2147483647)/2147483647)
+  for(let i=-24;i<=24;i++){
+   const x=i*.19,r=Math.sqrt(4.819**2-x*x),inner=1.436
+   if(r<=inner)continue
+   for(let s of [-1,1]){
+    bed.box(x,.302,s*(r+inner)/2,.194,.25,r-inner,0x67533f)
+    const near=inner+(r-inner)*.37,depth=r-near
+    if(depth<.12)continue
+    bed.fine(x,.442,s*(r+near)/2,.199,.069,depth,0x576329)
+    // Use an independent sequence so changing the plants cannot change
+    // any trees or lit windows elsewhere on campus.
+    const rows=Math.ceil(depth/.192)
+    for(let j=0;j<rows;j++){
+     const z=near+depth*(j+.5+.51*(jitter()-.5))/rows
+     const [u,v]=bed.pt(x+.088*(jitter()-.5),s*z)
+     const a=jitter()*Math.PI*2,y=.553+.103*jitter()
+     const h=.079+jitter()*.045
+     foliage.push([u,.482,v,.143,y-.489,.113,a,[0x60723a,0x5c732e,0x475b22,0x446535][Math.floor(jitter()*4)]])
+     if(jitter()<.062)continue
+     blooms.push([u,y,v,h,h,h,a,[0xffd62b,0xffcd13,0xf8b820,0xfdd861][Math.floor(jitter()*4)]])
+     centres.push([u,y+.023,v,.033,.028,.03,a,0xe78d09])
+    }
+   }
+  }
+  const petals=[],idx=[]
+  for(let i=0;i<5;i++){
+   const a=i*2*Math.PI/5,base=petals.length/3
+   petals.push(0,0,0)
+   for(const [t,d,h] of [[-.73,.61,.32],[-.43,1,.51],[.25,1.1,.46],[.78,.64,.22]])
+    petals.push(d*Math.cos(a+t),h,d*Math.sin(a+t))
+   for(let j=1;j<4;j++)idx.push(base,base+j+1,base+j)
+  }
+  const corolla=new A.BufferGeometry()
+  corolla.setAttribute('position',new A.Float32BufferAttribute(petals,3))
+  corolla.setIndex(idx);corolla.computeVertexNormals()
+  const flowerMat=mat(0xffffff)
+  flowerMat.side=A.DoubleSide
+  batch(corolla,flowerMat,blooms).castShadow=false
+  batch(new A.IcosahedronGeometry(1,0),mat(0xffffff),foliage).castShadow=false
+  batch(new A.OctahedronGeometry(1),mat(0xffffff),centres).castShadow=false
+  bed.finish()
  }
- bed.finish()
  // Nested arcs around the plinth and the curving transition from the steps to the court.
  const stair=kit(null,...squarePoint(365,160),squareYaw)
  function curb(points,rows,width){

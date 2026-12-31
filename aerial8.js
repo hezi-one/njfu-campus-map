@@ -11,8 +11,8 @@ function yifuAtrium(poi){
  // 第5段 06:40 扇形屋面、入口及铺地。第3段 00:17 立面、01:32 内院回廊。
  const k=kit(poi,-207,-114,-.994),{box,fine,glass,side,beam,surface,pt}=k
  const cream=0xe9e6df,panel=0xd9c9bd,sand=0xccc2b6,edge=0x999997,steel=0xabb2b4
- const dark=0x333b40,shadow=0x504b47,bronze=0x704033,brown=0x583126,white=0xeaece8
- const piers=[]
+ const dark=0x333b40,shadow=0x504b47,bronze=0x85482e,brown=0x673927,white=0xeaece8
+ const piers=[],hedges=[]
  // Old placeholder trees overlapped the court fountain and entrance. Use
  // paired beds for the court and the photographed tree line outside instead.
  T.splice(0,T.length,...T.filter(([x,z])=>{
@@ -27,42 +27,82 @@ function yifuAtrium(poi){
  function post(x,z,y,h,d,c){
   const [u,v]=pt(x,z);piers.push([u,y,v,d,h,d,0,c])
  }
- // The two splayed stair towers. In V3 00:18 there is an inverted triangle
- // inside each of the four red-brown square surrounds, above an open landing.
+ // Photo 192 resolves the four sloped metal faces inside each red surround.
+ // The upper facet is the pale triangle seen in flight 03 at 00:18.
  for(const s of [-1,1]){
   const a=-s*.408,f=side(s*15.58,5.02,a)
-  f.box(0,10.62,-3.53,12.5,21.24,6.98,panel)
+  // Deep reveals between the stone piers. Only the upper strip
+  // spans both stair openings. Course joints stop at each jamb.
+  f.box(0,10.62,-4.145,12.5,21.24,5.75,panel)
   f.fine(0,21.34,-3.5,12.64,.27,7.18,0xbdae9f)
-  for(let j=0;j<23;j++)f.fine(0,1.07+j*.88,.016,12.39,.035,.04,0xae9e90)
-  for(let j=-2;j<=2;j++)f.fine(j*2.4,10.59,.012,.033,21.15,.051,0xc5b5a9)
+  function facing(l,r,lo,hi){
+   f.box((l+r)*.5*s,(lo+hi)*.5,-.636,r-l,hi-lo,1.193,panel)
+   for(let j=0;j<35;j++){
+    const y=.53+j*.598
+    if(y>lo&&y<hi)f.fine((l+r)*.5*s,y,-.031,r-l,.021,.034,0xb8a99b)
+   }
+   for(let j=-5;j<=5;j++){
+    const x=j*1.178
+    if(x>l&&x<r)f.fine(x*s,(lo+hi)*.5,-.029,.019,hi-lo,.031,0xc0afa4)
+   }
+  }
+  facing(-6.25,6.25,13.266,21.24)
+  for(const [l,r] of [[-6.25,-2.55],[.41,1.81],[4.77,6.25]])facing(l,r,0,13.266)
   for(const u of [-1.07,3.29]){
    const x=u*s
-   f.box(x,17.96,.13,3.32,3.42,.32,0x79392a)
-   f.glass(x,17.96,.311,1.86,2.04,.094,0x504a43)
-   let uv=[[-.89,.79],[.89,.79],[0,-.51]].map(([dx,dy])=>{let [X,Z]=localPoint(s*15.58,5.02,a,x+dx,.373);return [X,17.96+dy,Z]})
-   surface(uv,0xf6efe0,[0,1,2],false)
-   f.box(x,8.07,.1,3.05,14.96,.26,0x45413d)
+   f.box(x,17.96,.078,3.132,3.385,.189,0x984f3d)
+   for(let j=-2;j<=2;j++)f.fine(x,17.96+j*.58,.183,3.088,.025,.022,0x884936)
+   f.fine(x,17.96,.219,1.807,1.824,.156,0xe5c69b)
+   f.fine(x,17.96,.304,1.717,1.736,.036,0x6c553d)
+   const inset=[[-.804,.805],[.804,.805],[.804,-.805],[-.804,-.805],[0,0]].map(([dx,dy],j)=>{
+    const [u,v]=localPoint(s*15.58,5.02,a,x+dx,j===4?.891:.34)
+    return [u,17.96+dy,v]
+   })
+   const metals=[0xf6f0e6,0xc9baa3,0x6a6056,0xcfc0a9],facet=[],tint=[]
+   for(let i=0;i<4;i++){
+    facet.push(inset[i],inset[4],inset[(i+1)%4]);tint.push(...Array(3).fill(metals[i]))
+   }
+   surface(facet,tint,[0,1,2,3,4,5,6,7,8,9,10,11],false)
+   // Video 03 at 00:18. The outer opening exposes the inclined
+   // flight, while the inner one opens on a shaded landing.
+   f.box(x,7.011,-1.208,2.973,12.47,.138,0x4f4c47)
    for(let j=0;j<3;j++){
-    const y=3.19+j*4.14
-    f.glass(x,y,.263,2.84,3.86,.106,0x31373a)
-    f.fine(x,y+1.87,.39,3.1,.48,.66,0xccc1b5)
-    {
-     for(let m=0;m<3;m++)f.fine(x,y+.3+m*.27,.614,3.03,.055,.078,0xc4c7c4)
-     for(let t of [-1,1])f.fine(x+t*.93,y+.59,.612,.045,.74,.08,0xa7acab)
+    const sill=1.064+j*4.14
+    f.glass(x,sill+1.686,-1.094,2.923,3.357,.081,0x28323b)
+    for(let t of [-1,1]){
+     f.fine(x+t*1.326,sill+1.656,-.611,.224,3.346,1.056,0xb6aa9c)
+     f.fine(x+t*.556,sill+1.664,-1.027,.074,3.324,.066,0x878984)
     }
+    f.fine(x,sill+2.424,-1.018,2.733,.083,.089,0x838482)
+    f.box(x,sill-.412,-.556,3.002,.83,1.233,panel)
+    f.fine(x,sill-.407,.063,2.97,.022,.052,0xb5a594)
+    f.fine(x,sill,-.134,2.997,.068,.469,0xb1a599)
+    for(let m=0;m<5;m++)f.fine(x,sill+.177+m*.214,-.111,2.925,m===4?.052:.033,.053,0xc2c6c5)
+    for(let t of [-1,1])f.fine(x+t*.733,sill+.508,-.12,.044,1.018,.077,0xb6b7b5)
     if(u>0&&j>0){
-     const start=localPoint(s*15.58,5.02,a,x-1.4,.381),end=localPoint(s*15.58,5.02,a,x+1.4,.381)
-     beam([start[0],y-1.28,start[1]],[end[0],y+1.4,end[1]],.19,0xa89d8e)
+     // Separate treads reveal the slope through the stone frame in oblique views.
+     const point=(u,v)=>localPoint(s*15.58,5.02,a,x+u,v)
+     const start=point(-1.39,-.621),end=point(1.39,-.621)
+     beam([start[0],sill+.201,start[1]],[end[0],sill+2.614,end[1]],.234,0xb5a795)
+     for(let n=0;n<13;n++){
+      const h=sill+.377+2.42*(n+.5)/13
+      f.fine(x-1.388+2.776*(n+.5)/13,h,-.689,.226,.191,.48,0xcbbfb1)
+     }
     }
    }
-   f.fine(x,14.49,.23,3.07,2.21,.48,panel)
-   for(let j=-1;j<=1;j++)f.fine(x,14.49+j*.82,.481,3.07,.024,.042,0xb8a99c)
   }
   if(s>0)f.sign('逸夫科技实验楼',-4.22,12.86,.23,1.45,11.24,'#ab7822',true)
   // Glazed stair tower above the stone return.
   f.box(-3.72*s,22.02,-4.52,3.31,2.62,4.24,white)
   f.glass(-3.72*s,22.04,-2.33,2.09,2.26,.14,0x424e58)
   f.fine(-3.72*s,22.06,-2.21,2.09,.069,.087,steel)
+  f.fine(-3.72*s,22.092,-2.191,.071,2.25,.116,steel)
+  f.fine(-3.72*s,23.212,-2.25,2.421,.217,.463,0xe5e0d9)
+  for(let j of [-1,1]){
+   const q=-3.72*s+j*.528
+   f.fine(q,21.738,-2.048,.997,.695,.056,0x546672)
+   f.fine(q,21.368,-1.957,1.03,.075,.174,steel)
+  }
  }
  // Trapezoidal roof. The core runs up to the inner arc and carries the floor slabs.
  const pos=(u,t)=>[(10.22+7.12*t)*u,5.86-26.33*t-(2.04-4.09*t)*u*u]
@@ -89,20 +129,31 @@ function yifuAtrium(poi){
   box(0,9.93,-.42-15.4*t,w,19.76,1.17,cream)
  }
  box(0,10,-15.97,34.46,20,3.48,white)
- // Three full bands of projecting louvers and the darker glazed clerestory.
+ // Open curved top gallery in 192. The glazing sits behind the round posts.
+ // The front edge has five thin rails and a deeper segmented fascia.
  for(let i=-9;i<=9;i++){
   let t=i*.0433
   const x=25*Math.sin(t),z=25*Math.cos(t)-19.18,bay=side(x,z,t)
   bay.box(0,12.52,-2.22,1.18,14.13,4.53,panel)
-  bay.glass(0,20.57,.083,1.116,1.89,.176,0x5d7375)
-  bay.fine(-.54,20.56,.221,.077,1.94,.176,steel)
-  if(i%3===0)bay.box(0,20.56,.2,.27,1.98,.36,cream)
-  bay.fine(0,21.64,.11,1.27,.236,.57,edge)
+  bay.glass(0,20.383,-1.221,1.163,1.861,.175,0x37464e)
+  bay.fine(-.501,20.384,-1.122,.076,1.898,.196,steel)
+  bay.box(0,19.481,.087,1.211,.192,2.984,0x8d8e8c)
+  bay.box(0,21.49,.23,1.194,.236,3.024,0x616c70)
+  bay.fine(0,21.648,1.723,1.189,.531,.165,0xdadad2)
+  bay.fine(-.58,21.648,1.807,.028,.533,.053,0x909292)
+  bay.fine(0,21.286,.457,.147,.127,2.49,0x627177)
+  if(i%2===0)post(x+Math.sin(t)*.615,z+Math.cos(t)*.615,20.457,1.893,.393,0xd1cfca)
+  for(let j=0;j<5;j++)bay.fine(0,19.743+j*.195,1.477,1.174,j===4?.064:.034,.051,0xb7bebe)
+  bay.fine(-.56,20.033,1.462,.044,1.013,.052,0xa7b1b1)
+  if((i+9)%3===0)post(x+.533*Math.sin(t),z+.533*Math.cos(t),12.637,12.146,.412,0xd9d2c6)
   for(let j=0;j<3;j++){
    const y=8.47+j*4.22
    bay.glass(0,y,.12,1.15,3.28,.227,0x314654)
    bay.fine(-.513,y,.31,.076,3.26,.22,steel)
-   for(let m=-2;m<=2;m++)bay.fine(0,y+.55*m,.762,1.177,.12,1.138,0xeee7d9)
+   for(let m=-2;m<=2;m++)bay.fine(0,y+.576*m,.967,1.177,.102,.359,0xefe8da)
+   for(let m of [-1,1])bay.fine(0,y+.764*m,.259,1.14,.065,.092,0xbdb8b0)
+   bay.fine(0,y,.329,.061,3.11,.172,0xb5b3aa)
+   if(i%2===0)bay.fine(-.482,y,.899,.052,2.833,.109,0xdbd2c2)
    bay.box(0,y+2.02,.72,1.19,1.15,1.64,0xa5acae)
    bay.fine(0,y+1.51,1.55,1.193,.15,.13,0x757f81)
    bay.fine(-.532,y+2.01,1.55,.023,1.09,.029,0x7e8e93)
@@ -115,8 +166,8 @@ function yifuAtrium(poi){
  box(0,3.11,1.2,20.21,5.94,2.38,brown)
  for(let j=-5;j<=5;j++){
   const x=j*1.817
-  glass(x,3.42,2.43,1.677,4.12,.168,0x332923)
-  fine(x-.886,3.247,2.57,.149,4.62,.173,bronze)
+  glass(x,3.42,2.43,1.649,4.12,.168,0x48372d)
+  fine(x-.886,3.247,2.57,.18,4.62,.173,bronze)
   fine(x,4.39,2.57,1.82,.144,.172,bronze)
   if(Math.abs(j)<4)fine(x+.71,3.04,2.665,.069,.974,.106,0xd4b574)
  }
@@ -191,10 +242,21 @@ function yifuAtrium(poi){
  }
  for(let s of [-1,1]){
   box(6*s,1.02,28.53,2.36,.297,4.42,0x867f75,.338*s)
-  for(let j=-2;j<=2;j++)fine(6*s+.261*s*j,1.608,28.53+.777*j,2.13,.99,.854,j%2?0x5b743b:0x5f793b,.338*s)
+  // Planting beds flank the stairs. Keep the dark hedge visible
+  // between small clumps of the copper foliage in the frontal photo.
+  fine(6*s,1.496,28.53,2.125,.733,4.213,0x59713d,.338*s)
+  for(let j=-8;j<=8;j++)for(let m=-4;m<=4;m++){
+   const n=j*17+m*21+s
+   const [u,v]=localPoint(6*s,28.53,.338*s,m*.231+.047*Math.cos(n),j*.241)
+   const y=1.849+.046*Math.sin(n*3.835)
+   const [hx,hz]=pt(u,v)
+   hedges.push([hx,y,hz,.311,.214+.052*Math.sin(n),.265,.405*n,
+    [0x607945,0x7b7b3b,0xa06a3e,0x8e6235,0x526f33,0x925632][Math.abs(n)%6]])
+  }
   box(s*12.8,1.268,8.85,4.81,.69,2.42,0xa69d90,-.29*s)
   box(s*12.8,1.82,8.85,4.57,.797,2.21,0x58723b,-.29*s)
  }
+ batch(new A.IcosahedronGeometry(1,0),mat(0xffffff),hedges).castShadow=false
  // Connect the bottom tread to the painted crossing. Light paving and
  // curved joint follow the feed from the plaza, not the roadway.
  box(0,.134,34.63,22.17,.193,9.05,0xbdb8ad)

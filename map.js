@@ -178,7 +178,7 @@ function draw(){
  }}
 function update(){if(!dirty){dirty=true;requestAnimationFrame(draw)}}
 onresize=()=>{renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);update()}
-function info(s){$('info').hidden=false;$('info').innerHTML='<button onclick="this.parentNode.hidden=true">×</button>'+s}
+function info(s){$('info').hidden=false;$('info').scrollTop=0;$('info').innerHTML='<button aria-label="关闭地点详情" onclick="this.parentNode.hidden=true">×</button>'+s}
 function focusPlace(o){
  if(editing){if(o.id!=null)choose(o);return}
  if(o.city&&!outside?.visible)cityView(true)
