@@ -70,7 +70,7 @@ function photoCard(){}
 
 const updateCherries=cherryAvenue()
 const updateGroves=seasonalGroves()
-architecture();westGate();surveyPlaces();entrances();const courts8=outdoorCourts8(),oldStadium=oldField8(),sportScene=sportsFineV7();finishSites();streetFurniture();objects.push(...specialPick)
+architecture();island8();westGate();surveyPlaces();entrances();const courts8=outdoorCourts8(),oldStadium=oldField8(),sportScene=sportsFineV7();finishSites();streetFurniture();objects.push(...specialPick)
 T.splice(0,T.length,...T.filter(([x,z])=>Math.hypot(x+546,z-89)>23&&!campusGates.some(([,u,v,a])=>{
  const [dx,dz]=localUV(u,v,a,x,z)
  return Math.abs(dx)<20&&Math.abs(dz)<14||Math.abs(dx)<9&&Math.abs(dz)<32

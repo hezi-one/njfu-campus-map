@@ -165,9 +165,8 @@ function heritage(poi){
  // Four-storey south reading rooms; the book stack and the return wing are set back.
  box(0,8.36,-9,63.6,16.72,17.5,ivory)
  box(0,1.05,-9,64,1.85,17.9,stone)
- box(-5.5,7.55,-31,24.8,15.1,28,0xe3d8be)
- box(-2,7.98,-42,32,15.95,15,ivory)
- box(19.6,7.6,-19,24.2,15.2,5.6,ivory)
+ box(0,5.435,-26.152,11.613,10.87,16.757,0xdddcd4)
+ box(-2,7.98,-42,32,15.95,15,0xa78072)
  function windowAt(f,x,y,w,h,depth=0){
   f.fine(x,y,depth,w+.23,h+.21,.2,wood)
   f.glass(x,y,depth+.12,w,h,.1,0x788d98)
@@ -182,7 +181,6 @@ function heritage(poi){
   for(let s of [-1,1]){
    for(let i=0;i<6;i++)windowAt(front,s*(9.7+i*3.93),y,2.42,2.55)
    for(let i=0;i<4;i++)windowAt(side(s*31.81,-9,s*halfPI),(i-1.5)*4,y,2.18,2.46)
-   for(let i=0;i<4;i++)windowAt(side(-5.5+s*12.42,-26,s*halfPI),(i-1.5)*3.84,y-.14,2.36,2.26)
   }
   for(let x=-15;x<=12;x+=3.7)windowAt(side(-2,-49.52,Math.PI),x,y-.3,2.21,2.42)
  }
@@ -215,8 +213,65 @@ function heritage(poi){
  fine(0,4.91,1.62,11.75,.2,3.72,cream)
  for(let j=0;j<5;j++)box(0,.17+(5-j)*.08,1.8+j*.4,11.35,.16*(5-j),3.5,0xcbbfaf)
  // Tile massing and red gable above the main bay.
- hip(-2,-42,33.55,16.35,16.1,2.77,slate)
- hip(-5.5,-26.05,26,19.3,15.4,3.23,slate,9)
+ // 北侧，片六 00:44、片二 00:28.5 与 d8dbe5cb 的白色坡顶连廊。
+ // The cloister is three storeys. Both library wings continue behind the front ridge.
+ const rear=side(0,-17.782,Math.PI)
+ for(let s of [-1,1]){
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+   const u=s*(9.176+3.898*i),y=2.689+3.918*j
+   windowAt(rear,u,y,2.267,2.283,.047)
+   if(s<0&&i===5&&(j===1||j===2)){
+    rear.box(u+.125,y-.78,.593,.989,.637,.582,0xccc9bc)
+    rear.fine(u+.125,y-.78,.914,.764,.482,.078,0x7b7d7b)
+   }
+  }
+  rear.fine(s*19.395,4.589,.234,24.31,.285,.554,cream)
+  rear.box(s*7.142,8.386,.373,.591,16.774,.806,ivory)
+  rear.fine(s*30.915,8.583,.348,.173,16.161,.191,0x756861)
+  const bridge=side(5.809*s,-26.143,s*halfPI)
+  for(let l=0;l<3;l++)for(let j=0;j<5;j++)
+   windowAt(bridge,-6.429+3.196*j,2.168+3.48*l,1.516,1.873,.095)
+  for(let y of [.937,3.747,7.203,10.563])bridge.fine(0,y,.109,16.63,.169,.226,cream)
+  const e=6.624*s
+  surface([[0,12.327,-17.68],[e,10.95,-17.68],[e,10.95,-34.791],[0,12.327,-34.791]],0xd7d8d3,[0,1,2,0,2,3])
+  for(let z=-34.446;z<=-17.79;z+=1.296)beam([0,12.367,z],[e,10.992,z],.077,0xacb4b7)
+  beam([e,10.934,-34.864],[e,10.934,-17.69],.185,0xf2efe3)
+  const stack=side(s===1?13.979:-18.048,-42,halfPI*s)
+  for(let i=-1;i<=1;i++)for(let j=0;j<4;j++){
+   const y=2.396+3.563*j
+   stack.glass(i*3.629,y,.12,1.054,2.013,.149,0x48454a)
+   stack.fine(i*3.629,y+.371,.219,1.079,.098,.112,wood)
+   stack.fine(i*3.629,y-1.085,.229,1.144,.096,.291,stone)
+  }
+ }
+ beam([0,12.418,-17.61],[0,12.418,-34.942],.163,cream)
+ // A low flat roof with a narrow perimeter curb on the separate rear stack.
+ box(-2,16.072,-42,32.502,.284,15.31,0x686d70)
+ for(let s of [-1,1]){
+  box(-2+s*16.038,16.437,-42,.308,.687,15.406,0x665954)
+  box(-2,16.437,-42+s*7.503,32.177,.687,.278,0x665954)
+ }
+ for(let x=-16.66;x<13.46;x+=3.85)fine(x,16.245,-42,.086,.062,14.85,0x595d60)
+ for(let z of [-39,-45])fine(-2,16.243,z,31.86,.062,.085,0x595d60)
+ // Short transverse dormer with the brick-red triangular detail on its rear face.
+ box(0,13.845,-18.374,13.807,6.001,3.68,ivory)
+ for(let i=-2;i<=2;i++)windowAt(side(0,-20.241,Math.PI),i*2.503,14.301,1.539,2.308)
+ for(let s of [-1,1]){
+  const a=[s*7.82,16.964,-9],b=[s*7.82,16.964,-21.08],d=[0,21.906,-21.08],e=[0,21.909,-8.99]
+  surface([a,b,d,e],0x454950,[0,1,2,0,2,3])
+  for(let i=1;i<13;i++){
+   const r=i/13
+   beam([a[0]*(1-r),16.995+r*4.948,-9],[b[0]*(1-r),16.995+r*4.948,-21.052],.052,0x63666b)
+  }
+  beam(b,d,.353,0x312f31)
+  beam([s*6.23,17.79,-21.084],[0,21.829,-21.084],.427,0xa54043)
+ }
+ surface([[-7.692,17.051,-21.029],[0,21.84,-21.029],[7.692,17.051,-21.029]],ivory,[0,1,2])
+ beam([0,22,-21.472],[0,22,-7.29],.467,0x393b40)
+ for(let t of [-1,1]){
+  beam([t*25.683,20.392,-9],[t*27.32,20.98,-9],.259,0x393c43)
+  fine(t*26.842,20.853,-9,.189,.851,.203,0x484244)
+ }
  hip(0,-9,66.1,20.25,16.96,3.35,slate,52.7)
  box(0,16.85,.63,16.82,.42,3.13,ivory)
  hip(0,-3,17,10.55,17.32,2.38,0x535361,10.8)
@@ -863,6 +918,12 @@ function aquaticAndArena(poi,swim){
    }
   }
   for(let x=-56;x<=50;x+=4)fine(x,wave(x)+1.49,-.8,.105,.15,86,0xc3c8c6)
+  // V6 00:39. Three expansion joints split the white skin into four bands.
+  for(let u of [-33.11,-5.29,23.23]){
+   const w=u===-5.29?.883:.447
+   fine(u,wave(u)+1.564,-.79,w,.132,85.992,u===-5.29?0x445563:0x6a7581)
+   for(let s of [-1,1])fine(u+s*(w/2+.089),wave(u)+1.593,-.79,.136,.117,85.962,0xe2e5e4)
+  }
   // 新体育馆-波浪屋顶侧视图及 A02：弧形铝板包边下方是内收的深色檐底。
   const eaves=[[],[]],faces=[]
   for(let j=0;j<73;j++){
@@ -945,63 +1006,6 @@ function aquaticAndArena(poi,swim){
   glass(48.21,6,1,.5,7,47,blue)
   for(let i=-6;i<=6;i++)fine(48.56,6,i*3.78,.56,8,.37,snow)
  }
- k.finish()
-}
-function experimentLab(poi){
- const k=kit(poi,-445,-164,.253),{box,fine,glass,side,surface}=k
- const brick=0xc5a783,band=0xd9c6a9,dark=0x403e3a,stone=0xc3bdb0,red=0xa65146
- poi.type='实验楼 · 五层实拍立面（尺寸估算）'
- const w=59,d=43,h=19.1
- box(0,h/2,14.5,w,h,14,brick)
- box(0,h/2,-14.5,w,h,14,brick)
- for(let s of [-1,1]){
-  box(s*21.9,h/2,0,15.2,h,15,brick)
-  const f=side(0,7.5*s,s>0?Math.PI:0)
-  for(let j=0;j<5;j++)for(let i=-2;i<=2;i++)f.glass(i*5.55,1.79+j*3.79,.1,4.6,2.17,.17,0x515857)
-  fine(0,19.17,s*14.5,58.9,.19,13.98,0x736e68)
-  fine(s*21.9,19.17,0,15,.19,15,0x736e68)
-  for(let z of [7.48,21.31])fine(0,19.45,z*s,59,.64,.31,band)
-  for(let x of [14.28,29.31])fine(s*x,19.45,0,.34,.64,x>20?43:15,band)
- }
- for(let i=-4;i<=4;i++)for(let j=0;j<2;j++){
-  fine(i*2.87,19.58,10.6+j*2.41,2.02,.76,1.63,0xb0aea6)
-  fine(i*2.87,20,10.6+j*2.41,1.42,.1,1.14,0x646666)
- }
- for(let s of [-1,1]){
-  const f=side(0,s*d/2,s<0?Math.PI:0)
-  for(let y of [1.55,5.4,9.1,12.8,16.5]){
-   for(let x=-24;x<=24;x+=8){
-    if(s>0&&x===0&&y>7){
-     for(let t of [-1,1]){
-      f.glass(t*1.98,y,.1,2.84,2.58,.16,0x91a3ac)
-      for(let a of [-.5,.5]){
-       f.fine(t*1.98+a,y,.23,.053,2.61,.095,band)
-       f.fine(t*1.98,y+a,.23,2.89,.058,.095,band)
-      }
-     }
-     continue
-    }
-    if(s>0&&Math.abs(x)<9&&y<7)continue
-    f.glass(x,y,.06,5.6,2.45,.2,0x48575b)
-    for(let a of [-1,0,1])f.fine(x+a*1.4,y,.2,.12,2.5,.12,dark)
-    f.fine(x,y+.28,.21,5.67,.115,.15,dark)
-   }
-   f.fine(0,y-1.35,.12,w,.22,.14,band)
-  }
- }
- for(let s of [-1,1]){const f=side(s*w/2,0,s*Math.PI/2);for(let y of [1.55,5.4,9.1,12.8,16.5])for(let x=-16;x<=16;x+=8){f.glass(x,y,.1,5.8,2.45,.2,0x48575b);f.fine(x,y,.24,.13,2.45,.13,dark)}}
- for(let x of [-9.6,9.6])box(x,3.7,22.18,4.3,7.4,3.2,stone)
- box(0,3.38,21.62,15.0,6.55,.3,0x343a3c);for(let x=-6;x<=6;x+=2)fine(x,3.38,21.91,.12,6.55,.09,dark)
- box(0,6.88,23.3,15.8,1.0,4.9,red);box(0,3.25,24.8,.88,6.5,1.0,red)
- for(let j=0;j<4;j++)box(0,.13+j*.13,25.7-j*.47,16.2-j*.38,.26+j*.23,2.1,0x8a8177)
- surface([[-7,19,21.6],[7,19,21.6],[7,20.6,21.6],[0,23,21.6],[-7,20.6,21.6]],brick,[0,1,2,0,2,3,0,3,4])
- for(let i=0;i<3;i++){
-  const pts=[[0,19.88,21.79+i*.042]],ids=[]
-  for(let j=0;j<=32;j++){let a=j*Math.PI/32;pts.push([(1.93-.27*i)*Math.cos(a),19.88+(1.85-.26*i)*Math.sin(a),21.79+i*.042]);if(j)ids.push(0,j,j+1)}
-  surface(pts,[0x77554b,0xa58268,0x63483d][i],ids)
- }
- for(let i=0;i<4;i++)fine(0,1.26+i*1.38,21.95,15,.088,.11,0x725248)
- for(let i=0;i<8;i++)for(let s of [-1,1])fine(s*9.6,.7+i*.83,23.81,4.19,.03,.043,0x978d81)
  k.finish()
 }
 function revisedBuilding(poi){
@@ -1089,102 +1093,6 @@ function entrances(){
 
 // 徐平炬生物技术大楼。A14 垂直航拍中，整条屋面约 450 px、中心区 200 px，
 // 用现有 125 m 地图轮廓做比例尺。入口和敞廊依据樱花大道正视及入口仰视，背面延用旧版。
-function lifeScience(poi){
- const k=kit(poi,-407,168,.235-Math.PI),{box,fine,glass,sign,side,surface,beam}=k
- const white=0xe9ece5,wall=0xe0e2dc,stone=0xb4b3ae,frame=0xc3cbcb,blue=0x415665,roof=0x45505a
- poi.type='徐平炬生物技术大楼 · 校史馆位于十层 · 尺寸估算'
- // Keep the rear window axes and ground footprint.
- box(0,16.1,1.8,53,32.2,25.5,wall)
- for(let l=0;l<9;l++)for(let x=-21;x<=21;x+=6){
-  const y=2.35+l*3.49
-  glass(x,y,-11.11,3.8,1.85,.22,0x6b838e);fine(x,y,-11.25,.105,1.85,.10,0xe9e9e0)
- }
- function windowBay(x,y,z,w,h,cols=4){
-  glass(x,y,z,w,h,.18,0x536c79)
-  for(let j=0;j<=cols;j++)fine(x+w*(j/cols-.5),y,z+.123,.082,h+.04,.115,frame)
-  fine(x,y+h*.263,z+.13,w,.08,.12,frame)
-  fine(x,y-h/2,z+.15,w+.07,.105,.32,white)
- }
- // Flat wings end in pale perimeter frames. Recessed services on either side of the core.
- for(let s of [-1,1]){
-  box(s*44,16.25,0,37.5,32.5,19.9,wall)
-  box(s*44,32.56,0,37.5,.18,19.92,0x797b78)
-  for(let l=0;l<9;l++){
-   let y=2.35+l*3.49
-   for(let j=0;j<6;j++)windowBay(s*(31.6+j*5.42),y,10.01,4.88,1.84,3)
-   fine(s*45.1,y-1.09,10.43,32.7,.33,1.21,white)
-   for(let d of [-.15,.49])fine(s*34.4,y+d,10.58,11.51,.14,.39,white)
-  }
-  for(let t of [-1,1])fine(s*44,32.94,9.78*t,37.46,.83,.33,white)
-  for(let x of [28,43.6,61.9]){
-   box(s*x,33.97,0,.52,2.95,.51,white)
-   for(let t of [-1,1])box(s*x,34,9.34*t,.66,3.24,.68,white)
-   box(s*x,35.57,0,.62,.47,19.43,white)
-  }
-  for(let z of [-9.34,9.34])box(s*45,35.54,z,34.48,.6,.63,white)
-  for(let x of [33,38.2])for(let z of [-6.6,-2.28,2.1,6.44]){
-   box(s*x,33.1,z,4.66,1.04,3.9,0x999d95)
-   for(let t=-2;t<=2;t++)fine(s*x+t*.75,33.69,z,.53,.16,3.17,0x656963)
-  }
-  // The tower walls sit forward of the main windows. Full-height dark slots on both edges.
-  box(s*19.8,19.41,2.7,8.72,38.82,26.06,white)
-  box(s*19.8,38.87,2.7,8.39,.15,25.76,0x878984)
-  for(let t of [-1,1]){
-   box(s*19.8+t*4.2,39.05,2.7,.38,.69,26.13,white)
-   box(s*19.8,39,2.7+t*12.94,8.57,.57,.38,white)
-  }
-  box(s*26.12,16.9,1.3,3.81,33.8,24.25,wall)
-  for(let j=0;j<9;j++){
-   const y=2.46+j*3.53
-   windowBay(s*17.39,y,15.79,1.03,.96,2)
-   windowBay(s*25.44,y,13.53,1.8,3.21,2)
-   fine(s*19.8,y-1.42,15.75,8.68,.048,.052,0xbcc6c6)
-  }
-  windowBay(s*19.66,36.76,15.8,1.49,1.33,2)
-  glass(s*13.96,18.85,14.71,2.75,27.8,.23,blue)
-  for(let j=0;j<=16;j++)fine(s*13.96,5.13+j*1.72,14.88,2.75,.082,.12,frame)
-  fine(s*13.96,18.85,14.86,.093,27.8,.09,frame)
- }
- // Four central bays between five pale vertical fins, deep top gallery and ribbed roof.
- for(let l=0;l<8;l++){
-  const y=5.68+l*3.53
-  for(let j=0;j<4;j++)windowBay((j-1.5)*5.6,y,14.67,4.97,2.05)
-  fine(0,y-1.35,14.61,23.4,.11,.32,frame)
- }
- for(let j=-2;j<=2;j++)box(j*5.6,18.2,15.05,j===0?.78:.92,28.08,1.14,white)
- box(0,33.15,-4.84,39.1,3.67,12.2,wall)
- box(0,34.06,10.18,31,3.7,8.62,wall)
- box(0,32.38,16.42,31.3,.55,4.2,white)
- for(let j=0;j<4;j++)windowBay((j-1.5)*5.6,34.12,14.55,4.92,2.45)
- for(let j=-3;j<=3;j++){
-  box(j*4.78,34.08,18.17,.39,3.43,.43,white)
-  fine(j*4.78,35.68,16.86,.35,.46,5.25,white)
- }
- box(0,35.98,15.25,33.5,.45,9.05,white)
- // A14 shows a separate dark inclined plane with four light panels over the north gallery.
- surface([[-16.4,36.21,19.45],[16.4,36.21,19.45],[13.23,38.02,11.71],[-13.23,38.02,11.71]],roof,[0,1,2,0,2,3])
- for(let i=-31;i<=31;i++)beam([i*.514,36.26,19.44],[i*.418,38.07,11.71],.064,0x69747c)
- for(let i=-1.5;i<2;i++)for(let j=0;j<3;j++){
-  let x=i*4.16+(j-1)*1.12
-  beam([x,37.15,16.27],[x,37.65,14.07],.78,0xacb8bd)
- }
- for(let s of [-1,1]){
-  box(s*13.38,34.04,3.1,3.7,3.45,13.8,stone)
-  fine(s*13.38,35.86,3.1,3.82,.26,14.1,0x878887)
- }
- box(0,32.31,3.65,22.86,.21,6.03,0x576977)
- for(let j=-4;j<=4;j++)fine(j*2.74,32.46,3.65,.115,.16,6.03,frame)
- // Recessed entrance glazing, projecting metal fascia, red-brown stone steps.
- box(0,4.71,18.42,28.27,.74,8.22,0xa1a29f)
- box(0,5.32,21.25,25.73,.65,2.31,0x858986)
- for(let x=-13.9;x<=14;x+=.72)fine(x,4.69,22.55,.046,.74,.045,0x676d6c)
- for(let x of [-12,-4,4,12])box(x,2.56,20.9,.94,4.33,.97,stone)
- for(let j=0;j<3;j++)windowBay((j-1)*7.95,2.48,15.21,7.55,3.77,6)
- for(let i=0;i<5;i++)box(0,.20+i*.072,24.04-i*.48,28-i*.26,.22+i*.15,.51,0x9a897f)
- box(0,.47,18.33,26.9,.81,6.98,stone)
- sign('徐平炬生物技术大楼',0,5.89,22.66,23.6,1.58,0,'#d6a746')
- k.finish()
-}
 function gardenLab(poi){
  const k=kit(poi,169,-107,.155),{box,fine,glass,sign,side}=k
  poi.type='后山南麓 · 立面示意'

@@ -104,6 +104,7 @@ function streetPaint(){
  patch(-197-12,-375+18,50,13,-.569,'#b4b5ad')
  // The plaza, parking bays, library forecourt, and walkway apron are traced separately.
  polygonZone(mainPath([[-44,-39],[-5,-39],[-5,37],[-45,37]]),'#bab8af')
+ polygonZone(oldPath([[5,-19],[5,-45],[27,-44],[37,-34],[37,-19]]),'#bab7af')
  polygonZone(oldPath([[-28,0],[28,0],[33,15],[9,19],[-9,19],[-33,15]]),'#ded8c9')
  polygonZone(bookPath([[-74,8],[-38,5],[-38,48],[-34,63],[-75,61]]),'#c7c7be')
  polygonZone(bookPath([[-69,-97],[-19,-103],[53,-95],[55,-40],[1,-39],[-7,-5],[-57,-3]]),'#9abd68')
@@ -190,8 +191,9 @@ function streetPaint(){
  for(let [x,z,n,j] of [[-41,-30,22,-1],[-34,-30,21,1],[-23,-11,15,1]])parking(...mainPath([[x,z]])[0],.24,n,j)
  for(let [x,z,n,j] of [[252,-58,18,-1],[259,-58,17,1],[282,-61,15,1]])parking(x,z,.1,n,j)
  // V5 04:47 shows the short teaching wing on this former placeholder parking strip.
- for(let s of [-1,1])parking(...localPoint(-445,-164,.253,17*s,26),.253,4,s)
+ for(let s of [-1,1])parking(...localPoint(-445,-164,.253,(s>0?20:-16),26),.253,3,s)
  crossing(-490,-282,-.588,10.6,12)
+ parking(...oldPath([[10.02,-30.31]])[0],.25,4,-1)
  parking(...hotelPath([[-46,-2]])[0],.406,13,-1)
  // Remove tree trunks in new lanes and under new modelling surfaces.
  const free=([x,z,r])=>{

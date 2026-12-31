@@ -395,3 +395,51 @@ function mainRoof8(k){
  box(18.02,17.18,47.47,2.819,.96,2.135,0x8d8274)
  fine(18.02,17.73,47.47,2.93,.19,2.22,dark)
 }
+
+// 片三 01:20.8 至 01:25，d8dbe5cb。景石位于靠新操场一侧的浅色弧形花带。
+// No inscription is inferred from the low resolution face of the stone.
+function island8(){
+ const k=kit(null,-80,-81,1.817),{fine,pt,surface}=k
+ const rim=0xb9b7aa,colors=[0x707c33,0x839345,0x88954b,0x92a050,0x768e42]
+ const hedge=[]
+ for(let i=0;i<72;i++){
+  const a=i*Math.PI/36,x=8.408*Math.sin(a),z=8.408*Math.cos(a)
+  fine(x,.276,z,.755,.26,.23,rim,a)
+ }
+ // Trimmed shrubs form two lobes; the gap in front holds a pale yellow border.
+ for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){
+  const x=i*.897+.142*Math.cos(i*4+j*9.15),z=j*.907+.171*Math.sin(i*19+j*3.04)
+  const d=Math.hypot(x,z)
+  if(d>7.775)continue
+  const n=Math.sin(i*5.949+j*36.271),h0=Math.cos(1+i*13.7+j*7.47)
+  const cut=Math.max(Math.abs(x)-3.537+.26*(7.6-Math.abs(z)),3.4-Math.abs(z))
+  const light=cut<.22
+  if(Math.hypot(x+.384,z-4.65)<1.633)continue
+  const w=light?.783:.974,h=light?.678+.14*h0:1.025+.327*Math.min(1,(8.35-d)*.476)+.111*n
+  const [u,v]=pt(x,z)
+  hedge.push([u,h*.564+.112,v,w,h*.768,w*(1+.109*h0),n,light?(j>0?0xa4b468:0x8eaa51):colors[Math.abs(i*21+j*13)%colors.length]])
+ }
+ const crown=batch(new A.IcosahedronGeometry(1,0),mat(0xffffff),hedge)
+ crown.castShadow=false
+ const contours=[
+  [[-1.61,-.69],[.93,-.82],[1.54,-.38],[1.26,.619],[.7,.855],[-1.234,.824],[-1.674,.196]],
+  [[-1.387,-.69],[.931,-.645],[1.384,-.336],[1.483,.62],[.65,.865],[-1.148,.769],[-1.615,.214]],
+  [[-.931,-.43],[.778,-.527],[1.169,-.101],[.714,.242],[.285,.55],[-.729,.416],[-1.19,.315]]]
+ const pts=[],idx=[],rgb=[]
+ const heights=[.212,1.428,2.337]
+ for(let i=0;i<3;i++)for(let j=0;j<7;j++){
+  const [x,z]=contours[i][j]
+  pts.push([x-.535,heights[i]+(i===0?0:.206*Math.sin(j*4.732+i*2)),z+4.53])
+  rgb.push([0x85867f,0x999790,0xb4b1a7][i])
+  const v=i*7+j,w=i*7+(j+1)%7
+  if(i)idx.push(v-7,v,w,w,w-7,v-7)
+ }
+ pts.push([-.525,2.438,4.47]);rgb.push(0xb8b8b0)
+ for(let j=0;j<7;j++)idx.push(14+j,21,14+(j+1)%7)
+ const stone=surface(pts,rgb,idx);stone.material.flatShading=true
+ k.finish()
+ // Trees flank the road mouths in the footage. Leave the four streets open.
+ for(const [x,z,r] of [[-107,-94,5.3],[-114,-89,4.61],[-98,-105,5.93],[-94,-97,4.8],[-76,-104,3.55],[-99.44,-61.25,4.66],[-94.2,-62.47,5.3],[-89.077,-56.233,4.75],[-86.491,-45.78,4.667],[-56.031,-52.294,3.753],[-42.76,-54.198,4.57],[-69.64,-97.18,3.34]]){
+  if(!T.some(([u,v])=>Math.hypot(u-x,v-z)<3.32))T.push([x,z,r])
+ }
+}

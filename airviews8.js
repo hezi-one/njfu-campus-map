@@ -13,7 +13,7 @@ function addStation8(key,caption,view,defaults){
  addStation8('新操场','横向航拍',streetView(0,0,0,[-177,98,-187],[-5,1,-188],40))
  addStation8('新操场','十道起点',[-49.3,-250.87,1,.29,1.127,49])
  addStation8('门球场','操场东侧',streetView(0,0,0,[-49,44,-106],[52,2,-140],28))
- addStation8('逸夫楼','东侧环岛',streetView(0,0,0,[-51,25,-115],[-80,1,-81],49))
+ addStation8('逸夫楼','东侧环岛',streetView(0,0,0,[-51,27,-88],[-80,1,-81],42))
  const lib=(p,q,fov)=>streetView(-120,45,.22,p,q,fov)
  const libNE=lib([90,94,-113],[4,14,2],41)
  addStation8(AName,'两馆航拍',libNE)
@@ -63,7 +63,7 @@ function flightView8(row,key){
   case '4-30':return court([227,69,71],[166,0,26],53)
   case '3-62':return street([-193,130,-168],[7,2,-182],45)
   case '1-57':return street([211,144,-241],[77,1,-238],28)
-  case '3-81':return street([-92,29,-118],[-80,1.07,-81],49)
+  case '3-81':return street([-51,27,-88],[-80,1.07,-81],44)
   case '4-36':return library([92,98,-132],[5,14,0],40)
   case '5-149':return library([65,72,127],[-7.5,30.3,20],26)
   case '3-155':return library([-73,49,41],[-36,16.7,23],43)
@@ -78,6 +78,7 @@ function flightView8(row,key){
   case '2-24':return [-546,89,2,-1.33,1.47,105]
   case '1-149':return court([108,145,-190],[107,4,26],42)
   case '5-47':return court([-85,76,190],[32,6,28],39)
+  case '6-1':return street([-73,109,119],[-231,13,-121],41)
   case '5-371':return street([-501,130,-59],[-282,28,-111],41)
  }
  return null
@@ -92,6 +93,15 @@ function frameCrop8(r,key){
   case '5-149':return [320,430,1152]
   case '3-94':return key==='教学主楼'?[0,0,905]:null
   case '5-287':return [314,310,1426]
+  case '6-50':return [0,0,1632]
  }
  return null
 }
+
+// Single-frame observations added after the first survey pass.
+addStation8('生物科技大楼','正面航拍',streetView(-407,168,.235-Math.PI,[-6,60,137],[0,15.58,5],31))
+addStation8('实验楼','天井设备',streetView(-445,-164,.253,[2,63,82],[0,18,-2.63],36))
+addStation8('老图书馆','北侧航拍',streetView(-470,-70,.25,[57,76,-86],[1,12,-16],39))
+addStation8('逸夫楼','双楼广场',streetView(0,0,0,[-73,109,119],[-231,13,-121],41))
+addStation8('新体育馆','西侧林荫路',streetView(-371,-294,.946,[-91,49,94],[-70,2,3],44))
+addStation8('逸夫楼','环岛上空',streetView(0,0,0,[8,65,-135],[-179,13,-131],40))
