@@ -152,12 +152,12 @@ for(let [road,x,z] of [['树人路',-720,135],['翠竹路',-130,-372],['朝阳�
 }
 const featured=['教学主楼','樱花大道','老图书馆','新操场','新体育馆','文科楼','南林教八楼（图书馆A馆）','后山','一食堂','老操场','林学院','南林二村','逸夫楼','西潭']
 featured.splice(1,0,featured.splice(6,1)[0]);featured.unshift('教学九楼（南山楼）','玄武公寓20栋','游泳馆');featured.push('地球仪一坪','甲楼','老体育馆','实验楼','大鼎','麦当劳','第二食堂','门球场');featured.unshift('西门','北一门','北二门','北三门','东门');featured.push('研究生大楼A','南林大厦','教五楼','南林一村','南大山公寓','北大山23栋','信息科学与技术学院楼','宿舍11栋','宿舍13栋','青教公寓');places.sort((a,b)=>(featured.indexOf(a.n)+1||100)-(featured.indexOf(b.n)+1||100))
-let aimY=0,X=-216,Z=-150,angle=-.27,elev=.77,zoom=1.065,scale,dirty=false,labels=false
+let aimY=0,X=-164,Z=-131,angle=-.27,elev=.77,zoom=1.016,scale,dirty=false,labels=false
 for(let o of places){let e=document.createElement('button');e.textContent=labelText(o.n);e.onclick=()=>focusPlace(o);$('labels').append(e);o.e=e}
 let active=null,editing=false,orbiting=false
 function draw(){
  dirty=false;if(groundView){drawStreet();return}const city=outside?.visible
- X=Math.max(city?-1740:-880,Math.min(city?1570:470,X));Z=Math.max(city?-1290:-810,Math.min(city?1430:524,Z));scale=Math.min(innerWidth/1400,innerHeight/1210)*zoom
+ X=Math.max(city?-1740:-880,Math.min(city?1570:470,X));Z=Math.max(city?-1290:-810,Math.min(city?1430:524,Z));scale=mapScale()
  let w=innerWidth/scale/2,h=innerHeight/scale/2
  Object.assign(cam,{left:-w,right:w,top:h,bottom:-h});cam.position.set(X+2200*Math.sin(angle)*Math.cos(elev),aimY+2200*Math.sin(elev),Z+2200*Math.cos(angle)*Math.cos(elev));cam.lookAt(X,aimY,Z);cam.updateProjectionMatrix();cam.updateMatrixWorld()
  $('tilt').textContent=elev>1.5?'立体':'俯视';renderLandscape(cam);$('north').style.transform='rotate('+angle+'rad)'
@@ -215,19 +215,43 @@ $('q').onkeydown=e=>{if(e.key=='Enter')$('results').firstElementChild?.click()}
 $('season').onchange=()=>{foliage();light(+$('hour').value);seasonShortcuts();update()}
 $('tag').onclick=()=>{labels=!labels;$('tag').classList.toggle('on',labels);update()}
 $('north').onclick=()=>{angle=0;update()}
-$('home').onclick=()=>{showTools(false);leaveStreet();aimY=0;X=-216;Z=-150;angle=-.27;elev=.77;zoom=1.065;$('info').hidden=true;$('tilt').textContent='俯视';update()}
+$('home').onclick=()=>{showTools(false);leaveStreet();aimY=0;X=-164;Z=-131;angle=-.27;elev=.77;zoom=innerWidth>760?1.155:1.016;$('info').hidden=true;$('tilt').textContent='俯视';update()}
 $('tilt').onclick=()=>{elev=elev>1.5?.89:1.5707;$('tilt').textContent=elev>1.5?'立体':'俯视';update()}
-function magnify(f){if(groundView){groundView.scale=Math.min(4.5,Math.max(.6,groundView.scale*f));update();return}zoom=Math.min(32,Math.max(outside?.visible ? .29 : .6,zoom*f));update()}
+// Keep the same point on the ground under a wheel cursor or the centre of a pinch.
+function mapScale(){return Math.min(innerWidth/1400,innerHeight/1210)*zoom}
+function shiftView(dx,dy){
+ const c=Math.cos(angle),s=Math.sin(angle)
+ dy/=Math.sin(elev)
+ X+=c*dx+s*dy;Z+=c*dy-s*dx
+}
+function magnify(f,x=innerWidth/2,y=innerHeight/2){
+ if(groundView){groundView.scale=Math.min(4.5,Math.max(.6,groundView.scale*f));update();return}
+ const prior=mapScale()
+ zoom=Math.min(32,Math.max(outside?.visible ? .29 : .6,zoom*f))
+ const delta=1/prior-1/mapScale()
+ shiftView((x-innerWidth/2)*delta,(y-innerHeight/2)*delta)
+ update()
+}
 $('plus').onclick=()=>magnify(1.35);$('minus').onclick=()=>magnify(.74)
-el.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0014))};el.oncontextmenu=e=>e.preventDefault()
+el.onwheel=e=>{
+ e.preventDefault()
+ const amount=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
+ magnify(Math.exp(Math.max(-1.35,Math.min(1.35,-amount*.0014))),e.clientX,e.clientY)
+}
+el.oncontextmenu=e=>e.preventDefault()
 let pts=new Map(),travel=0
 el.onpointerdown=e=>{showTools(false);el.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);travel=pts.size>1?20:0}
 el.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return
  let dx=e.clientX-a.clientX,dy=e.clientY-a.clientY;travel+=Math.hypot(dx,dy)
  if(groundView&&pts.size==1){groundView.yaw+=dx*.0044/groundView.scale;groundView.pitch=Math.max(-1.41,Math.min(1.42,groundView.pitch+dy*.004/groundView.scale))}
- else if(pts.size==2){let b=[...pts.values()].find(p=>p!=a),x=a.clientX-b.clientX,y=a.clientY-b.clientY;magnify(Math.hypot(x+dx,y+dy)/Math.max(1,Math.hypot(x,y)));if(groundView){pts.set(e.pointerId,e);return}dy/=(2*Math.sin(elev));dx/=2;X-=(dx*Math.cos(angle)+dy*Math.sin(angle))/scale;Z-=(dy*Math.cos(angle)-dx*Math.sin(angle))/scale}
+ else if(pts.size==2){
+  const b=[...pts.values()].find(p=>p!==a),x=a.clientX-b.clientX,y=a.clientY-b.clientY
+  const oldDist=Math.hypot(x,y),newDist=Math.hypot(x+dx,y+dy)
+  if(oldDist>3&&newDist>3)magnify(newDist/oldDist,a.clientX-x/2,a.clientY-y/2)
+  if(!groundView)shiftView(-dx*.5/mapScale(),-dy*.5/mapScale())
+ }
  else if(orbiting||e.shiftKey||e.buttons==2){angle-=dx*.008;elev=Math.max(.35,Math.min(1.5707,elev+dy*.005))}
- else{dy/=Math.sin(elev);X-=(dx*Math.cos(angle)+dy*Math.sin(angle))/scale;Z-=(dy*Math.cos(angle)-dx*Math.sin(angle))/scale}
+ else shiftView(-dx/mapScale(),-dy/mapScale())
  pts.set(e.pointerId,e);update()}
 el.onpointercancel=e=>pts.delete(e.pointerId)
 el.onpointerup=e=>{pts.delete(e.pointerId);if(e.button==0&&travel<5&&!groundView){let ray=new A.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let hit=ray.intersectObjects(objects)[0];if(hit)focusPlace(hit.object.poi);else {mark(null);$('info').hidden=true}}}

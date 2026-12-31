@@ -10,7 +10,7 @@ function startStreet(view){
  showTools(false)
  const [x,y,z]=view.from,[tx,ty,tz]=view.to
  const yaw=Math.atan2(tx-x,tz-z),pitch=Math.atan2(ty-y,Math.hypot(tx-x,tz-z))
- groundView={yaw,pitch,fov:view.fov,scale:1}
+ groundView={yaw,pitch,fov:view.fov,scale:1,from:view.from,to:view.to}
  eyeCam.position.set(x,y,z)
  document.body.classList.add('ground')
  $('hint').textContent='拖动环视 · 滚轮缩放 · Esc 返回地图'
@@ -28,14 +28,26 @@ function drawStreet(){
  const {yaw,pitch,fov,scale}=groundView
  const portrait=innerWidth/innerHeight<.94
  eyeCam.aspect=innerWidth/innerHeight
+ // Preserve the original optical axis in portrait. Pull back only aerial
+ // cameras, so a ground-level view never walks backwards through a facade.
+ const {from,to}=groundView
+ const framing=Math.min(1.63,Math.max(1,1.32/eyeCam.aspect))
+ eyeCam.position.set(...from)
+ if(portrait&&from[1]>=24&&from[1]-to[1]>6){
+  const factor=Math.min(2.1,Math.max(1,1.30/(framing*eyeCam.aspect)))
+  eyeCam.position.set(...from.map((n,i)=>to[i]+(n-to[i])*factor))
+ }
  if(groundView.gateFront){
   const dist=portrait?Math.max(52,31.6/eyeCam.aspect):38.3
   const [x,z]=localPoint(-797,158,-1.29,0,dist)
   eyeCam.position.set(x,portrait?3.76:2.92,z)
  }
- const vfov=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.min(1.63,Math.max(1,1.32/eyeCam.aspect))/scale)*180/Math.PI
+ const vfov=2*Math.atan(Math.tan(fov*Math.PI/360)*framing/scale)*180/Math.PI
  eyeCam.fov=Math.max(13,Math.min(98,vfov))
  eyeCam.lookAt(eyeCam.position.x+Math.sin(yaw),eyeCam.position.y+Math.tan(pitch),eyeCam.position.z+Math.cos(yaw))
+ if(portrait&&!$('info').hidden&&!document.body.classList.contains('clean')){
+  eyeCam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.092,innerWidth,innerHeight)
+ }else if(eyeCam.view?.enabled)eyeCam.clearViewOffset()
  eyeCam.updateProjectionMatrix();eyeCam.updateMatrixWorld()
  renderLandscape(eyeCam)
 }
@@ -166,6 +178,7 @@ function detailControls(o){
   b.onclick=()=>{
    setLandmarkView(o,i)
    for(let node of group.children)node.setAttribute('aria-pressed',node===b)
+   if(innerWidth<761)group.scrollLeft=b.offsetLeft-group.offsetLeft-(group.clientWidth-b.clientWidth)/2
   }
   group.append(b)
  })

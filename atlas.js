@@ -31,7 +31,7 @@ $('tilt').onclick=()=>{angle=0;elev=elev>1.5?.77:1.5707;update()}
 document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{
  $('home').click();[X,Z,zoom]=[[-360,19,2.25],[-198,-281,2.3],[-558,-215,2.6]][+b.dataset.zone];update()
 })
-function clean(on){document.body.classList.toggle('clean',on);$('exit').hidden=!on}
+function clean(on){document.body.classList.toggle('clean',on);$('exit').hidden=!on;if(groundView)update()}
 $('clean').onclick=()=>clean(true);$('exit').onclick=()=>clean(false)
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!document.querySelector('dialog[open]')){if(document.body.classList.contains('clean'))clean(false);else if(groundView)leaveStreet();else if(editing)$('done').click()}})
 $('filter').replaceChildren(...Object.entries(albums).map(([n,ids])=>new Option(n+' · '+ids.length,n)))

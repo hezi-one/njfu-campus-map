@@ -136,7 +136,10 @@ $('campusOnly').onclick=()=>cityView(false)
 $('context').onclick=()=>cityView(true)
 $('season').addEventListener('change',()=>outside?.refresh())
 function cityFrame(){
- if(outside?.visible){X=-226;Z=-123;zoom=innerWidth>760?1.218:1.07;angle=-.298;elev=.69}
+ if(outside?.visible){
+  X=-169;Z=-107;angle=-.298;elev=.652
+  zoom=innerWidth>760?Math.max(1.02,Math.min(1.318,.85*innerWidth/innerHeight)):1.014
+ }
 }
 
 

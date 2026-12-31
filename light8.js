@@ -115,7 +115,7 @@ function setupPond(noise){
   if(camNow!==eyeCam||camNow.position.distanceToSquared(vector.set(-380,0,-105))>160*160)return
   mask.setFromProjectionMatrix(projector.multiplyMatrices(camNow.projectionMatrix,camNow.matrixWorldInverse))
   if(!mask.intersectsObject(xitan))return
-  const key=camNow.matrixWorld.elements.join()+'>'+camNow.fov+' '+camNow.aspect+' '+$('hour').value+' '+$('season').selectedIndex+' '+!!outside?.visible
+  const key=camNow.matrixWorld.elements.join()+'>'+camNow.projectionMatrix.elements.join()+' '+$('hour').value+' '+$('season').selectedIndex+' '+!!outside?.visible
   show.value=1
   if(key===stamp)return
   stamp=key
