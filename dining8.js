@@ -487,3 +487,103 @@ function villageShop8(poi,poly,legacyHeight){
  addStation8(name,'环岛俯瞰',looks['逸夫楼'][9])
  aliases[name]='南林二村餐厅 二村食堂 南林二村食堂 橙堡 赛百味 一点点 Subway'
 }
+
+// North Gate 2 student centre. Local survey outline, four upper window
+// courses and the recessed arcade from the supplied corner photograph.
+const centerName8='NJFU大学生活动中心'
+function studentCenter8(poi,p,h){
+ const k=kit(poi,0,0,0),{box,fine,side}=k
+ poi.type='学生活动 · 北二门旁'
+ const pale=0xedece7,clay=0xb86c40,seal=0xa9a6a1,iron=0x495052
+ // Clockwise in the plan: outside is on the negative local z side.
+ function skin(i){
+  const [x,z]=p[i], [u,v]=p[i+1]
+  return [side(u,v,-Math.atan2(z-v,x-u)),Math.hypot(u-x,v-z)]
+ }
+ const [front,L]=skin(1),[west,W]=skin(0)
+ const at=(x,z)=>localPoint(...p[2],-Math.atan2(p[1][1]-p[2][1],p[1][0]-p[2][0]),x,z)
+ const base=[p[0],p[1],at(54,0),at(54,-6),at(5,-6),at(5,0),...p.slice(2)]
+ for(const [poly,y,d,c] of [[base,0,7.98,clay],[p,7.98,15.39,pale],[p,23.37,.17,0xb5b4ae]]){
+  const o=block(poly,d,y,c,poi.base);o.poi=poi;objects.push(o)
+ }
+ function pane(f,x,y,w,d,z=.16,c=0x435866){
+  f.glass(x,y,z,w,d,.12,c)
+  for(const s of [-1,1])f.fine(x+s*w*.49,y,z+.085,.074,d,.078,iron)
+  f.fine(x,y-d*.255,z+.088,w,.085,.074,iron)
+  f.fine(x,y-d*.48,z+.08,w,.105,.14,seal)
+ }
+ for(let i=0;i<p.length-1;i++){
+  const [f,w]=skin(i)
+  f.box(w/2,23.754,-.11,w,.53,.258,pale)
+  for(let j=0;j<5;j++)f.fine(w/2,8.163+j*3.74,.045,w,.117,.104,seal)
+  if(i===1||i===0)continue
+  for(let j=0;j<4;j++)for(let a=2;a<w-1;a+=3.91)pane(f,a,10.05+j*3.74,i===2?.75:1.77,2.79)
+  for(let a=2.1;a<w-1;a+=4.15)pane(f,a,4.18,1.35,5.87)
+ }
+ for(let j=0;j<4;j++){
+  const y=10.05+j*3.74
+  for(let n=0;n<10;n++)pane(front,5.76+n*3.49,y,1.97,2.888)
+  for(let n=0;n<8;n++)pane(west,4.22+n*3.94,y,2.188,2.888)
+  for(const x of [49.32,60.14])pane(west,x,y,1.54,2.876)
+  front.glass(48.93,y,.122,21.88,2.89,.126,0x333d41)
+  for(let t=0;t<=36;t++)front.fine(38.038+t*.605,y,.424,.117,2.94,.781,0x86888a)
+  for(let x=60.2;x<L;x+=2.295)front.fine(x,y,.076,.043,3.39,.081,seal)
+  for(const x of [1.98,3.23])front.fine(x,y,.088,.232,2.985,.122,iron)
+  for(const [f,a,b] of [[front,0,L],[west,0,62.3]])f.fine((b+a)/2,y-1.673,.2,b-a,.328,.42,pale)
+ }
+ for(const [f,a,b] of [[front,54,L],[west,0,68.6]]){
+  for(let j=0;j<19;j++)f.fine((a+b)/2,.435+j*.39,.046,b-a,.036,.115,0x85452f)
+  f.fine((a+b)/2,.486,.095,b-a,.355,.146,0x53504b)
+ }
+ // Frosted ground-floor screen, open throat and inset entry doors.
+ front.box(20.926,4.023,-2.083,31.878,7.856,3.46,0xbac6c2)
+ for(let j=0;j<90;j++)front.fine(5.18+j*.353,4.01,-.263,.099,7.73,.229,0xe5e9e1)
+ front.box(3.2,4.04,-.138,.737,7.984,.811,pale)
+ for(let j=0;j<8;j++)pane(front,37.921+2.103*j,4.12,2.064,7.39,-5.864)
+ for(let x of [37.44,43.14])front.box(x,4.063,-.35,.702,7.904,.797,pale)
+ front.fine(29.512,.218,.69,49.181,.062,13.46,0xcac6bf)
+ for(let j=0;j<30;j++)front.fine(5.328+j*1.657,.254,.713,.024,.012,13.375,seal)
+ for(let j=0;j<9;j++)front.fine(29.48,.255,-5.3+j*1.556,49.1,.012,.032,seal)
+ for(const x of [5.27,13.193,21.121]){
+  for(let n=-1;n<=1;n++)pane(west,x+n*1.853,4.063,1.837,7.469,.22,n?0x32474a:0x385742)
+  west.fine(x,4.37,.326,5.63,.18,.17,iron)
+ }
+ for(let x of [26.08,29.74,45.38,47.91,60.14])for(let y of [2.287,6.07])pane(west,x,y,1.262,2.004)
+ west.box(37.061,13.38,.134,8.48,19.875,.443,iron)
+ for(let j=0;j<5;j++)pane(west,37.04,6.31+j*3.687,8.3,3.298,.4,0x364754)
+ for(let j=0;j<=16;j++)west.fine(32.905+j*.517,13.52,.716,.111,19.348,.691,iron)
+ for(let n=-2;n<=2;n++)pane(west,37+n*1.42,1.928,1.372,3.38)
+ west.fine(W/2,.207,2.158,W,.074,4.331,0xc6c2b9)
+ west.fine(W/2,.213,7.36,W,.079,6.118,0xb2b1aa)
+ for(let x=2;x<W;x+=2.1)west.fine(x,.262,7.36,.027,.012,6.08,seal)
+ west.fine(37.06,.232,16.29,6.32,.074,12.13,0xc6c2b9)
+ for(let n=0;n<6;n++)west.fine(32.759+n*1.709,.262,2.05,.024,.017,4.058,seal)
+ west.box(37.03,3.79,1.193,9.191,.467,2.527,iron)
+ west.box(65.52,12.042,.177,6.107,23.585,.521,clay)
+ for(let j=1;j<=56;j++)west.fine(65.52,j*.417,.45,6.111,.04,.05,0x8f5335)
+ west.box(73.47,12.575,.293,8.49,25.071,.802,pale)
+ for(let j=1;j<=6;j++)west.fine(73.49,j*3.78,.73,8.417,.055,.079,seal)
+ // Raised roof plant and low banks of condensers.
+ for(const [x,z,w,d] of [[-610,-285,10,8],[-634,-273,9,7]]){
+  box(x,25.37,z,w,3.68,d,pale,.03)
+  fine(x,27.26,z,w+.336,.211,d+.336,seal,.03)
+  for(let i=-1;i<=1;i++)fine(x+2*i,25.58,z-d*.5-.16,.89,1.367,.14,iron)
+ }
+ for(const [f,x,count] of [[front,13,8],[front,52,5],[west,19,6],[west,46,7]]){
+  for(let j=0;j<count;j++){
+   const u=x+j*1.46
+   f.box(u,24.319,-4.15,1.241,1.529,1.178,0xd8dad6)
+   f.fine(u,24.349,-3.529,.959,1.103,.093,iron)
+   for(let m=-2;m<=2;m++)f.fine(u,24.34+m*.19,-3.477,.923,.049,.044,seal)
+  }
+ }
+ // Preserve the old random sequence outside this building.
+ rand()
+ for(let i=0;i<p.length-1;i++)for(let j=0;j<Math.floor(skin(i)[1]/4);j++)for(let y=2.6;y<h-1;y+=3.6)rand()
+ k.finish()
+}
+addStation8(centerName8,'北侧转角',streetView(0,0,0,[-666,42,-388],[-622,12,-284],38))
+addStation8(centerName8,'遮阳立面',streetView(0,0,0,[-572,6,-343],[-588,12,-299],41))
+addStation8(centerName8,'西侧入口',streetView(0,0,0,[-678,4,-306],[-648,12,-284],46))
+addStation8(centerName8,'屋面',[-615,-277,11,3.55,1.183,132])
+aliases[centerName8]='新大学生活动中心 新大活 大活 学生活动中心 New College Students Center of NFU'

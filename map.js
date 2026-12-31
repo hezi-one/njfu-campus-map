@@ -50,6 +50,7 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  if(surveyBuilding(poi)||revisedBuilding(poi))continue
  if(n==='麦当劳'){mcdDining(poi,p);continue}
  if(n==='第二食堂'){secondDining(poi,p);continue}
+ if(n===centerName8){studentCenter8(poi,p,srcHeight);continue}
  if(n==='二村餐厅'){villageShop8(poi,p,srcHeight);continue}
  if(n==="一食堂")studentDining(poi)
  let tower=n.startsWith('玄武'),nine=n.startsWith('教学九'),red=n.includes('公寓')||n=='南林二村'
