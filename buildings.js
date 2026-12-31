@@ -1,8 +1,7 @@
 const trim=[]
 function shapeOf(p,n){
- const shape=new A.Shape(p.map(([x,z])=>new A.Vector2(x,-z)))
- if(n.startsWith('教学九楼'))for(const c of courts)shape.holes.push(new A.Path(c.map(([x,z])=>new A.Vector2(x,-z))))
- return shape
+ const edge=n.startsWith('教学九楼')?nanshanOutline8(p):p
+ return new A.Shape(edge.map(([x,z])=>new A.Vector2(x,-z)))
 }
 function architecture(){
  const cream=0xf4eee1,glass=0x476478,steel=0x8599a5
@@ -24,8 +23,14 @@ function architecture(){
      for(let j=0;j<=l;j+=5)f(j-l/2,24,0,.65,48,3.6,cream)
     }else if(l>15){f(0,24,0,10,48,2,0xb8aca0);for(let y=2;y<48;y+=3.2)f(0,y,0,7,1.9,2.3,glass)}
    }else if(nine){
-    for(let j=1;j<l;j+=4)f(j-l/2,14,0,.8,28,1.2,j%12==1?0xad563e:cream)
-    for(let y=4;y<=28;y+=4)f(0,y,0,l,.72,1.4,0xd4d7d7)
+    const gaps=i===11?nanshanEastGaps8(p):[]
+    for(let j=1;j<l;j+=4)if(!gaps.some(([a,b])=>j>a-.4&&j<b+.4))
+     f(j-l/2,14,0,.8,28,1.2,j%12==1?0xad563e:cream)
+    let u=0
+    for(const [a,b] of [...gaps,[l,l]]){
+     for(let y=4;y<=28;y+=4)f((u+a-l)/2,y,0,a-u,.72,1.4,0xd4d7d7)
+     u=b
+    }
    }else if(dorm&&l>27){
     for(let j=3;j<l-2;j+=7)for(let y=1.6;y<h-1;y+=3.6)f(j-l/2,y,0,5,.85,2.6,0xe9dfce)
    }

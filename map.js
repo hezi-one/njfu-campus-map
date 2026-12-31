@@ -58,7 +58,12 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  if(nine)nanshanElevations(poi,p)
  for(let i=1;i<p.length;i++){
  let [x,z]=p[i-1],dx=p[i][0]-x,dz=p[i][1]-z,L=Math.hypot(dx,dz),count=Math.floor(L/4)
- for(let j=0;j<count;j++)for(let y=2.6;y<h-1;y+=tower?3.2:nine?4:3.6){let u=(j+.5)/count;if(nine&&i<=8){rand();continue}wins.push([x+u*dx,y,z+u*dz,2.5,2,.36,-Math.atan2(dz,dx),rand()<.25?0x829fa8:0x496575])}
+ const gaps=nine&&i===11?nanshanEastGaps8(p):[]
+ for(let j=0;j<count;j++)for(let y=2.6;y<h-1;y+=tower?3.2:nine?4:3.6){
+  const u=(j+.5)/count
+  if(nine&&(i<=8||gaps.some(([a,b])=>u*L>a-1.25&&u*L<b+1.25))){rand();continue}
+  wins.push([x+u*dx,y,z+u*dz,2.5,2,.36,-Math.atan2(dz,dx),rand()<.25?0x829fa8:0x496575])
+ }
  }
 }
 function detail(x,y,z,w,h,d,color,rot=0){

@@ -16,6 +16,10 @@
 - [教五楼花坛仰望](https://hezi-one.github.io/njfu-campus-map/#教五楼@11)可看到门厅、两翼和屋顶。切换到「铜鼎」可看广场另一侧。
 - [第二食堂转角](https://hezi-one.github.io/njfu-campus-map/#第二食堂@4)可以看花格、圆柱和连廊。另有[门球场蓝棚](https://hezi-one.github.io/njfu-campus-map/#门球场@3)和[生物科技大楼](https://hezi-one.github.io/njfu-campus-map/#生物科技大楼@4)的独立视角。
 
+## 教九楼中庭
+
+从[中庭俯看](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@6)可查看两翼窗带。切到[低连廊](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@7)看首层通道，或从[东面](https://hezi-one.github.io/njfu-campus-map/#教学九楼（南山楼）@8)查看楼翼与连廊的高度差。中庭依据不同时期的航拍和近照重建，通道位置及尺度为估计值。临时棚架未纳入模型。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。

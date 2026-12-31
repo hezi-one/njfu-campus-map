@@ -20,6 +20,7 @@ function startStreet(view){
 function showActiveView8(){
  const button=document.querySelector('#info .look[aria-pressed=true]')
  if(!button||!button.getClientRects().length)return
+ $('info').querySelector('.photoCard')?.syncView?.()
  const strip=button.parentElement
  if(strip.scrollWidth>strip.clientWidth+1){
   const box=strip.getBoundingClientRect(),item=button.getBoundingClientRect()

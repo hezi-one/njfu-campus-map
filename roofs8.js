@@ -36,11 +36,11 @@ function nanshanRoof8(k){
  tiles(24.75,-36.61,52.9,24.26,y,slate,5.346)
  tiles(-20.97,-21.69,35.61,22.24,y,0xb1afa7,5.431)
  for(let z of [-91.72,-67.29])fine(24.98,29.567,z,53.14,.624,.249,0xd3d6d3)
- for(let [x,z,w,d] of [[22.39,-57.651,20.971,16.791],[22.956,-11.47,20.991,17.31]]){
-  for(let s of [-1,1]){
-   fine(x+s*w/2,y+.32,z,.196,.703,d,0xcdd0ce)
-   fine(x,y+.323,z+d*s/2,w,.702,.221,0xcdd0ce)
-  }
+ // The two eastern roof slots extend past the two-storey links.
+ for(const {left,near,far} of nanshanCourts8){
+  const edge=51.74
+  fine(left,y+.32,(near+far)*.5,.196,.703,far-near,0xcdd0ce)
+  for(const z of [near,far])fine((edge+left)*.5,y+.323,z,edge-left,.702,.221,0xcdd0ce)
  }
  // Avoid filling the west stair head with the condenser arrays.
  fine(4.64,29.398,-85.55,12.88,.184,11.83,0xb5b4ae)
