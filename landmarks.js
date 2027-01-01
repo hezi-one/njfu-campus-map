@@ -465,7 +465,7 @@ function library(poi,isA){
 
 function teachingMain(poi){
  const k=kit(poi,-250,15,.24),{box,fine,glass,side,sign}=k
- const brick=0xd3b694,trim=0xe2c5a4,stone=0xb49b83,frames=0x744b3f
+ const brick=0xdbcebb,trim=0xe2d6c3,stone=0xb2a491,frames=0x71665c
  function bays(f,len,count,levels,piers){
   const step=len/count
   for(let j=0;j<count;j++){

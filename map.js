@@ -58,6 +58,7 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  let body=block(p,h,0,nine?0x999fa3:tower?0xf2f3ef:red?0xead5b9:0xf2e6cf,n)
  let roof=block(p,1.25,h,tower||nine?0xb7bfc2:red?0xb9694c:[0x829395,0xb98161,0xa39d90][Math.floor(rand()*3)],n)
  body.poi=roof.poi=poi;objects.push(body,roof)
+ if(id===17&&n==='材料与工程学院院楼')materialRoof8(poi,p,h+1.25)
  if(nine)nanshanElevations(poi,p)
  for(let i=1;i<p.length;i++){
  let [x,z]=p[i-1],dx=p[i][0]-x,dz=p[i][1]-z,L=Math.hypot(dx,dz),count=Math.floor(L/4)

@@ -285,12 +285,12 @@ function yifuAtrium(poi){
 // The roof is identifiable in 视频 02 00:41 and in the reverse shot 03 01:34.
 function mainWest8(k,poi){
  const {side,fine,box,beam,glass,pt}=k
- const f=side(-5,-2.5,-halfPI),bisque=0xd9bfa4,pale=0xe7d0b3,shade=0xb9997e
+ const f=side(-5,-2.5,-halfPI),bisque=0xddd0c0,pale=0xeee3d0,shade=0xb5a48f
  const outline=0x634e41,steel=0x92897c,fan=0x736a60
  const spin=[],gauge=3.77
  f.box(0,.616,.041,53.21,1.073,.264,0x736f66)
  // 6 + double central bay + 6. Four panes in the centre flanked by two narrow lights.
- const trims=[0xd3b89c,0xd7bca0,0xdabfa5]
+ const trims=[0xd6c8b7,0xdbcebe,0xdcd0bd]
  for(let j=-7;j<=7;j++)if(j){
   const x=j*gauge
   f.box(x,11.97,.219,1.056,23.78,.549,trims[(j+7)%3])
@@ -312,7 +312,7 @@ function mainWest8(k,poi){
   for(let j=-6;j<=6;j++)if(j){
    const x=gauge*(j+Math.sign(j)*.5)
    if(i===0&&Math.abs(j)<=2)continue
-   const col=[0x5f7b87,0x859aa1,0x728d98,0x637985,0x819398][(i*7+j*11+98)%5]
+   const col=[0x474b52,0x585a60,0x484e55,0x56585c,0x535257][(i*7+j*11+98)%5]
    pane(x,y,i===5?1.846:2.474,i===5?2:4,col)
   }
   if(i){
@@ -339,6 +339,19 @@ function mainWest8(k,poi){
   f.fine(x,y,1.193,.57,.061,.042,0xb5ada2)
  }
  batch(new A.CylinderGeometry(.5,.5,1,10).rotateX(halfPI),mat(0xffffff),spin).castShadow=false
+ // West front from the Teaching 5 flight, 06:11. Central glazing
+ // terminates at the pale stone sill and the roof has a short pipe run.
+ for(let j=1;j<=5;j++){
+  const y=2.576+j*4.036
+  f.fine(0,y-1.2,.325,6.14,.159,.425,0xdad1c3)
+  for(let t of [-1,1])f.fine(t*1.925,y,.394,.173,2.306,.247,pale)
+ }
+ for(let t of [-1,1]){
+  const u=t*24.14
+  f.fine(u,26.154,-2.24,.181,2.29,.202,0xefeee4)
+  f.fine(u,25.543,-6.38,.155,.151,8.426,0x97908a)
+  for(let i=0;i<4;i++)f.fine(u,25.233,-2.51-i*2.34,.265,.354,.187,steel)
+ }
  // Four entrance piers, wall lamps, recessed doors and the central roundel.
  f.box(0,2.87,.598,20.74,4.112,.89,0x584539)
  f.glass(0,2.871,1.085,20.43,4.021,.147,0x232e34)

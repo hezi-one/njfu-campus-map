@@ -68,8 +68,8 @@ function fiveAerial8(k,poi){
  water.box(19.17,20.438,.228,14.528,40.876,.681,white)
  for(let i=0;i<8;i++){
   const u=-43.5+i*9.693
-  box(u,4.135,30.047,1.04,8.32,1.332,white)
-  fine(u,8.315,30.058,1.042,.187,1.39,edge)
+  box(u,5.416,30.146,1.154,10.742,1.674,white)
+  fine(u,10.802,30.11,1.218,.19,1.844,edge)
  }
  for(let i=0;i<6;i++)water.box(10.525-i*9.101,3.906,1.206,.734,7.86,1.835,white)
  // Tree belts on the road side and beside the building follow the plan
@@ -92,6 +92,11 @@ function fiveAerial8(k,poi){
   glass(53.58,y,-22.36,.676,2.481,.22,windowBlue)
   glass(55.65,y,-19.5,.176,2.611,.692,windowBlue)
   for(let h of [-.29,.29])glass(55.62,y+h,-15.16,.171,.144,4.55,windowBlue)
+ }
+ for(let j=0;j<4;j++){
+  const x=3.892+j*1.63
+  fine(x,40.703,-15.684,1.394,1.83,1.461,white)
+  fine(x,41.652,-15.684,1.101,.114,1.158,shadow)
  }
  for(let x of [48.15,55.07])box(x,42.44,-21.98,.941,5.01,.935,white)
  box(51.64,44.848,-21.98,7.932,.738,.98,white)
@@ -146,11 +151,25 @@ function fiveAerial8(k,poi){
  }
  const longWall=side(30.42,18.568,halfPI)
  slotWall(longWall,0,18.922,2.06,11)
+ // The small blue floor-side building marker in V3 01:51.
+ const [mx,mz]=pt(30.659,24.053)
+ const marker=batch(new A.CylinderGeometry(.5,.5,1,24).rotateX(halfPI),mat(0xffffff),[[mx,7.74,mz,1.03,1.03,.076,.247+halfPI,0x345987]])
+ marker.castShadow=false
+ longWall.sign('5',-5.485,7.74,.312,.508,.598,'#fafafa')
+ // The post on the end landing is set back behind the outer edge.
+ for(let j=0;j<11;j++){
+  const y=.527+3.55*j
+  for(let t of [-1,1]){
+   fine(28.58+t*1.245,y+1.827,28.269,.106,2.574,.193,grey)
+   fine(28.58+t*.557,y+.304,29.44,.114,.37,.691,edge)
+  }
+  fine(28.58,y+2.524,28.268,2.752,.106,.137,steel)
+ }
  // A narrow stack of open landings at the corner beside the slit wall.
  for(let i=0;i<11;i++){
   const y=.527+3.55*i
   box(28.582,y,28.812,3.378,.235,1.838,stone)
-  fine(28.563,y+.513,29.731,3.252,.849,.121,edge)
+  for(const dy of [.32,.553,.774])fine(28.563,y+dy,29.751,3.252,.066,.083,steel)
   fine(28.563,y+.968,29.783,3.283,.061,.136,steel)
   for(let q=0;q<=6;q++)fine(26.931+q*.544,y+.649,29.742,.034,.627,.072,steel)
   glass(28.611,y+1.87,28.098,2.74,2.531,.22,windowBlue)
@@ -164,7 +183,10 @@ function fiveAerial8(k,poi){
  for(let i=0;i<27;i++)tower.fine(0,1+i*1.604,.226,6.061,.085,.147,0x6b7d82)
  for(let i=-3;i<=3;i++)tower.fine(i*.919,22.06,.232,.097,42.33,.13,0x71838e)
  for(let s of [-1,1])tower.box(3.278*s,22.321,.31,.722,44.56,.891,white)
- for(let i=-2;i<=2;i++)tower.fine(i*.963,42.53,.395,.425,3.493,.383,0xbfc4c2)
+ tower.fine(0,42.19,.393,5.823,4.424,.222,0xd1d4d0)
+ for(let i=-3;i<=3;i++)tower.fine(i*.825,42.19,.525,.061,4.323,.065,0xa3abae)
+ for(let i=-4;i<=4;i++)tower.fine(0,42.19+i*.448,.536,5.74,.048,.072,0x9ca6a9)
+ for(const x of [-2.71,2.71])tower.fine(x,42.19,.571,.136,4.354,.125,edge)
  box(24.65,46.15,4.041,10.117,3.83,9.53,0x34434c)
  for(let i=0;i<10;i++)fine(24.65,44.544+i*.377,4.041,10.577,.162,9.911,steel)
  for(let i=0;i<14;i++){
@@ -277,18 +299,70 @@ function fiveRoof8(k){
  for(let x of [21.546,26.72])box(x,41.019,9.987,.359,2.094,1.992,wall)
  box(24.1,42.087,10.353,7.191,.246,2.91,edge)
  for(let j of [-.236,.244])fine(24.87,43.591+j,9.244,2.473,.172,.133,0x464d52)
- for(let j=0;j<=8;j++){
-  const u=-38.87+j*7.42
-  box(u,38.387,28.906,.358,2.719,2.129,wall)
-  fine(u+2.751,37.222,29.803,4.597,.293,1.32,edge)
-  for(let n of [-1,1]){
-   fine(u+2.785+n*2.076,38.173,29.363,.207,1.945,.991,wall)
-   fine(u+2.785+n*1.173,37.979,29.521,1.223,1.217,.917,0xd8d6ce)
-   fine(u+2.785+n*1.173,37.991,30.036,.996,1.021,.113,0x737a7a)
+ // V3 01:51–01:53. Paired open support frames, exposed side
+ // landings, three continuous guard rails and service conduits.
+ const {pipe}=roofParts8(k)
+ for(let j=0;j<8;j++){
+  const u=-38.93+j*8.081
+  for(const t of [-1,1]){
+   const x=u+t*1.93
+   box(x,38.126,29.511,.316,2.83,2.195,wall)
+   box(x,39.465,29.478,.412,.314,2.236,wall)
+   fine(x,39.289,29.594,.337,.076,1.97,edge)
+   const m=u+t*.87
+   fine(m,37.727,29.625,1.183,1.08,.858,0xd9d8d3)
+   fine(m,37.727,30.076,.993,.879,.064,0x828484)
+   for(let i=-2;i<=2;i++)fine(m,37.72+i*.155,30.12,.983,.034,.057,0xbdbfbb)
+  }
+  fine(u,36.981,29.427,4.334,.264,2.492,edge)
+  fine(u,39.481,29.494,4.239,.237,2.212,0xdadbd8)
+ }
+ for(const y of [37.19,37.474,37.773])fine(-10.47,y,30.67,61.877,.064,.067,dark)
+ for(let j=0;j<=46;j++)fine(-41.41+j*1.345,37.442,30.672,.058,.886,.071,dark)
+ // Long return wall, drain lines, and open balcony rails.
+ for(const x of [-38.98,-22.89,-6.73,9.35,25.34]){
+  fine(x,19.568,29.932,.104,34.64,.133,0x929695)
+  for(let j=0;j<10;j++)fine(x,1.986+j*3.55,29.908,.209,.101,.228,0xb7bbb8)
+ }
+ for(const z of [24.26,24.721,25.163,26.355,7.49,7.925]){
+  pipe(-50.21,z,27.83,z,40.266,.087,0x77756e)
+  for(let x=-49;x<28;x+=5.6)fine(x,40.118,z,.162,.18,.169,edge)
+ }
+ // Horizontal barrel fan, upright green exhaust and mushroom cowl.
+ const drum=(x,y,z,r,len,c,horizontal=false)=>{
+  for(let j=0;j<16;j++){
+   const t=j*Math.PI/8,cs=Math.cos(t)*r,sn=Math.sin(t)*r
+   if(horizontal)beam([x-len/2,y+cs,z+sn],[x+len/2,y+cs,z+sn],r*.396,c)
+   else beam([x+cs,y-len/2,z+sn],[x+cs,y+len/2,z+sn],r*.396,c)
   }
  }
- // Small brackets and vents are confined to the end and short wing in 04:47.
- for(let x of [12.009,13.506])fine(x,40.451,20.317,1.306,.879,1.217,0x768269)
+ box(12.59,40.294,20.311,3.435,.552,1.695,0xb59e7f)
+ drum(12.54,41.239,20.311,.549,2.827,0x52725f,true)
+ for(const x of [11.27,13.79])drum(x,41.239,20.311,.61,.139,0x434645,true)
+ box(25.46,40.32,14.67,2.12,.601,2.112,0xbda888)
+ drum(25.46,41.294,14.67,.617,1.445,0x52796a)
+ for(const y of [41.76,42.01])drum(25.46,y,14.67,.787,.124,0x8a9e91)
+ fine(25.46,41.969,14.67,1.184,.074,1.187,0x8a9e91)
+ drum(26.33,40.631,22.44,.219,1.033,edge)
+ drum(26.33,41.201,22.44,.437,.17,0x767f79)
+ // Back of the tower: rendered white upstand and external conduit loops.
+ const back=k.side(24.647,-.989,Math.PI)
+ back.box(0,41.947,.077,10.95,5.871,.37,wall)
+ for(let y of [42.62,43.157])back.fine(.164,y,.291,3.403,.179,.111,0x394753)
+ for(let x of [-4.55,4.61])back.fine(x,42.027,.343,.108,4.837,.132,dark)
+ for(let x of [-1.46,-.48,.48,1.46])back.fine(x,41.76,.365,.066,1.288,.098,dark)
+ for(let y of [41.165,42.238])back.fine(0,y,.377,3.024,.066,.087,dark)
+ for(let i=0;i<8;i++)back.fine(0,45.024+i*.414,.034,10.244,.137,.162,0x26383d)
+ for(let z of [-.91,8.931])for(let j=-4;j<=4;j++){
+  const x=j*1.076
+  fine(24.65+x,46.563,z,.079,4.184,.099,0x43565e)
+ }
+ // Ribbed arc panels bend over the core, with thin seams visible in V5 06:11.
+ for(let j=-7;j<7;j++){
+  const y=49.55-.023*j*j
+  beam([24.66+j,y+.051,-1.31],[24.66+j,y+.051,9.484],.058,0x65737c)
+  for(let z of [1.36,4.086,6.78])beam([24.66+j,y+.051,z],[25.66+j,49.601-.023*(j+1)*(j+1),z],.066,0x65737c)
+ }
  for(const [x,z] of [[37.18,-11.764],[5.81,-18.27],[11.11,-15.19],[43.853,-15.44]]){
   box(x,40.197,z,1.618,1.031,1.26,0xcdd0cb)
   fine(x,40.721,z,1.35,.09,1.013,dark)
@@ -309,8 +383,42 @@ function fiveRoof8(k){
   fine(u,40.563,-20.414,1.58,1.24,.125,edge)
   fine(u,40.646,-6.4,1.6,1.686,2.591,0xa0a3a2)
  }
+ // Open metal safety railing and equipment rack in the near corner, V5 04:47.
+ for(let j=0;j<=13;j++)fine(12+j*1.74,40.761,-21.876,.052,1.39,.054,dark)
+ for(let y of [40.545,41.368])fine(23.307,y,-21.876,22.671,.066,.071,dark)
+ for(const x of [14.8,33.08]){
+  box(x,40.407,-21.704,1.214,1.356,.53,wall)
+  fine(x,41.158,-21.692,1.29,.228,.618,edge)
+ }
+ for(const x of [6.12,8.513,10.906,13.299]){
+  for(const z of [-4.2,-7.42]){
+   for(let dx of [-.452,.452]){
+    drum(x+dx,41.206,z,.337,.118,0x454c4f)
+    fine(x+dx,41.257,z,.586,.064,.586,0x55595c)
+   }
+  }
+ }
  for(let z of [-19.42,-3.1])fine(26.382,39.964,z,37.851,.39,.293,edge)
  box(37.32,40.938,-4.74,6.67,2.69,4.11,wall)
  fine(37.32,42.226,-4.74,6.36,.157,3.88,0x9c9c97)
  for(let s of [-1,1])fine(23.1,40.25,-17.209+s*.7,20.46,.14,.146,dark)
+}
+
+// Additional view indices follow the original 0–11 bookmarks.
+
+// Dark roof behind the tree belt in V3 02:03–02:05. Keep the surveyed
+// walls below the eaves; the camera cannot resolve the hidden entrances.
+function materialRoof8(poi,p,y){
+ const k=kit(poi,0,0,0),{beam,surface}=k
+ const rim=0x9f9993
+ const v=p.slice(0,4).map(([x,z])=>[x,y+.052,z])
+ surface(v,0x4b4548,[0,1,2,0,2,3])
+ for(let j=0;j<4;j++){
+  const a=v[j],b=v[(j+1)%4]
+  beam(a,b,.29,rim)
+  beam([a[0],y+.26,a[2]],[b[0],y+.26,b[2]],.156,0xb4ada7)
+ }
+ const mix=(a,b,t)=>a.map((q,i)=>i===1?y+.155:q+(b[i]-q)*t)
+ for(let t of [.25,.5,.75])beam(mix(v[0],v[3],t),mix(v[1],v[2],t),.172,rim)
+ k.finish()
 }
