@@ -28,6 +28,12 @@
 
 从[新操场旁的环岛](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@4)看两层餐厅和后方住宅，再切到[入口台阶](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@0)或[临街东端](https://hezi-one.github.io/njfu-campus-map/#二村餐厅@3)。旧航拍用于确定建筑位置与层数，店面按改造后的街景呈现。遮挡处沿用简化窗格。
 
+## 新青年广场与生活区
+
+[新青年广场](https://hezi-one.github.io/njfu-campus-map/#新青年广场@0)位于老操场北侧翠竹路一带。参考[学校活动报道](https://gsnfu.njfu.edu.cn/xshd/20250219/i333620.html)中的标牌与林下平台，位置、朝向和铺装范围为估算。
+
+[学生公寓 1 栋](https://hezi-one.github.io/njfu-campus-map/#学生公寓1栋@0)至 6 栋可分别搜索。1、2 栋采用错位楼体，3 至 6 栋按航拍表现阳台及屋顶设备。另有[南林二村环岛住宅](https://hezi-one.github.io/njfu-campus-map/#南林二村@2)。住宅细部为近似表达，未逐户核实。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。

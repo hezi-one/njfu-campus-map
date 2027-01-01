@@ -12,7 +12,7 @@ function architecture(){
  for(let [p,n,h] of B){
   let nine=n.startsWith('教学九楼'),tower=n.startsWith('玄武公寓'),dorm=n.includes('学生公寓')||n=='南林二村'
 
-  if(!nine&&!tower&&!dorm)continue
+  if(housingKey8(n)||!nine&&!tower&&!dorm)continue
   for(let i=1;i<p.length;i++){
    let [x,z]=p[i-1],[u,v]=p[i],l=Math.hypot(u-x,v-z)
    if(l<4||nine&&i<=8)continue
