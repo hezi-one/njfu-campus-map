@@ -263,3 +263,32 @@ function informationHall(k){
   }
  }
 }
+
+// OSM nodes 8001955540 / 8001955541. Schematic surface entrances.
+const metroSites=[[1,-865.9,74.27,-1.9],[3,-790,211,.30]]
+function metroGates(){
+ for(const [id,x,z,a] of metroSites){
+  const name='地铁'+id+'号口'
+  place([[x,z]],name,5.6,'南京林业大学·新庄站 · 3号线 · 西门'+(id===1?'北':'南')+'侧 · 入口示意')
+  const k=kit(places.at(-1),x,z,a),{box,fine,glass,sign}=k
+  if(id===1)box(0,-.49,-1,18,1.05,22,0xc9c1ae)
+  box(0,.16,0,8,.32,13,0xbdbbb2)
+  for(let i=0;i<3;i++)box(0,.31-i*.084,6.45+i*.34,6.8,.14,.35,0xd7d5cc)
+  box(0,.34,-.8,6.2,.06,10,0x444e56)
+  for(let i=0;i<10;i++)fine(0,.38,4.1-i*.44,5.8,.035,.35,0x989995-i*0x080808)
+  for(const u of [-3.36,3.36]){
+   box(u,.73,0,.32,.91,12,0x919c9d)
+   glass(u,2.24,0,.1,2.14,11.8,0x7799a5)
+   for(let v=-6;v<=6;v+=3)box(u,1.94,v,.2,3.35,.22,0xd4dada)
+  }
+  glass(0,1.92,-5.92,6.6,3.26,.14,0x536975)
+  box(0,3.7,0,7.28,.3,12.65,0xe0ded3)
+  for(let u of [-2.24,0,2.24])fine(u,3.87,0,.1,.06,12.56,0x949d9e)
+  box(0,3.4,6.26,7.25,.93,.28,0x153452)
+  box(-3,3.4,6.42,1.17,.93,.08,0x008f65)
+  sign('3',-3,3.4,6.48,.63,.8,0,'#ffffff')
+  sign('南京林业大学·新庄',-.11,3.41,6.43,4.36,.59,0,'#ffffff')
+  sign(id+'号口',2.91,3.41,6.43,1.24,.55,0,'#ffda77')
+  k.finish()
+ }
+}
