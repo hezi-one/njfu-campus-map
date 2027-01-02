@@ -34,6 +34,10 @@
 
 [学生公寓 1 栋](https://hezi-one.github.io/njfu-campus-map/#学生公寓1栋@0)至 6 栋可分别搜索。1、2 栋采用错位楼体，3 至 6 栋按航拍表现阳台及屋顶设备。另有[南林二村环岛住宅](https://hezi-one.github.io/njfu-campus-map/#南林二村@2)。住宅细部为近似表达，未逐户核实。
 
+## V9 电影级聚焦
+
+点击建筑、地标标注或搜索结果，正交相机会根据原有建筑尺寸和主要立面自动取景，以缓入缓出、最短角度旋转、远距离弧线飞行的方式平滑定位。可随时拖动、缩放或按 Esc 中断；可连续切换建筑，通过「电影取景」「另一面」「返回全景」浏览。原地面实拍匹配视角和航拍对照入口保留，系统减少动态效果设置仍有效。该次更新仅调整镜头和操作界面，不改动建筑模型、自然光照及地图数据。
+
 ## 资料许可
 - Three.js MIT，见 LICENSE-three.txt。
 - © OpenStreetMap contributors（https://www.openstreetmap.org/copyright），源于 OSM 的衍生地理数据库（data.js 及相关衍生数据）按 ODbL 1.0 提供：https://opendatacommons.org/licenses/odbl/1-0/ 。

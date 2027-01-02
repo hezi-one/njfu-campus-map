@@ -1,0 +1,9 @@
+/* New controls only; V8 materials, renderer, sunlight and overview depth mask unchanged. */
+#info .cine-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 3px}
+#info .cine-controls button{border:1px solid #ffffff26;border-radius:11px;font-size:12px;line-height:1.3;padding:7px 3px;min-height:32px;white-space:nowrap;cursor:pointer}
+#info #cineAuto{background:#dbead7;color:#203e31}
+#cinematicStatus{grid-column:1/-1;color:#e4d9b8;font-size:11px;letter-spacing:.06em}
+#cinematicStatus[hidden]{display:none}
+body.cinematic-focus:not(.ground):not(.overview):after{backdrop-filter:blur(1.3px);mask-image:linear-gradient(to bottom,#0006,transparent 14%,transparent 86%,#0005)}
+@media(max-width:760px){#info .cine-controls{margin:7px 0 2px;gap:5px}#info .cine-controls button{min-height:34px;padding:6px 2px;font-size:12px}
+ body.cinematic-focus:not(.ground):not(.overview):after{backdrop-filter:none;mask-image:none}}
