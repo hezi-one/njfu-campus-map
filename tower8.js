@@ -406,19 +406,67 @@ function fiveRoof8(k){
 
 // Additional view indices follow the original 0–11 bookmarks.
 
-// Dark roof behind the tree belt in V3 02:03–02:05. Keep the surveyed
-// walls below the eaves; the camera cannot resolve the hidden entrances.
-function materialRoof8(poi,p,y){
- const k=kit(poi,0,0,0),{beam,surface}=k
- const rim=0x9f9993
- const v=p.slice(0,4).map(([x,z])=>[x,y+.052,z])
- surface(v,0x4b4548,[0,1,2,0,2,3])
- for(let j=0;j<4;j++){
-  const a=v[j],b=v[(j+1)%4]
-  beam(a,b,.29,rim)
-  beam([a[0],y+.26,a[2]],[b[0],y+.26,b[2]],.156,0xb4ada7)
+// 樱花大道-航拍斜视图-01 / 02 and vertical aerial. Survey footprints
+// are slightly skewed, so each frame follows the actual edge normal.
+function avenueFacade9(poi,p,h,chem){
+ const k=kit(poi,0,0,0),{fine,box,glass,beam}=k
+ const roof=h+1.25,trim=0xfaf8ef,slate=0x38414b
+ const ring=chem?[p[0],p[1],p[2],p[3]]:[p[0],p[3],p[2],p[1]]
+ for(let i=0;i<4;i++){
+  const [x,z]=ring[i],[X,Z]=ring[(i+1)%4],len=Math.hypot(X-x,Z-z)
+  const u=(X-x)/len,v=(Z-z)/len,a=-Math.atan2(v,u)
+  const pt=(t,y,d)=>[x+u*t+v*d,y,z+v*t-u*d]
+  const strip=(t,y,d,w,b,l,c)=>fine(...pt(t,y,d),w,b,l,c,a)
+  const m=len/2
+  // Folded dark eave with a ribbed outer band and metal drip edge.
+  strip(m,h+.59,.13,len+.3,1.32,.43,slate)
+  strip(m,h-.08,.25,len+.65,.13,.49,0x242f39)
+  strip(m,roof+.045,.08,len+.54,.13,.52,0x78808a)
+  for(let t=.18;t<len;t+=.39)strip(t,h+.59,.36,.055,1.28,.05,0x64707b)
+  const bays=Math.round(len/4.05),step=len/bays
+  for(let j=0;j<bays;j++){
+   const t=(j+.5)*step
+   for(let y=2.6;y<h-1;y+=3.6){
+    glass(...pt(t,y,.055),2.18,2.12,.17,[0x425765,0x526773,0x364955][(j+Math.floor(y))%3],a)
+    for(const s of [-1,1]){
+     strip(t+s*1.11,y,.15,.13,2.27,.22,trim)
+     strip(t+s*.37,y,.16,.06,2.1,.07,0xe1e4e0)
+    }
+    strip(t,y+.52,.17,2.2,.079,.08,trim)
+    strip(t,y+1.1,.14,2.43,.14,.28,trim)
+    strip(t,y-1.11,.21,2.48,.16,.49,0xc5c8c5)
+   }
+  }
+  if(i===2){
+   for(let t=step*2;t<len-1;t+=step*4)strip(t,h/2,.13,.12,h,.19,0xa6aaac)
+   const offset=chem?len-step*2:step*4
+   strip(offset,h-1.84,.35,1.17,.68,.59,0xd5d8d6)
+   for(let j=-2;j<=2;j++)strip(offset,h-1.84+j*.095,.66,.83,.043,.04,0x747f85)
+  }
  }
- const mix=(a,b,t)=>a.map((q,i)=>i===1?y+.155:q+(b[i]-q)*t)
- for(let t of [.25,.5,.75])beam(mix(v[0],v[3],t),mix(v[1],v[2],t),.172,rim)
+ const [x,z]=ring[0],[X,Z]=ring[1],a=-Math.atan2(Z-z,X-x)
+ const place=(t,d)=>localPoint(x,z,a,t,d)
+ const L=Math.hypot(X-x,Z-z)
+ for(let t=5;t<L;t+=5)fine(place(t,0)[0],roof+.029,place(t,0)[1],.09,.055,.24,0x919494,a)
+ if(chem){
+  // Visible plant clustered at the avenue end. Sizes estimated from the aerial.
+  for(const [t,d,w,l,b] of [[13,8,5.6,3.4,1.48],[26,14,4.1,2,1.1],[8,14,2.3,1.7,.95]]){
+   const [cx,cz]=place(L-t,d)
+   box(cx,roof+b/2,cz,w,b,l,0xd6d4ca,a)
+   fine(cx,roof+b,cz,w+.22,.14,l+.22,0xf5f2e9,a)
+  }
+  for(const [t,d] of [[5,3],[9,4],[18,12],[23,6],[29,9]]){
+   const [cx,cz]=place(L-t,d)
+   box(cx,roof+.82,cz,.68,1.65,.68,0xe1e2dd,a)
+   fine(cx,roof+1.7,cz,1.05,.18,1.05,0xf4f2e8,a)
+   const [ex,ez]=place(L-t-3,d)
+   beam([cx,roof+.38,cz],[ex,roof+.38,ez],.4,0x959da0)
+  }
+ }else{
+  for(let t of [L*.25,L*.5,L*.75]){
+   const [cx,cz]=place(t,7.6)
+   fine(cx,roof+.05,cz,.13,.1,15,0x939598,a)
+  }
+ }
  k.finish()
 }

@@ -55,10 +55,17 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  if(n==='二村餐厅'){villageShop8(poi,p,srcHeight);continue}
  if(n==="一食堂")studentDining(poi)
  let tower=n.startsWith('玄武'),nine=n.startsWith('教学九'),red=n.includes('公寓')||n=='南林二村'
- let body=block(p,h,0,nine?0x999fa3:tower?0xf2f3ef:red?0xead5b9:0xf2e6cf,n)
- let roof=block(p,1.25,h,tower||nine?0xb7bfc2:red?0xb9694c:[0x829395,0xb98161,0xa39d90][Math.floor(rand()*3)],n)
- body.poi=roof.poi=poi;objects.push(body,roof)
- if(id===17&&n==='材料与工程学院院楼')materialRoof8(poi,p,h+1.25)
+ // Keep the survey index and seeded colour sequence stable. Record 16
+ // duplicates the same footprint as 43 with reverse winding.
+ const duplicate=id===16&&!n&&B[43][1]==='化工楼'
+ const avenue=id===43||id===17
+ const roofTone=tower||nine?0xb7bfc2:red?0xb9694c:[0x829395,0xb98161,0xa39d90][Math.floor(rand()*3)]
+ if(!duplicate){
+  const body=block(p,h,0,avenue?0xf4f1e9:nine?0x999fa3:tower?0xf2f3ef:red?0xead5b9:0xf2e6cf,n)
+  const roof=block(p,1.25,h,avenue?(id===43?0xb9b9b5:0x505159):roofTone,n)
+  body.poi=roof.poi=poi;objects.push(body,roof)
+  if(avenue)avenueFacade9(poi,p,h,id===43)
+ }
  if(nine)nanshanElevations(poi,p)
  for(let i=1;i<p.length;i++){
  let [x,z]=p[i-1],dx=p[i][0]-x,dz=p[i][1]-z,L=Math.hypot(dx,dz),count=Math.floor(L/4)
@@ -66,7 +73,7 @@ for(let [id,[p,n,srcHeight]] of B.entries()){
  for(let j=0;j<count;j++)for(let y=2.6;y<h-1;y+=tower?3.2:nine?4:3.6){
   const u=(j+.5)/count
   const hallFront=n==='一食堂'&&i>=8&&i<=10
-  if(hallFront||nine&&(i<=8||gaps.some(([a,b])=>u*L>a-1.25&&u*L<b+1.25))){rand();continue}
+  if(duplicate||avenue||hallFront||nine&&(i<=8||gaps.some(([a,b])=>u*L>a-1.25&&u*L<b+1.25))){rand();continue}
   wins.push([x+u*dx,y,z+u*dz,2.5,2,.36,-Math.atan2(dz,dx),rand()<.25?0x829fa8:0x496575])
  }
  }
