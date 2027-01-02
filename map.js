@@ -165,12 +165,12 @@ featured.splice(1,0,featured.splice(6,1)[0]);featured.unshift('教学九楼（�
 let aimY=0,X=-164,Z=-131,angle=-.27,elev=.77,zoom=1.016,scale,dirty=false,labels=false
 for(let o of places){let e=document.createElement('button');e.textContent=labelText(o.n);e.onclick=()=>focusPlace(o);$('labels').append(e);o.e=e}
 let active=null,editing=false,orbiting=false
-function draw(){
- dirty=false;if(groundView){drawStreet();return}const city=outside?.visible
+function draw(now){
+ dirty=false;window.advanceFlight9?.(now??performance.now());if(groundView){drawStreet();return}const city=outside?.visible
  X=Math.max(city?-1740:-880,Math.min(city?1570:470,X));Z=Math.max(city?-1290:-810,Math.min(city?1430:524,Z));scale=mapScale()
  let w=innerWidth/scale/2,h=innerHeight/scale/2
  Object.assign(cam,{left:-w,right:w,top:h,bottom:-h});cam.position.set(X+2200*Math.sin(angle)*Math.cos(elev),aimY+2200*Math.sin(elev),Z+2200*Math.cos(angle)*Math.cos(elev));cam.lookAt(X,aimY,Z);cam.updateProjectionMatrix();cam.updateMatrixWorld()
- $('tilt').textContent=elev>1.5?'立体':'俯视';renderLandscape(cam);$('north').style.transform='rotate('+angle+'rad)'
+ const tiltLabel=elev>1.5?'立体':'俯视';if($('tilt').textContent!==tiltLabel)$('tilt').textContent=tiltLabel;renderLandscape(cam);$('north').style.transform='rotate('+angle+'rad)'
  window.frameScale?.(scale);if(!labels&&!editing){$('labels').hidden=true;return}
  $('labels').hidden=false;let used=[]
  for(let o of active?[active,...places.filter(p=>p!==active)]:places){let v=o.v.clone().project(cam),x=(1+v.x)*innerWidth/2,y=(1-v.y)*innerHeight/2
@@ -184,7 +184,7 @@ function draw(){
   (editing||!selected||o===active||zoom<7||Math.abs(x-innerWidth/2)>innerWidth*.39)&&
   x>half+5&&x<innerWidth-half-5&&y>47&&y<innerHeight-72&&clearOfUI&&
   !used.some(p=>Math.abs(p.x-x)<p.half+half+4&&Math.abs(p.y-y)<37||p.n==o.n&&zoom<2)
- o.e.hidden=!show;if(show){used.push({x,y,n:o.n,half});o.e.style.left=x+'px';o.e.style.top=y+'px'}
+ if(o.e.hidden===show)o.e.hidden=!show;if(show){used.push({x,y,n:o.n,half});o.e.style.left=x+'px';o.e.style.top=y+'px'}
  }}
 function update(){if(!dirty){dirty=true;requestAnimationFrame(draw)}}
 onresize=()=>{renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);update()}

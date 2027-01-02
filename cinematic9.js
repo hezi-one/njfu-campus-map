@@ -17,7 +17,7 @@
   body.classList.toggle('cinematic-focus',!!subject&&!groundView)
  }
  function stop(manual=false){
-  if(run){cancelAnimationFrame(run.raf);run=null}
+  if(run){run=null}
   if(manual)fitActive=false
   visualStatus()
  }
@@ -27,42 +27,57 @@
   to={...to,a:from.a+da}
   lastTarget={...to}
   const ratio=Math.abs(Math.log(Math.max(.01,to.q)/Math.max(.01,from.q)))
-  const duration=clamp(700+distance*1.52+Math.abs(da)*235+ratio*205,750,2300)
+  const duration=clamp(740+distance*1.38+Math.abs(da)*272+ratio*230,800,2550)
   if(reduced.matches||distance<.02&&ratio<.001&&Math.abs(da)<.001&&Math.abs(to.e-from.e)<.001&&Math.abs(to.y-from.y)<.01){
    apply(to);update();visualStatus();return
   }
   // A lateral curve (world units), a wider mid-flight orthographic frustum
   // and a slightly raised view reveal the context on long transfers.
-  const arc=distance>130?Math.min(102,distance*.145):0
+  const bend=smooth(clamp((distance-85)/230,0,1))
+  const arc=bend*Math.min(84,distance*.12)
   const direction=da<-.05?-1:1
   const nx=distance>0?-(to.z-from.z)/distance*direction:0
   const nz=distance>0?(to.x-from.x)/distance*direction:0
-  const wide=distance>130?Math.max(.6,Math.min(from.q,to.q, Math.max(.75,410/distance))):Math.min(from.q,to.q)
-  const peak=distance>130?Math.min(1.17,Math.max(from.e,to.e)+Math.min(.28,distance/1450)):Math.max(from.e,to.e)
-  const id=++slot,start=performance.now()
-  const logA=Math.log(from.q),logB=Math.log(to.q),logW=Math.log(wide)
-  run={id,raf:0,from,to,duration}
+  // A quadratic in log scale can have at most one pullback. Avoid
+  // reversing the zoom on flights that already start at overview scale.
+  const logA=Math.log(from.q),logB=Math.log(to.q)
+  const low=Math.min(logA,logB),extra=clamp(low-Math.log(Math.max(.9,510/Math.max(distance,1))),0,1.55)
+  const pull=bend*extra
+  const control=mix((logA+logB)/2,low-pull,clamp(pull*2,0,1))
+  const lift=bend*Math.min(.19,Math.max(0,1.22-Math.max(from.e,to.e)))
+  const id=++slot
+  let last=null,elapsed=0,cadence=0
+  run={id,from,to,duration,tick}
   visualStatus(overview?'正在返回全景':'电影镜头 · 飞行中')
   function tick(now){
    if(!run||run.id!==id)return
-   const t=clamp((now-start)/duration,0,1),u=smooth(t)
-   const hump=16*u*u*(1-u)*(1-u)
-   let qlog=mix(logA,logB,u)
-   if(arc)qlog=mix(qlog,logW,hump*.88)
+   // Pause across suspended tabs and absorb an occasional shader/GC stall.
+   if(last!==null){
+    const dt=clamp(now-last,0,40)
+    if(!cadence)cadence=Math.min(dt,16.67)
+    // Smooth single missed refreshes without accumulating catch-up debt.
+    cadence+=.24*(dt-cadence)
+    elapsed+=Math.min(dt*.45+cadence*.55,Math.max(12,cadence*1.3))
+   }
+   last=now
+   const t=Math.min(1,elapsed/duration),u=smooth(t)
+   const hump=4*u*(1-u)
+   const qlog=mix(mix(logA,control,u),mix(control,logB,u),u)
    const baseE=mix(from.e,to.e,u)
    apply({x:mix(from.x,to.x,u)+nx*arc*hump,z:mix(from.z,to.z,u)+nz*arc*hump,
-    y:mix(from.y,to.y,u),a:mix(from.a,to.a,u),e:clamp(mix(baseE,peak,hump*.55),.18,1.5707),q:Math.exp(qlog)})
-   if(t===1){apply(to);run=null;visualStatus();update();return}
-   update();run.raf=requestAnimationFrame(tick)
+    y:mix(from.y,to.y,u),a:mix(from.a,to.a,u),e:clamp(baseE+lift*hump,.18,1.5707),q:Math.exp(qlog)})
+   if(t===1){apply(to);run=null;visualStatus();return}
+   update()
   }
-  run.raf=requestAnimationFrame(tick)
+  update()
  }
+ window.advanceFlight9=now=>run?.tick(now)
  function bound(o){
   if(cache.has(o))return cache.get(o)
   const box=new A.Box3(),foot=[],parts=places.filter(p=>p===o||groupedPlace(p)===o)
   // Use the actual pickable modeled mesh bounds, including roof and wings.
   // Never move/scale a mesh or alter its material.
-  scene.updateMatrixWorld(true)
+  // setFromObject updates only the selected meshes.
   for(const obj of objects){
    if(!obj.poi||!parts.includes(obj.poi))continue
    const b=new A.Box3().setFromObject(obj)
