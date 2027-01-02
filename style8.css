@@ -318,3 +318,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  body header h1 span{display:none}
  body #info .row:has(.look){scrollbar-width:none}
 }
+
+body header h1:before{display:none}
+body header h1{display:inline-flex;align-items:center;gap:6px}
+#hezi,#heziArt{display:block;overflow:hidden;padding:0;border:0;background:#faf9f8;position:relative}
+#hezi{width:48px;height:26px;flex:none;border-radius:7px;cursor:pointer}
+#hezi img,#heziArt img{position:absolute;left:50%;top:50%;width:114%;height:auto;max-width:none;transform:translate(-50%,-44%);pointer-events:none}
+#heziCard{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(308px,91vw);height:fit-content;max-height:93dvh;overflow:auto;padding:30px 24px 24px;text-align:center;background:#faf9f8;color:#1b2723;border:0;border-radius:22px;font:15px/1.6 system-ui;box-shadow:0 20px 64px #10292140}
+#heziCard:not([open]){display:none}
+#heziCard::backdrop{background:#0c211d66;backdrop-filter:blur(4px)}
+#heziArt{width:188px;height:100px;margin:0 auto 10px}
+#heziArt img{transform:translate(-50%,-48%)}
+#heziClose{position:absolute;right:10px;top:10px;font:22px/1 system-ui;padding:5px;color:#364941;background:none}
+#heziCard p{margin:3px 0 18px;color:#62716c;font-size:13px}
+#heziCard b{user-select:all;-webkit-user-select:all;letter-spacing:.04em}
+#heziCopy{background:#203f36;color:white;padding:11px;width:100%;border-radius:12px;margin-top:14px}
+@media(max-width:400px){#hezi{width:40px;height:24px}body header h1{font-size:16px}}
+
+@media(min-width:761px){body header:not(.open){width:312px}}

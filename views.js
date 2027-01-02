@@ -190,6 +190,7 @@ function setLandmarkView(o,i=0){
  const key=o.base||o.n
  let view=looks[key]?.[i]
  if(o.gateAngle!=null)view=[o.v.x,o.v.z,2.1,o.gateAngle+(i?.36:.104),i?1.05:.52,i?84:46]
+ if(key==='北一门'&&i===0)view=streetView(o.v.x,o.v.z,o.gateAngle,[.3,2.15,17],[0,4.7,0],36)
  if(!view)return
  if(view.from){startStreet(view);groundView.gateFront=key==='西门'&&i===1;return}
  let width;[X,Z,aimY,angle,elev,width]=view

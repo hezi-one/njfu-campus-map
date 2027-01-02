@@ -1037,8 +1037,8 @@ function entrances(){
    let u=s*(width/2+pylon+.09)
    box(u,2.24,0,2*pylon,4.43,2.86,stone)
    box(u,.62,0,2*pylon+.18,.92,3.08,0x99958b)
-   box(u,4.42,0,2*pylon+.35,.28,3.18,0xaaa299)
-   box(u,4.69,0,2*pylon+.61,.32,3.42,cap)
+   if(!north1)box(u,4.42,0,2*pylon+.35,.28,3.18,0xaaa299)
+   if(!north1)box(u,4.69,0,2*pylon+.61,.32,3.42,cap)
    if(s<0)fine(u,2.71,1.46,1.41,2.92,.103,0xf5e5ca)
    else for(let j=0;j<6;j++)fine(u,1.34+j*.5,1.456,2*pylon,.037,.071,0xb7a48f)
    if(north1&&s<0)continue
@@ -1069,6 +1069,30 @@ function entrances(){
    fine(s*(width/2-.62),.91,-.7,.39,1.67,.48,0x52605c)
    fine(s*(width/2-.62),1.72,-.7,.43,.13,.51,0xe9c056)
    for(let t of [-1,1])beam([s*(width/2-.65),.34,-1.04+t*.37],[s*(width/2-.65),1.42,-1.04-t*.37],.074,0xadb2ab)
+  }
+  if(north1){
+   // 北一门-正面仰视图: stone gable, inset plaque and soffit.
+   box(0,5.51,0,10.98,2.64,2.94,stone)
+   for(let s of [-1,1]){
+    box(s*4.76,5.62,0,1.66,2.92,3.44,stone)
+    glass(s*3.19,5.68,1.49,.36,1.24,.09,0x314049)
+    for(let y of [5.24,6.1])fine(s*3.19,y,1.55,.36,.038,.04,0x202729)
+   }
+   for(const z of [-1.48,1.48]){
+    k.surface([[-5.6,6.82,z],[0,8.25,z],[5.6,6.82,z]],stone,[0,1,2])
+   }
+   for(let s of [-1,1]){
+    for(let j=0;j<2;j++){
+     const h=8.25+j*.24,d=1.85+j*.05
+     k.surface([[0,h,d],[s*5.8,h-1.49,d],[s*5.8,h-1.49,-d],[0,h,-d]],j?0x54575a:stone,[0,1,2,0,2,3])
+     beam([0,h,d],[s*5.8,h-1.49,d],j?.14:.38,j?0x55585b:stone)
+    }
+   }
+   box(0,5.68,1.51,5.42,1.35,.1,0x263738)
+   for(let y of [5,6.36])fine(0,y,1.58,5.47,.045,.06,0x767974)
+   sign('南京林业大学',0,5.68,1.59,4.05,.52,0,'#f7db85')
+   fine(0,4.17,0,5.65,.07,2.18,0xaaa499)
+   for(let i=-3;i<=3;i++)for(let z of [-.7,.7])fine(i*.76,4.12,z,.09,.04,.09,0x434444)
   }
   sign(name,-width/2-pylon-.09,2.69,1.53,1.26,east?2.23:2.63,0,'#643322',true)
   box(0,.3,-1.81,.94,.28,3.91,0xd5d5c9)
